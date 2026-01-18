@@ -6,6 +6,9 @@
 ---
 
 ## **GitHub Workflow** (start Sprint 1)
+> This workflow follows the required conventions defined in Project Module Concepts and Housekeeping.
+> Any deviations must be explicitly justified below.
+
 Describe your team's Git workflow in detail. Address the following:
 - What is your branch naming convention? (e.g., feature/US#-description, bugfix/issue#)
 - When do you create branches? (e.g., for each User Story, for each task)
