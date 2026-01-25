@@ -11,13 +11,36 @@
 
 Describe your team's Git workflow in detail. Address the following:
 - What is your branch naming convention? (e.g., feature/US#-description, bugfix/issue#)
-- When do you create branches? (e.g., for each User Story, for each task)
-- What is your merge strategy? (e.g., merge commits, squash and merge, rebase)
-- Who approves Pull Requests and how many approvals are required?
-- When can code be merged to main? (e.g., after sprint ends, after review)
-- How do you handle merge conflicts?
+	- US#-description for User Story branches, features (does not affect main, dev, or document)
+	- Task#-description for sub-tasks if needed (optional)
+	- bugfix#-brief description
 
-> _Your Workflow Description_
+- When do you create branches? (e.g., for each User Story, for each task)
+	- For each User Story, features (one branch for each story from the sprint backlog) 
+	- For each Task if a User Story has multiple independent tasks
+	- For Bug Fixes - separate branch for each bug from sprint
+
+- What is your merge strategy? (e.g., merge commits, squash and merge, rebase)
+	- The team will use the merge commits strategy to keep full branch history and visualize parallel development
+	
+- Who approves Pull Requests and how many approvals are required?
+	- At least one team member approves Pull Requests
+	- Git Master confirms approvals before merging
+
+- When can code be merged to main? (e.g., after sprint ends, after review)
+	- At the end of the sprint by the Git Master
+
+- How do you handle merge conflicts?
+	- Avoiding conflicts in shared files
+	- Complex conflicts
+		1. Ping teammate on Slack
+		2. Resolve together
+		3. Document decision
+		4. Update tests
+	- Daily standup: Each member will announce what they’ll be working on today. Git Master merges PRs promptly to avoid pileup. 	  Git Master will also resolve conflicts when merging if comfortable, or ask team member(s) responsible to rebase if     	  	        
+	  conflicts are too complex.
+
+> _Git workflow follows the ProjectModuleConcepts.pdf for project-specific requirements and grading. Git workflow follows the HouseKeeping.pdf for detailed workflow advice._
 
 ---
 

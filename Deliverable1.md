@@ -18,7 +18,7 @@ Make sure you refer to the [Kickoff Document](#) for additional details and guid
 Fill out your Sprint Planning here, based on the kickoff document and your team's discussions.
 
 #### Sprint Goal:
-- **Sprint Goal**: _Clearly state the goal of the sprint._
+- **Sprint Goal**: _By the end of Sprint 1, we will establish Scrum setup and workflow, delivering a rebranded Martial Arts Gym Scheduling system with a new name, logo, and updated splash screen at start-up._
 
 #### Product Backlog & Sprint Backlog:
 - **User Stories in Product Backlog**: _Number of User Stories added to the Product Backlog_
