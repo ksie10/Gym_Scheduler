@@ -304,8 +304,8 @@ public class PreferencesDialog extends JDialog {
         GeneralPanel.add(lfSystemRB, gbc);
 
         lfGroup.add(lfJavaRB);
-        lfCustomRB.setText(Local.getString("Java Default"));
-        lfCustomRB.addActionListener(new java.awt.event.ActionListener() {
+        lfJavaRB.setText(Local.getString("Java Default"));
+        lfJavaRB.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 lfJavaRB_actionPerformed(e);
             }
