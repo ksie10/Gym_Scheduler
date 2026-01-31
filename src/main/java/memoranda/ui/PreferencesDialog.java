@@ -831,7 +831,7 @@ public class PreferencesDialog extends JDialog {
 	void enL10nChB_actionPerformed(ActionEvent e) {
 
 	}
-	* 
+	*
     */
 
 	void browseB_actionPerformed(ActionEvent e) {
