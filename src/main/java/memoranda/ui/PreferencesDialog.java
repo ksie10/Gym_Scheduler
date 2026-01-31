@@ -62,10 +62,12 @@ public class PreferencesDialog extends JDialog {
 
 	JCheckBox startMinimizedChB = new JCheckBox();
 
-	JCheckBox enSplashChB = new JCheckBox();
+    /*
+    * Remove the following options to reduce clutter
+	// JCheckBox enSplashChB = new JCheckBox();
 
-	JCheckBox enL10nChB = new JCheckBox();
-
+	// JCheckBox enL10nChB = new JCheckBox();
+    */
 	JCheckBox firstdow = new JCheckBox();
 
 	JPanel resourcePanel = new JPanel(new BorderLayout());
@@ -388,7 +390,10 @@ public class PreferencesDialog extends JDialog {
 		gbc.insets = new Insets(2, 0, 0, 10);
 		gbc.anchor = GridBagConstraints.WEST;
 		GeneralPanel.add(startMinimizedChB, gbc);
-		enSplashChB.setText(Local.getString("Show splash screen"));
+		/*
+		 * Splash Screen and Localization Buttons Removed
+		 *
+		 enSplashChB.setText(Local.getString("Show splash screen"));
 		enSplashChB.addActionListener(new java.awt.event.ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				enSplashChB_actionPerformed(e);
@@ -412,6 +417,8 @@ public class PreferencesDialog extends JDialog {
 		gbc.insets = new Insets(2, 0, 0, 10);
 		gbc.anchor = GridBagConstraints.WEST;
 		GeneralPanel.add(enL10nChB, gbc);
+		*
+		* */
 		firstdow.setText(Local.getString("First day of week - Monday"));
 		firstdow.addActionListener(new java.awt.event.ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -419,7 +426,7 @@ public class PreferencesDialog extends JDialog {
 		});
 		gbc = new GridBagConstraints();
 		gbc.gridx = 1;
-		gbc.gridy = 13;
+		gbc.gridy = 11;
 		gbc.insets = new Insets(2, 0, 0, 10);
 		gbc.anchor = GridBagConstraints.WEST;
 		GeneralPanel.add(firstdow, gbc);
@@ -427,7 +434,7 @@ public class PreferencesDialog extends JDialog {
 		lblExit.setText(Local.getString("Exit") + ":");
 		gbc = new GridBagConstraints();
 		gbc.gridx = 0;
-		gbc.gridy = 14;
+		gbc.gridy = 12;
 		gbc.insets = new Insets(2, 10, 10, 15);
 		gbc.anchor = GridBagConstraints.EAST;
 		GeneralPanel.add(lblExit, gbc);
@@ -440,7 +447,7 @@ public class PreferencesDialog extends JDialog {
 		});
 		gbc = new GridBagConstraints();
 		gbc.gridx = 1;
-		gbc.gridy = 14;
+		gbc.gridy = 12;
 		gbc.insets = new Insets(2, 0, 10, 10);
 		gbc.anchor = GridBagConstraints.WEST;
 		GeneralPanel.add(askConfirmChB, gbc);
@@ -549,10 +556,13 @@ public class PreferencesDialog extends JDialog {
 	}
 
 	void setValues() {
+		/*
+		* Not used
 		enL10nChB.setSelected(!Configuration.get("DISABLE_L10N").toString()
 				.equalsIgnoreCase("yes"));
 		enSplashChB.setSelected(!Configuration.get("SHOW_SPLASH").toString()
 				.equalsIgnoreCase("no"));
+				*/
 		enSystrayChB.setSelected(!Configuration.get("DISABLE_SYSTRAY")
 				.toString().equalsIgnoreCase("yes"));
 		startMinimizedChB.setSelected(Configuration.get("START_MINIMIZED")
@@ -642,6 +652,9 @@ public class PreferencesDialog extends JDialog {
 		else
 			Configuration.put("FIRST_DAY_OF_WEEK", "sun");
 
+		/*
+		* NA due to Splash Screen and Localization buttons removal
+		*
 		if (this.enL10nChB.isSelected())
 			Configuration.put("DISABLE_L10N", "no");
 		else
@@ -651,7 +664,8 @@ public class PreferencesDialog extends JDialog {
 			Configuration.put("SHOW_SPLASH", "yes");
 		else
 			Configuration.put("SHOW_SPLASH", "no");
-
+			*
+        */
 		if (this.enSystrayChB.isSelected())
 			Configuration.put("DISABLE_SYSTRAY", "no");
 		else
@@ -808,6 +822,8 @@ public class PreferencesDialog extends JDialog {
 
 	}
 
+	/*
+	*
 	void enSplashChB_actionPerformed(ActionEvent e) {
 
 	}
@@ -815,6 +831,8 @@ public class PreferencesDialog extends JDialog {
 	void enL10nChB_actionPerformed(ActionEvent e) {
 
 	}
+	* 
+    */
 
 	void browseB_actionPerformed(ActionEvent e) {
 		// Fix until Sun's JVM supports more locales...
