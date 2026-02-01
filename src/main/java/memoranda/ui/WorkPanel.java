@@ -86,10 +86,16 @@ public class WorkPanel extends JPanel {
 				agendaB_actionPerformed(e);
 			}
 		});
-		agendaB.setIcon(
-			new ImageIcon(
-				memoranda.ui.AppFrame.class.getResource(
-					"/ui/icons/agenda.png")));
+		// agendaB.setIcon(
+		// 	new ImageIcon(
+		// 		memoranda.ui.AppFrame.class.getResource(
+		// 			"/ui/icons/flyingKick.png")));
+		java.net.URL url = memoranda.ui.AppFrame.class.getResource("/ui/icons/flyingKick.png");
+		ImageIcon icon = new ImageIcon(url);
+		java.awt.Image scaled = icon.getImage().getScaledInstance(32, 32, java.awt.Image.SCALE_SMOOTH);
+		agendaB.setIcon(new ImageIcon(scaled));
+		///
+
 		agendaB.setOpaque(false);
 		agendaB.setMargin(new Insets(0, 0, 0, 0));
 		agendaB.setSelected(true);
@@ -112,10 +118,18 @@ public class WorkPanel extends JPanel {
 				eventsB_actionPerformed(e);
 			}
 		});
-		eventsB.setIcon(
-			new ImageIcon(
-				memoranda.ui.AppFrame.class.getResource(
-					"/ui/icons/events.png")));
+		
+		// eventsB.setIcon(
+		// 	new ImageIcon(
+		// 		memoranda.ui.AppFrame.class.getResource(
+		// 			"/ui/icons/events.png")));
+		java.net.URL eventsUrl = memoranda.ui.AppFrame.class.getResource("/ui/icons/katanas.png");
+		ImageIcon eventsIcon = new ImageIcon(eventsUrl);
+		java.awt.Image eventsScaled = eventsIcon.getImage().getScaledInstance(32, 32, java.awt.Image.SCALE_SMOOTH);
+		eventsB.setIcon(new ImageIcon(eventsScaled));
+		///
+		
+
 		eventsB.setOpaque(false);
 		eventsB.setMargin(new Insets(0, 0, 0, 0));
 		//eventsB.setSelected(true);
