@@ -119,10 +119,54 @@ public class MimeType {
     }
 
     public ImageIcon getIcon() {
-       String ip = getIconPath();
-       ImageIcon icon = null;
-       if (ip.equals("")) {
-        ip = "/util/icons/mimetypes/"+getMimeTypeId()+".png";
+        String ip = getIconPath();
+        ImageIcon icon = null;
+        java.net.URL iconUrl = null;
+
+        if (ip.equals("")) {
+            ip = "/ui/icons/mimetypes/" + getMimeTypeId() + ".png";
+            iconUrl = memoranda.ui.AppFrame.class.getResource(ip);
+            if (iconUrl == null) {
+                ip = "/ui/icons/mimetypes/" + getMimeTypeId().split("/")[0] + "/default.png";
+                iconUrl = memoranda.ui.AppFrame.class.getResource(ip);
+            }
+            if (iconUrl == null) {
+                iconUrl = memoranda.ui.AppFrame.class.getResource("/ui/icons/mimetypes/default.png");
+            }
+            if (iconUrl == null) {
+                iconUrl = memoranda.ui.AppFrame.class.getResource("/ui/icons/files.png");
+            }
+            if (iconUrl != null) {
+                icon = new ImageIcon(iconUrl);
+            }
+        } else {
+            try {
+                icon = new ImageIcon(ip);
+            } catch (Exception ex) {
+                ip = "/ui/icons/mimetypes/" + getMimeTypeId().split("/")[0] + "/default.png";
+                iconUrl = memoranda.ui.AppFrame.class.getResource(ip);
+                if (iconUrl == null) {
+                    iconUrl = memoranda.ui.AppFrame.class.getResource("/ui/icons/mimetypes/default.png");
+                }
+                if (iconUrl == null) {
+                    iconUrl = memoranda.ui.AppFrame.class.getResource("/ui/icons/files.png");
+                }
+                if (iconUrl != null) {
+                    icon = new ImageIcon(iconUrl);
+                }
+               /* ip = "/util/icons/mimetypes/"+getMimeTypeId().split("/")[0]+"/default.png";
+               try {
+                   icon = new ImageIcon(memoranda.ui.AppFrame.class.getResource(ip));
+               }
+               catch (Exception ex2) {
+                   icon = new ImageIcon(memoranda.ui.AppFrame.class.getResource("/util/icons/mimetypes/default.png")); */
+            }
+        }
+           return icon;
+       }
+}
+
+ /*       ip = "/util/icons/mimetypes/"+getMimeTypeId()+".png";
         try {
           icon = new ImageIcon(memoranda.ui.AppFrame.class.getResource(ip));
         }
@@ -136,19 +180,7 @@ public class MimeType {
           }
         }
       }
-      else
-        try {
-            icon = new ImageIcon(ip);
-          }
-          catch (Exception ex) {
-          ip = "/util/icons/mimetypes/"+getMimeTypeId().split("/")[0]+"/default.png";
-          try {
-            icon = new ImageIcon(memoranda.ui.AppFrame.class.getResource(ip));
-          }
-          catch (Exception ex2) {
-            icon = new ImageIcon(memoranda.ui.AppFrame.class.getResource("/util/icons/mimetypes/default.png"));
-          }
-        }
-      return icon;
-    }
-}
+      else */
+
+
+
