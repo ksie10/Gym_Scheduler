@@ -90,6 +90,23 @@ public class App {
 			System.out.println("[DEBUG] first day of week is set to " + fdow);
 		}
 
+		// Task 26: Basic login UI gate before starting the main app window
+		LoginDialog login = new LoginDialog(null);
+		login.setVisible(true);
+
+		if (!login.isSucceeded()) {
+    		// User cancelled login
+    		System.exit(0);
+		}	
+
+		// Capture credentials
+		String username = login.getUsername();
+		String password = login.getPassword();
+
+		// (Optional) temporary debug line; remove later if you want
+		System.out.println("[DEBUG] Logged in as: " + username);
+
+
 		EventsScheduler.init();
 		frame = new AppFrame();
 		if (fullmode) {
