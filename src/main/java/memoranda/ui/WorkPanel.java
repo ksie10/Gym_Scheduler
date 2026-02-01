@@ -31,7 +31,19 @@ public class WorkPanel extends JPanel {
 	JPanel panel = new JPanel();
 	CardLayout cardLayout1 = new CardLayout();
 
-	public JButton notesB = new JButton();
+    // Tab Colors
+    private static final Color COLOR_CHARCOAL = new Color(0x44, 0x44, 0x44);
+    private static final Color COLOR_SILVER = new Color(0xb8, 0xb8, 0xb8);
+    private static final Color COLOR_OLIVE = new Color(0x72, 0xa1, 0x14);
+    private static final Color COLOR_LIME = new Color(0x9d, 0xce, 0x0a);
+    private static final Color COLOR_SAGE = new Color(0x87, 0x9b, 0x89);
+
+    private static final Color TAB_SELECTED_BG = COLOR_OLIVE;
+    private static final Color TAB_UNSELECTED_BG = COLOR_SILVER;
+    private static final Color TAB_SELECTED_FG = Color.WHITE;
+    private static final Color TAB_UNSELECTED_FG = COLOR_CHARCOAL;
+
+    public JButton notesB = new JButton();
 	public DailyItemsPanel dailyItemsPanel = new DailyItemsPanel(this);
 	public ResourcesPanel filesPanel = new ResourcesPanel();
 	public JButton agendaB = new JButton();
@@ -62,13 +74,14 @@ public class WorkPanel extends JPanel {
 
 		this.setLayout(borderLayout1);
 		toolBar.setOrientation(JToolBar.VERTICAL);
-		toolBar.setBackground(Color.white);
+        toolBar.setBackground(TAB_UNSELECTED_BG);
 
 		toolBar.setBorderPainted(false);
 		toolBar.setFloatable(false);
 		panel.setLayout(cardLayout1);
 
-		agendaB.setBackground(Color.white);
+        agendaB.setBackground(TAB_UNSELECTED_BG);
+        agendaB.setForeground(TAB_UNSELECTED_FG);
 		agendaB.setMaximumSize(new Dimension(60, 80));
 		agendaB.setMinimumSize(new Dimension(30, 30));
 
@@ -94,7 +107,8 @@ public class WorkPanel extends JPanel {
 		agendaB.setMargin(new Insets(0, 0, 0, 0));
 		agendaB.setSelected(true);
 
-		eventsB.setBackground(Color.white);
+        eventsB.setBackground(TAB_UNSELECTED_BG);
+        eventsB.setForeground(TAB_UNSELECTED_FG);
 		eventsB.setMaximumSize(new Dimension(60, 80));
 		eventsB.setMinimumSize(new Dimension(30, 30));
 
@@ -143,10 +157,12 @@ public class WorkPanel extends JPanel {
 		tasksB.setMinimumSize(new Dimension(30, 30));
 		tasksB.setOpaque(false);
 		tasksB.setMaximumSize(new Dimension(60, 80));
-		tasksB.setBackground(Color.white);
+        tasksB.setBackground(TAB_UNSELECTED_BG);
+        tasksB.setForeground(TAB_UNSELECTED_FG);
 
 		notesB.setFont(new java.awt.Font("Dialog", 1, 10));
-		notesB.setBackground(Color.white);
+        notesB.setBackground(TAB_UNSELECTED_BG);
+        notesB.setForeground(TAB_UNSELECTED_FG);
 		notesB.setBorder(null);
 		notesB.setMaximumSize(new Dimension(60, 80));
 		notesB.setMinimumSize(new Dimension(30, 30));
@@ -195,7 +211,8 @@ public class WorkPanel extends JPanel {
 		filesB.setMinimumSize(new Dimension(30, 30));
 		filesB.setOpaque(false);
 		filesB.setMaximumSize(new Dimension(60, 80));
-		filesB.setBackground(Color.white);
+        filesB.setBackground(TAB_UNSELECTED_BG);
+        filesB.setForeground(TAB_UNSELECTED_FG);
 		this.add(toolBar, BorderLayout.WEST);
 		this.add(panel, BorderLayout.CENTER);
 		panel.add(dailyItemsPanel, "DAILYITEMS");
@@ -206,8 +223,9 @@ public class WorkPanel extends JPanel {
 		toolBar.add(notesB, null);
 		toolBar.add(filesB, null);
 		currentB = agendaB;
-		// Default blue color
-		currentB.setBackground(new Color(215, 225, 250));
+        // Apply selected style to default tab
+        currentB.setBackground(TAB_SELECTED_BG);
+        currentB.setForeground(TAB_SELECTED_FG);
 		currentB.setOpaque(true);
 
 		toolBar.setBorder(null);
@@ -265,11 +283,14 @@ public class WorkPanel extends JPanel {
 	}
 
 	void setCurrentButton(JButton cb) {
-		currentB.setBackground(Color.white);
+        // Reset previous tab to unselected style
+        currentB.setBackground(TAB_UNSELECTED_BG);
+        currentB.setForeground(TAB_UNSELECTED_FG);
 		currentB.setOpaque(false);
 		currentB = cb;
-		// Default color blue
-		currentB.setBackground(new Color(215, 225, 250));
+        // Apply selected style to new current tab
+        currentB.setBackground(TAB_SELECTED_BG);
+        currentB.setForeground(TAB_SELECTED_FG);
 		currentB.setOpaque(true);
 	}
 }
