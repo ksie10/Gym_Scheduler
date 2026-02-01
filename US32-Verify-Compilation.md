@@ -10,5 +10,5 @@ US32, "Verify compilation after changes," completed.
 - Project successfully builds in JDK 21 and 22
 
 ## Notes:
-- Warning currently exist in files that have not been modified by this Spring
+- Warning currently exist in files that have not been modified by this Sprint
 - No code changes were made
