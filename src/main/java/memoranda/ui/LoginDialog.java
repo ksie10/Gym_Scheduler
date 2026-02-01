@@ -77,22 +77,33 @@ public class LoginDialog extends JDialog {
         setLocationRelativeTo(getParent());
     }
 
-    private void onLogin(ActionEvent e) {
-        // Task 26: UI only. Minimal validation (non-empty) is fine here.
-        String u = getUsername();
-        String p = getPassword();
+ private void onLogin(ActionEvent e) {
+    String u = getUsername();
+    String p = getPassword();
 
-        if (u.isEmpty() || p.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                    "Please enter both username and password.",
-                    "Login",
-                    JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        succeeded = true;
-        dispose();
+    // Validation
+    if (!AuthService.isInputValid(u, p)) {
+        JOptionPane.showMessageDialog(this,
+                "Please enter both username and password.",
+                "Login",
+                JOptionPane.WARNING_MESSAGE);
+        return;
     }
+
+    // Verification
+    if (!AuthService.verify(u, p)) {
+        JOptionPane.showMessageDialog(this,
+                "Invalid username or password.",
+                "Login failed",
+                JOptionPane.ERROR_MESSAGE);
+        passwordField.setText("");
+        return;
+    }
+
+    succeeded = true;
+    dispose();
+}
+
 
     public boolean isSucceeded() {
         return succeeded;
