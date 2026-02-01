@@ -98,13 +98,13 @@ public class App {
     		// User cancelled login
     		System.exit(0);
 		}	
-
-		// Capture credentials
+		
 		String username = login.getUsername();
-		String password = login.getPassword();
-
-		// (Optional) temporary debug line; remove later if you want
+		System.setProperty("memoranda.user", username);
 		System.out.println("[DEBUG] Logged in as: " + username);
+
+
+
 
 
 		EventsScheduler.init();
