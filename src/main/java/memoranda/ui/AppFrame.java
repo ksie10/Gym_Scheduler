@@ -1,5 +1,6 @@
 package memoranda.ui;
-
+import memoranda.ui.App;
+import memoranda.ui.TrainerPanel;
 import java.awt.AWTEvent;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -85,11 +86,13 @@ public class AppFrame extends JFrame {
     JMenu jMenuEdit = new JMenu();
     JMenu jMenuFormat = new JMenu();
     JMenu jMenuInsert = new JMenu();
+    //public TrainerPanel trainerPanel;
+    public TrainerPanel trainerPanel = new TrainerPanel();
 
     public WorkPanel workPanel = new WorkPanel();
 
     //Eyad addition
-    public TrainerPanel trainerPanel = new TrainerPanel();
+    //public TrainerPanel trainerPanel = new TrainerPanel();
 
     HTMLEditor editor = workPanel.dailyItemsPanel.editorPanel.editor;
 

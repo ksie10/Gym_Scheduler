@@ -1,4 +1,6 @@
 package memoranda.ui;
+import memoranda.ui.App;
+import memoranda.ui.TrainerPanel;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -35,6 +37,8 @@ public class WorkPanel extends JPanel {
 	public JButton trainerB = new JButton("Trainers"); //Eyad addition
 	public DailyItemsPanel dailyItemsPanel = new DailyItemsPanel(this);
 	public ResourcesPanel filesPanel = new ResourcesPanel();
+	TrainerPanel trainerPanel;
+
 	public JButton agendaB = new JButton();
 	public JButton tasksB = new JButton();
 	public JButton eventsB = new JButton();
@@ -201,6 +205,12 @@ public class WorkPanel extends JPanel {
 		this.add(panel, BorderLayout.CENTER);
 		panel.add(dailyItemsPanel, "DAILYITEMS");
 		panel.add(filesPanel, "FILES");
+		//TrainerPanel trainerPanel = App.getFrame().trainerPanel;
+		//panel.add(trainerPanel, "TRAINERS");
+		trainerPanel = new TrainerPanel(); // create it
+		panel.add(trainerPanel, "TRAINERS"); // add to CardLayout with the key
+
+
 		toolBar.add(agendaB, null);
 		toolBar.add(eventsB, null);
 		toolBar.add(tasksB, null);
@@ -240,11 +250,12 @@ public class WorkPanel extends JPanel {
 			else if (pan.equals("FILES"))
 				filesB_actionPerformed(null);
 			else if (pan.equals("TRAINERS")) {
-				removeAll();
-				add(App.getFrame().trainerPanel, BorderLayout.CENTER);
-				revalidate();
-				repaint();
+				System.out.println("TRAINERS PANEL SELECTED");
+				cardLayout1.show(panel, "TRAINERS");
 			}
+
+
+
 
 		}
 	}
