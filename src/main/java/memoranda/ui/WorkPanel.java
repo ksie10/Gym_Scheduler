@@ -32,6 +32,7 @@ public class WorkPanel extends JPanel {
 	CardLayout cardLayout1 = new CardLayout();
 
 	public JButton notesB = new JButton();
+	public JButton trainerB = new JButton("Trainers"); //Eyad addition
 	public DailyItemsPanel dailyItemsPanel = new DailyItemsPanel(this);
 	public ResourcesPanel filesPanel = new ResourcesPanel();
 	public JButton agendaB = new JButton();
@@ -205,6 +206,17 @@ public class WorkPanel extends JPanel {
 		toolBar.add(tasksB, null);
 		toolBar.add(notesB, null);
 		toolBar.add(filesB, null);
+		toolBar.add(trainerB, null);
+
+		trainerB.addActionListener(new java.awt.event.ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				selectPanel("TRAINERS");
+				setCurrentButton(trainerB);
+				Context.put("CURRENT_PANEL", "TRAINERS");
+			}
+		});
+
+
 		currentB = agendaB;
 		// Default blue color
 		currentB.setBackground(new Color(215, 225, 250));
@@ -227,6 +239,13 @@ public class WorkPanel extends JPanel {
 				eventsB_actionPerformed(null);
 			else if (pan.equals("FILES"))
 				filesB_actionPerformed(null);
+			else if (pan.equals("TRAINERS")) {
+				removeAll();
+				add(App.getFrame().trainerPanel, BorderLayout.CENTER);
+				revalidate();
+				repaint();
+			}
+
 		}
 	}
 

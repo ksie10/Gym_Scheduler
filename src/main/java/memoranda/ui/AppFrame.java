@@ -56,7 +56,7 @@ import nu.xom.Document;
 import nu.xom.Element;
 import nu.xom.Elements;
 
-
+import memoranda.ui.TrainerPanel;
 /**
  * 
  * Copyright (c) 2003 Memoranda Team. http://memoranda.sf.net
@@ -87,6 +87,10 @@ public class AppFrame extends JFrame {
     JMenu jMenuInsert = new JMenu();
 
     public WorkPanel workPanel = new WorkPanel();
+
+    //Eyad addition
+    public TrainerPanel trainerPanel = new TrainerPanel();
+
     HTMLEditor editor = workPanel.dailyItemsPanel.editorPanel.editor;
 
     static Vector exitListeners = new Vector();
@@ -480,6 +484,7 @@ public class AppFrame extends JFrame {
         contentPane.add(splitPane, BorderLayout.CENTER);
         splitPane.add(projectsPanel, JSplitPane.TOP);
         splitPane.add(workPanel, JSplitPane.BOTTOM);
+
         jMenuEdit.add(jMenuEditUndo);
         jMenuEdit.add(jMenuEditRedo);
         jMenuEdit.addSeparator();
@@ -587,6 +592,17 @@ public class AppFrame extends JFrame {
         this.workPanel.eventsB.addActionListener(setMenusDisabled);
         this.workPanel.filesB.addActionListener(setMenusDisabled);
         this.workPanel.agendaB.addActionListener(setMenusDisabled);
+
+        // Eyad addition
+        this.workPanel.trainerB.addActionListener(
+                new ActionListener() {
+                    public void actionPerformed(ActionEvent e) {
+                        workPanel.selectPanel("TRAINERS");
+                        setEnabledEditorMenus(false);
+                    }
+                }
+        );
+
 
         this.workPanel.notesB.addActionListener(
                 new java.awt.event.ActionListener() {
