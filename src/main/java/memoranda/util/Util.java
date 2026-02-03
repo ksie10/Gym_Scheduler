@@ -22,6 +22,8 @@ import memoranda.date.CalendarDate;
 import memoranda.ui.App;
 import memoranda.ui.AppFrame;
 import memoranda.ui.ExceptionDialog;
+import memoranda.util.Context;
+
 
 import java.util.Random;
 
@@ -80,15 +82,38 @@ public class Util {
         return ret;*/
     }
 
-    public static String getEnvDir() {
-    	// Changed static building of getEnvDir
-    	// Now system-related path-separator is used
-		String p = System.getProperty("user.home") + File.separator 
-			+ ".jnotes2" + File.separator;
-        if (new File(p).isDirectory()) return p;
-        return System.getProperty("user.home") + File.separator 
-        	+ ".memoranda" + File.separator;
+  public static String getEnvDir() {
+    // legacy directory support
+    String legacy = System.getProperty("user.home") + File.separator
+            + ".jnotes2" + File.separator;
+
+    // username set by login
+    String u = System.getProperty("memoranda.user");
+    boolean hasUser = (u != null && u.trim().length() > 0);
+
+    if (new File(legacy).isDirectory()) {
+        if (hasUser) {
+            String userLegacy = legacy + u.trim() + File.separator;
+            new File(userLegacy).mkdirs();
+            return userLegacy;
+        }
+        return legacy;
     }
+
+    String base = System.getProperty("user.home") + File.separator
+            + ".memoranda" + File.separator;
+
+    if (hasUser) {
+        String userBase = base + u.trim() + File.separator;
+        new File(userBase).mkdirs();
+        return userBase;
+    }
+
+    new File(base).mkdirs();
+    return base;
+}
+
+
 
     public static String getCDATA(String s) {
       return "<![CDATA["+s+"]]>";

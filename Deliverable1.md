@@ -1,175 +1,204 @@
-# Sprint Documentation Template
+# Sprint 1 Documentation
 
-> **Important:** Ensure all fields are filled out in a clear and structured manner. Please use the format as shown below. For questions, use **blockquotes** and provide detailed explanations where required. 
-
-Make sure you refer to the [Kickoff Document](#) for additional details and guidelines. 
-
----
-
-## 1: Basic Information (To be completed before you start your Sprint)
-
-### Project Information:
-- **Topic Chosen**: Topic 5: Martial Arts Gym Scheduling System
-- **Sprint Number**: _Sprint number_1
-- **Scrum Master**: William McCracken
-- **Git Master**: Tyler Prim
-
-### Sprint Planning (For Sprint 1-3):
-Fill out your Sprint Planning here, based on the kickoff document and your team's discussions.
-
-#### Sprint Goal:
-- **Sprint Goal**: _By the end of Sprint 1, we will establish Scrum setup and workflow, delivering a rebranded Martial Arts Gym Scheduling system with a new name, logo, and updated splash screen at start-up._
-
-#### Product Backlog & Sprint Backlog:
-- **User Stories in Product Backlog**: _Number of User Stories added to the Product Backlog_
-- **User Stories in Sprint Backlog**: _Number of User Stories selected for this Sprint_
-
-#### Sprint Planning Questions:
-- **Why did you select these User Stories for this Sprint?**
-    > _Your Answer_
-
-- **Why do you think you can complete them in this Sprint?**
-    > _Your Answer_
-
-- **How do these User Stories align with the Sprint Goal?**
-    > _Your Answer_
-
-- **Do you have a clear idea of the tasks needed to complete these User Stories? (If not, please notify via Slack.)**
-    > _Your Answer_
+> **Important:** All fields are filled out clearly and in a structured manner.  
+> Refer to the Kickoff Document for additional details and guidelines.
 
 ---
 
-## 2: During the Sprint
+## 1. Basic Information  
+*(To be completed before you start your Sprint)*
 
-> Keep this section updated regularly with your meeting minutes, progress, and reflections. This will also assist you with your retrospective and contributions.
-
-### Meeting Minutes (Daily Scrum):
-Track meeting notes and progress. Fill in the table below during each Daily Scrum meeting.
-
-| **Date** | **Who Did Not Attend** | **Meeting Notes** | **Burndown Status** (Sprint 2 onwards) | **GitHub Actions Status** (Sprint 4 onwards) | **Additional Notes** |
-|----------|------------------------|-------------------|----------------------------------------|---------------------------------------------|----------------------|
-| _Date_   | _Name(s)_              | _Brief notes_     | _On track/Behind/Ahead_               | _Pass/Fail_                                 | _Other relevant info_ |
-| _Date_   | _Name(s)_              | _Brief notes_     | _On track/Behind/Ahead_               | _Pass/Fail_                                 | _Other relevant info_ |
+### Project Information
+- **Topic Chosen:** Topic 5 – Martial Arts Gym Scheduling System  
+- **Sprint Number:** Sprint 1  
+- **Scrum Master:** William McCracken  
+- **Git Master:** Tyler Prim  
 
 ---
 
-## 3: After the Sprint
+### Sprint Planning (Sprint 1–3)
 
-### Sprint Review (Answer as a team)
-#### Screen Cast Link:  
-- _Insert the link to your Sprint review screencast here._
+#### Sprint Goal
+> By the end of Sprint 1, we will establish Scrum setup and workflow, delivering a rebranded Martial Arts Gym Scheduling system with a new name, logo, and updated splash screen at start-up.
 
-#### Sprint Review Questions:
-- **What value did you create during this Sprint?**
-    > _Your Answer_
+#### Product Backlog & Sprint Backlog
+- **User Stories in Product Backlog:** _Recorded in Taiga_
+- **User Stories in Sprint Backlog:** _Recorded in Taiga_
 
-- **Do you feel you worked enough and met expectations?**
-    > _Your Answer_
+#### Sprint Planning Questions
 
-- **Did you meet the customers’ expectations? Why or why not?**
-    > _Your Answer_
+> **Why did you select these User Stories for this Sprint?**  
+These user stories were selected to manage base changes to the general project and begin completing topic criteria.
 
----
+> **Why do you think you can complete them in this Sprint?**  
+We believe these user stories are manageable within the given time. Dividing work across team members also improved feasibility.
 
-### Sprint Retrospective (Answer as a team, based on evidence)
-Provide clear answers based on your team’s actual data and performance.
+> **How do these User Stories align with the Sprint Goal?**  
+They focus on establishing Scrum workflow, rebranding, splash screen updates, and general project structure.
 
-- **Did you meet your Sprint Goal?**
-    > _Your Answer_
-
-- **Did you complete all User Stories in the Sprint Backlog?**
-    > _Yes/No and evidence_
-
-- **If not, what went wrong?**
-    > _Your Answer_
-
-- **Did you work at a consistent rate or velocity?**
-    > _Your Answer_ (Provide evidence: task completion rate, Git commit rate, etc.)
-
-- **Did you deliver business value and what was it?**
-    > _Your Answer_
-
-- **Did you follow the Scrum process (e.g., moving tasks, updating boards, etc.)?**
-    > _Your Answer_
-
-- **Is there anything you could improve for the next Sprint? (For the last Sprint mention what you would do if you were to continue)**
-    > _Your Answer_
-
-- **How do you feel about the Sprint? (Team optimism pulse)**
-    > _Your Answer_
+> **Do you have a clear idea of the tasks needed to complete these User Stories?**  
+Yes, the team had a clear understanding of the required tasks.
 
 ---
 
-### Burndown Chart (For Sprint 2 and 3):
-Please include a screenshot of your Burndown chart here, and provide a detailed analysis. 
-- **Analysis of Burndown**: _Why does it look like this? What would you improve?_
+## 2. During the Sprint
 
-> _Your Answer_
+### Meeting Minutes (Daily Scrum)
 
----
-
-## 4: Contributions (Document each team member’s contributions for the Sprint)
-
-> This section should be filled out by each team member. Below is the structure for how each team member will describe their contributions. You may copy and paste the template below for each person.
-
-### Team Member [Name]
-
-#### Consistency and Effort:
-- **Did you work consistently and contribute enough to the project?**
-    > _Your Answer_
-
-- **What business value did you deliver personally?**
-    > _Your Answer_
-
-#### GitHub Links to Work:
-Please provide the links to your key contributions on GitHub. Include **commits, pull requests**, and other important work items.
-
-- **GitHub Commits (Up to 5)**
-    - [Commit 1](link) - _Short description of what the commit is about_
-    - [Commit 2](link) - _Short description of what the commit is about_
-
-- **GitHub Pull Requests (Up to 3)**
-    - [PR 1](link) - _Short description of the PR_
-    - [PR 2](link) - _Short description of the PR_
-
-- **GitHub Unit Tests (Up to 3, start in Sprint 2)**
-    - [Test 1](link) - _Short description of the test_
-    - [Test 2](link) - _Short description of the test_
-
-- **Code Reviews (Up to 3, start in Sprint 2)**
-    - [Review 1](link) - _Short description of the code review_
-    - [Review 2](link) - _Short description of the code review_
-
-- **Static Analysis Contributions (Start in Sprint 3)**
-    - [Static Analysis 1](link) - _Short description of the analysis contribution_
-    - [Static Analysis 2](link) - _Short description of the analysis contribution_
+| Date | Who Did Not Attend | Meeting Notes | Burndown Status | GitHub Actions Status | Additional Notes |
+|-----|------------------|---------------|-----------------|----------------------|------------------|
+| 1/30/26 | Eyad Ghanem | Assigned one user story per person, paired reviewers, established workflow. Meeting 6:30–7:20 PM PST. | On Track | Pass | — |
+| 1/31/26 | Eyad Ghanem, Zachary Davis | Checked user story progress, PRs, deliverable writeup, video. Meeting 5:30–6:10 PM PST. | On Track | Pass | — |
+| 2/1/26 | Eyad Ghanem | Sprint documentation populated, deliverable prompts discussed. Meeting 5:30–6:10 PM PST. | On Track | Pass | — |
+| 2/2/26 | Eyad Ghanem, Zachary Davis, Tyler Prim | Reviewed Deliverable1.md, discussed video, added new user stories, started voting for Scrum/Git Master. | On Track | Pass | — |
 
 ---
 
-## 5: Sprint Completion Checklist (optional)
+## 3. After the Sprint
 
-Before submitting your Sprint deliverables, make sure to check the following items:
+### Sprint Review
 
-- [ ] This document is complete and well-formatted.
-- [ ] Your software is on the main branch on GitHub, it is tested and compiles/runs.
-- [ ] Your document is on your GitHub repository.
-- [ ] Read the Kickoff Document again to ensure you followed all instructions.
-- [ ] User Stories that were not completed have been moved to the next Sprint’s backlog.
-- [ ] Quality Policies are up-to-date and accurate.
-- [ ] Individual Sprint Surveys have been submitted (one per team member).
-  - [ ] Team member 1
-  - [ ] Team member 2
-- [ ] The original template has been copied for the next Sprint (except for the last Sprint).
-- [ ] New User Stories for the next Sprint are added and well-defined.
+**Screencast Link:**  
+https://youtu.be/GsT0qZv1VE8
 
-#### For the next Sprint:
-- [ ] New User Stories have acceptance tests and initial tasks.
-- [ ] The Taiga board is up-to-date.
-- [ ] Tasks for the next Sprint are clearly defined.
+#### Sprint Review Questions
+
+> **What value did you create during this Sprint?**  
+The team delivered a rebranded application with updated splash screen, improved UI consistency, and foundational login and persistence functionality.
+
+> **Do you feel you worked enough and met expectations?**  
+Yes, expectations were met through consistent collaboration and task completion.
+
+> **Did you meet the customers’ expectations? Why or why not?**  
+Yes, the delivered features met the defined Sprint Goal and topic requirements.
 
 ---
 
-### Additional Notes:
-- Please ensure that the links are clickable and lead directly to relevant content.
-- Double-check formatting to ensure easy readability and grading.
+### Sprint Retrospective
+
+> **Did you meet your Sprint Goal?**  
+Yes.
+
+> **Did you complete all User Stories in the Sprint Backlog?**  
+Yes – all assigned stories were completed and reviewed.
+
+> **Did you work at a consistent rate or velocity?**  
+Yes – steady progress was observed through commits, PRs, and completed stories.
+
+> **Did you deliver business value and what was it?**  
+Yes – rebranding, UI improvements, user login foundation, and system compatibility improvements.
+
+> **Did you follow the Scrum process?**  
+Yes – daily standups, task tracking, PR reviews, and approvals were followed.
+
+> **Is there anything you could improve for the next Sprint?**  
+Improve early synchronization of branches before PR creation.
+
+> **Team optimism pulse:**  
+Positive and confident moving into Sprint 2.
+
+---
+
+## 4. Contributions
+
+### Team Member: Tyler Prim
+**Consistency and Effort:**  
+Worked consistently, reviewed PRs, implemented login and persistence features, and communicated concerns.
+
+**Business Value Delivered:**  
+Implemented login UI, credential validation, and user-specific data persistence.
+
+**GitHub Commits:**
+- Task26 – Add login UI  
+- Task30 – Validate credentials  
+- Task31 – Load user-specific data  
+
+**Pull Requests:**
+- US10-login-UI – Integrated login functionality into `dev`
+
+---
+
+### Team Member: William McCracken
+**Consistency and Effort:**  
+Coordinated team as Scrum Master and completed assigned user story.
+
+**Business Value Delivered:**  
+Created new logo and application name displayed on splash screen.
+
+**GitHub Commits:**
+- US1 image – Added logo image  
+- US1 logo and name – Updated branding  
+- Merge PR #7 – Reviewed and merged changes
+
+**Pull Requests:**
+- US1 logo name
+
+---
+
+### Team Member: Kit Siegel
+**Consistency and Effort:**  
+Active in Slack, meetings, and contributed to UI improvements and video compilation.
+
+**Business Value Delivered:**  
+Improved tab color hierarchy and Look & Feel preferences.
+
+**GitHub Commits:**
+- US6 – Initialize Look and Feel radio buttons  
+- US6 – Remove unnecessary Preferences options  
+- US7 – Tab color updates  
+- US7 – Events panel background fix  
+
+**Pull Requests:**
+- Implemented consistent tab color scheme  
+- Fixed Preferences dialog Look & Feel initialization
+
+---
+
+### Team Member: Nick Hayter
+**Consistency and Effort:**  
+Completed user stories, attended standups, reviewed teammate PRs.
+
+**Business Value Delivered:**  
+Improved UI text clarity and added navigation icon proof of concept.
+
+**GitHub Commits:**
+- US5 – Replace Spanish UI text with English  
+- US4 – Navigation icon proof of concept  
+
+**Pull Requests:**
+- Approved US10 Login UI after local testing
+
+---
+
+### Team Member: Eyad Ghanem
+**Consistency and Effort:**  
+Completed assigned stories, implemented and tested trainer functionality.
+
+**Business Value Delivered:**  
+Implemented Trainer feature with model, manager, and UI integration.
+
+**GitHub Commits:**
+- Task37 – Trainer model and manager  
+- Task38 – TrainerPanel integration  
+- Integrated Trainer into WorkPanel  
+
+**Pull Requests:**
+- US18 – Trainer feature implementation
+
+---
+
+### Team Member: Zachary Davis
+**Consistency and Effort:**  
+Contributed consistently and focused on build compatibility.
+
+**Business Value Delivered:**  
+Ensured project builds across JDK 18–22.
+
+**GitHub Commits:**
+- US32 – Verify compilation  
+- US32 – Fix compilation issues  
+
+**Pull Requests:**
+- PR14 – Added verification documentation  
+- PR10 – Approved branding changes after testing
 
