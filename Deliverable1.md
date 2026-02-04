@@ -22,8 +22,8 @@
 > By the end of Sprint 1, we will establish Scrum setup and workflow, delivering a rebranded Martial Arts Gym Scheduling system with a new name, logo, and updated splash screen at start-up.
 
 #### Product Backlog & Sprint Backlog
-- **User Stories in Product Backlog:** _Recorded in Taiga_
-- **User Stories in Sprint Backlog:** _Recorded in Taiga_
+- **User Stories in Product Backlog:** _3_
+- **User Stories in Sprint Backlog:** _10_
 
 #### Sprint Planning Questions
 
@@ -51,6 +51,7 @@ Yes, the team had a clear understanding of the required tasks.
 | 1/31/26 | Eyad Ghanem, Zachary Davis | Checked user story progress, PRs, deliverable writeup, video. Meeting 5:30–6:10 PM PST. | On Track | Pass | — |
 | 2/1/26 | Eyad Ghanem | Sprint documentation populated, deliverable prompts discussed. Meeting 5:30–6:10 PM PST. | On Track | Pass | — |
 | 2/2/26 | Eyad Ghanem, Zachary Davis, Tyler Prim | Reviewed Deliverable1.md, discussed video, added new user stories, started voting for Scrum/Git Master. | On Track | Pass | — |
+| 2/3/26 | Eyad Ghanem,Tyler Prim | Finished the “After the Sprint” Deliverable1.md documentation, including Sprint review and sprint retrospective. Added User Stories to Sprint Backlog with points. Discussed future standup meetings. Standup meeting scheduled 5:30 pm PST and completed 7:00 PM PST.| On Track | Pass | — |
 
 ---
 
@@ -109,12 +110,12 @@ Worked consistently, reviewed PRs, implemented login and persistence features, a
 Implemented login UI, credential validation, and user-specific data persistence.
 
 **GitHub Commits:**
-- Task26 – Add login UI  
-- Task30 – Validate credentials  
-- Task31 – Load user-specific data  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/13/commits/a24423ae86a56803f443132a62005024fe8f1e8b – Add login UI  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/13/commits/017006b37e1a6bac627f009a98f03026bcbcea40 – Validate credentials  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/13/commits/fab547d563ef9f8a31d5b287d5028e5cbcc946cd – Load user-specific data  
 
 **Pull Requests:**
-- US10-login-UI – Integrated login functionality into `dev`
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/13 – Integrated login functionality into `dev`
 
 ---
 
@@ -126,12 +127,12 @@ Coordinated team as Scrum Master and completed assigned user story.
 Created new logo and application name displayed on splash screen.
 
 **GitHub Commits:**
-- US1 image – Added logo image  
-- US1 logo and name – Updated branding  
-- Merge PR #7 – Reviewed and merged changes
+- https://github.com/amehlhase316/SER316-S26A-Rhine/commit/67ed917067a31d9254b712313c8eabab94c5d04f – Added logo image  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/commit/1d1a2d0e0b2ca2419b3b387e439f8637db5b5795 – Updated branding  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/commit/9366c791b9e4b5eafa145dee43ee471895214989 – Reviewed and merged changes
 
 **Pull Requests:**
-- US1 logo name
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/10 - US1 logo name
 
 ---
 
@@ -143,14 +144,14 @@ Active in Slack, meetings, and contributed to UI improvements and video compilat
 Improved tab color hierarchy and Look & Feel preferences.
 
 **GitHub Commits:**
-- US6 – Initialize Look and Feel radio buttons  
-- US6 – Remove unnecessary Preferences options  
-- US7 – Tab color updates  
-- US7 – Events panel background fix  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/8/commits/99e6e8a5fc23df00536c24fac576c12387c48170 – Initialize Look and Feel radio buttons  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/8/changes/f64e70c6551cc40d5014b95ec74a9880065e73bf – Remove unnecessary Preferences options  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/9/changes/b33e083ed2570452d13aa03972b090edd5bda4cf – Tab color updates  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/9/changes/b9550f2430ba90e1c3c0589644acff9c0f881edf – Events panel background fix  
 
 **Pull Requests:**
-- Implemented consistent tab color scheme  
-- Fixed Preferences dialog Look & Feel initialization
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/9 - Implemented consistent tab color scheme  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/8 - Fixed Preferences dialog Look & Feel initialization
 
 ---
 
@@ -162,11 +163,11 @@ Completed user stories, attended standups, reviewed teammate PRs.
 Improved UI text clarity and added navigation icon proof of concept.
 
 **GitHub Commits:**
-- US5 – Replace Spanish UI text with English  
-- US4 – Navigation icon proof of concept  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/11 – Replace Spanish UI text with English  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/12 – Navigation icon proof of concept  
 
 **Pull Requests:**
-- Approved US10 Login UI after local testing
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/13 - Approved US10 Login UI after local testing
 
 ---
 
@@ -178,12 +179,12 @@ Completed assigned stories, implemented and tested trainer functionality.
 Implemented Trainer feature with model, manager, and UI integration.
 
 **GitHub Commits:**
-- Task37 – Trainer model and manager  
-- Task38 – TrainerPanel integration  
-- Integrated Trainer into WorkPanel  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/15/changes/8ce4fe3f9d4506c02965ce8cf03d562b9a4255e2 – Trainer model and manager  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/15/changes/09aa41deef7f3bc629134e93917463b502e5d3f1 – TrainerPanel integration  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/15/changes/ee1b75be401860ed9c16d7198148c96c160840c9 - Integrated Trainer into WorkPanel  
 
 **Pull Requests:**
-- US18 – Trainer feature implementation
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pulls – Trainer feature implementation
 
 ---
 
@@ -195,10 +196,10 @@ Contributed consistently and focused on build compatibility.
 Ensured project builds across JDK 18–22.
 
 **GitHub Commits:**
-- US32 – Verify compilation  
-- US32 – Fix compilation issues  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/commit/6854f45cad33fac150be57429549600aba712b80 – Verify compilation  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/commit/e6020a64a640db29ba5216631b737922bb7cdee8 – Fix compilation issues  
 
 **Pull Requests:**
-- PR14 – Added verification documentation  
-- PR10 – Approved branding changes after testing
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/14 – Added verification documentation  
+- https://github.com/amehlhase316/SER316-S26A-Rhine/pull/10 – Approved branding changes after testing
 
