@@ -1,0 +1,297 @@
+package memoranda.ui;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JPopupMenu;
+import javax.swing.JScrollPane;
+import javax.swing.JToolBar;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+
+import memoranda.EligibilityService;
+import memoranda.Student;
+import memoranda.StudentManager;
+import memoranda.date.CalendarDate;
+import memoranda.util.Local;
+
+public class StudentPanel extends JPanel {
+    BorderLayout borderLayout1 = new BorderLayout();
+    JToolBar studentsToolBar = new JToolBar();
+    JButton newStudentB = new JButton();
+    JButton editStudentB = new JButton();
+    JButton removeStudentB = new JButton();
+    JButton refreshB = new JButton();
+    JScrollPane scrollPane = new JScrollPane();
+    StudentTable studentsTable = new StudentTable();
+    JPopupMenu studentPPMenu = new JPopupMenu();
+    JMenuItem ppEditStudent = new JMenuItem();
+    JMenuItem ppRemoveStudent = new JMenuItem();
+    JMenuItem ppNewStudent = new JMenuItem();
+    JMenuItem ppRecordAttendance = new JMenuItem();
+
+    public StudentPanel() {
+        try {
+            jbInit();
+        } catch (Exception ex) {
+            new ExceptionDialog(ex);
+        }
+    }
+
+    void jbInit() throws Exception {
+        studentsToolBar.setFloatable(false);
+
+        newStudentB.setIcon(
+                new ImageIcon(memoranda.ui.AppFrame.class.getResource("/ui/icons/event_new.png")));
+        newStudentB.setEnabled(true);
+        newStudentB.setMaximumSize(new Dimension(24, 24));
+        newStudentB.setMinimumSize(new Dimension(24, 24));
+        newStudentB.setToolTipText("New student");
+        newStudentB.setRequestFocusEnabled(false);
+        newStudentB.setPreferredSize(new Dimension(24, 24));
+        newStudentB.setFocusable(false);
+        newStudentB.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                newStudentB_actionPerformed(e);
+            }
+        });
+        newStudentB.setBorderPainted(false);
+
+        editStudentB.setBorderPainted(false);
+        editStudentB.setFocusable(false);
+        editStudentB.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                editStudentB_actionPerformed(e);
+            }
+        });
+        editStudentB.setPreferredSize(new Dimension(24, 24));
+        editStudentB.setRequestFocusEnabled(false);
+        editStudentB.setToolTipText("Edit student");
+        editStudentB.setMinimumSize(new Dimension(24, 24));
+        editStudentB.setMaximumSize(new Dimension(24, 24));
+        editStudentB.setEnabled(false);
+        editStudentB.setIcon(
+                new ImageIcon(memoranda.ui.AppFrame.class.getResource("/ui/icons/event_edit.png")));
+
+        removeStudentB.setBorderPainted(false);
+        removeStudentB.setFocusable(false);
+        removeStudentB.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                removeStudentB_actionPerformed(e);
+            }
+        });
+        removeStudentB.setPreferredSize(new Dimension(24, 24));
+        removeStudentB.setRequestFocusEnabled(false);
+        removeStudentB.setToolTipText("Remove student");
+        removeStudentB.setMinimumSize(new Dimension(24, 24));
+        removeStudentB.setMaximumSize(new Dimension(24, 24));
+        removeStudentB.setEnabled(false);
+        removeStudentB.setIcon(
+                new ImageIcon(memoranda.ui.AppFrame.class.getResource("/ui/icons/event_remove.png")));
+
+        refreshB.setBorderPainted(false);
+        refreshB.setFocusable(false);
+        refreshB.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                refreshB_actionPerformed(e);
+            }
+        });
+        refreshB.setPreferredSize(new Dimension(24, 24));
+        refreshB.setRequestFocusEnabled(false);
+        refreshB.setToolTipText("Refresh student list");
+        refreshB.setMinimumSize(new Dimension(24, 24));
+        refreshB.setMaximumSize(new Dimension(24, 24));
+        refreshB.setText("↻");
+
+        this.setLayout(borderLayout1);
+        scrollPane.getViewport().setBackground(Color.white);
+        studentsTable.setMaximumSize(new Dimension(32767, 32767));
+        studentsTable.setRowHeight(24);
+
+        ppEditStudent.setFont(new java.awt.Font("Dialog", 1, 11));
+        ppEditStudent.setText("Edit student...");
+        ppEditStudent.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                ppEditStudent_actionPerformed(e);
+            }
+        });
+        ppEditStudent.setEnabled(false);
+        ppEditStudent.setIcon(
+                new ImageIcon(memoranda.ui.AppFrame.class.getResource("/ui/icons/event_edit.png")));
+
+        ppRemoveStudent.setFont(new java.awt.Font("Dialog", 1, 11));
+        ppRemoveStudent.setText("Remove student");
+        ppRemoveStudent.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                ppRemoveStudent_actionPerformed(e);
+            }
+        });
+        ppRemoveStudent.setIcon(
+                new ImageIcon(memoranda.ui.AppFrame.class.getResource("/ui/icons/event_remove.png")));
+        ppRemoveStudent.setEnabled(false);
+
+        ppNewStudent.setFont(new java.awt.Font("Dialog", 1, 11));
+        ppNewStudent.setText("New student...");
+        ppNewStudent.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                ppNewStudent_actionPerformed(e);
+            }
+        });
+        ppNewStudent.setIcon(
+                new ImageIcon(memoranda.ui.AppFrame.class.getResource("/ui/icons/event_new.png")));
+
+        ppRecordAttendance.setFont(new java.awt.Font("Dialog", 1, 11));
+        ppRecordAttendance.setText("Record attendance...");
+        ppRecordAttendance.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                ppRecordAttendance_actionPerformed(e);
+            }
+        });
+        ppRecordAttendance.setEnabled(false);
+
+        scrollPane.getViewport().add(studentsTable, null);
+        this.add(scrollPane, BorderLayout.CENTER);
+        studentsToolBar.add(newStudentB, null);
+        studentsToolBar.add(editStudentB, null);
+        studentsToolBar.add(removeStudentB, null);
+        studentsToolBar.addSeparator(new Dimension(8, 24));
+        studentsToolBar.add(refreshB, null);
+
+        this.add(studentsToolBar, BorderLayout.NORTH);
+
+        studentPPMenu.add(ppNewStudent);
+        studentPPMenu.add(ppEditStudent);
+        studentPPMenu.add(ppRemoveStudent);
+        studentPPMenu.addSeparator();
+        studentPPMenu.add(ppRecordAttendance);
+
+        PopupListener ppListener = new PopupListener();
+        scrollPane.addMouseListener(ppListener);
+        studentsTable.addMouseListener(ppListener);
+
+        studentsTable.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
+            public void valueChanged(ListSelectionEvent e) {
+                boolean enbl = studentsTable.getSelectedRow() > -1;
+                editStudentB.setEnabled(enbl);
+                ppEditStudent.setEnabled(enbl);
+                removeStudentB.setEnabled(enbl);
+                ppRemoveStudent.setEnabled(enbl);
+                ppRecordAttendance.setEnabled(enbl);
+            }
+        });
+
+        studentsTable.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent e) {
+                if (e.getClickCount() == 2) {
+                    editStudentB_actionPerformed(null);
+                }
+            }
+        });
+    }
+
+    void newStudentB_actionPerformed(ActionEvent e) {
+        String name = JOptionPane.showInputDialog(this, "Student Name:", "New Student", JOptionPane.PLAIN_MESSAGE);
+        if (name != null && !name.trim().isEmpty()) {
+            String email = JOptionPane.showInputDialog(this, "Email:", "New Student", JOptionPane.PLAIN_MESSAGE);
+            String phone = JOptionPane.showInputDialog(this, "Phone:", "New Student", JOptionPane.PLAIN_MESSAGE);
+            StudentManager.createStudent(name, email != null ? email : "", phone != null ? phone : "", "White", CalendarDate.today());
+            studentsTable.refresh();
+        }
+    }
+
+    void editStudentB_actionPerformed(ActionEvent e) {
+        int row = studentsTable.getSelectedRow();
+        if (row > -1) {
+            Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
+            String name = JOptionPane.showInputDialog(this, "Student Name:", student.getName());
+            if (name != null && !name.trim().isEmpty()) {
+                student.setName(name);
+                String email = JOptionPane.showInputDialog(this, "Email:", student.getEmail());
+                if (email != null) {
+                    student.setEmail(email);
+                }
+                String phone = JOptionPane.showInputDialog(this, "Phone:", student.getPhone());
+                if (phone != null) {
+                    student.setPhone(phone);
+                }
+                StudentManager.updateStudent(student);
+                studentsTable.refresh();
+            }
+        }
+    }
+
+    void removeStudentB_actionPerformed(ActionEvent e) {
+        int row = studentsTable.getSelectedRow();
+        if (row > -1) {
+            Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
+            int result = JOptionPane.showConfirmDialog(
+                    this,
+                    "Remove student '" + student.getName() + "'?",
+                    "Remove Student",
+                    JOptionPane.YES_NO_OPTION);
+            if (result == JOptionPane.YES_OPTION) {
+                StudentManager.removeStudent(student.getID());
+                studentsTable.refresh();
+            }
+        }
+    }
+
+    void refreshB_actionPerformed(ActionEvent e) {
+        EligibilityService.updateAllStudentEligibility();
+        studentsTable.refresh();
+    }
+
+    void ppNewStudent_actionPerformed(ActionEvent e) {
+        newStudentB_actionPerformed(e);
+    }
+
+    void ppEditStudent_actionPerformed(ActionEvent e) {
+        editStudentB_actionPerformed(e);
+    }
+
+    void ppRemoveStudent_actionPerformed(ActionEvent e) {
+        removeStudentB_actionPerformed(e);
+    }
+
+    void ppRecordAttendance_actionPerformed(ActionEvent e) {
+        int row = studentsTable.getSelectedRow();
+        if (row > -1) {
+            Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
+            String classType = JOptionPane.showInputDialog(this, "Class Type:", "Record Attendance", JOptionPane.PLAIN_MESSAGE);
+            if (classType != null && !classType.trim().isEmpty()) {
+                EligibilityService.recordAttendance(student, classType, CalendarDate.today());
+                studentsTable.refresh();
+                JOptionPane.showMessageDialog(this, "Attendance recorded for " + student.getName());
+            }
+        }
+    }
+
+    class PopupListener extends MouseAdapter {
+        public void mousePressed(MouseEvent e) {
+            maybeShowPopup(e);
+        }
+
+        public void mouseReleased(MouseEvent e) {
+            maybeShowPopup(e);
+        }
+
+        private void maybeShowPopup(MouseEvent e) {
+            if (e.isPopupTrigger()) {
+                studentPPMenu.show(e.getComponent(), e.getX(), e.getY());
+            }
+        }
+    }
+
+    public void refresh() {
+        studentsTable.refresh();
+    }
+}
