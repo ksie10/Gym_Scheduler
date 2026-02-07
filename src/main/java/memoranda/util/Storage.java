@@ -48,7 +48,7 @@ public interface Storage {
 
     void openStudentManager();
     void storeStudentManager();
-    
+
     void restoreContext();
     void storeContext(); 
        
