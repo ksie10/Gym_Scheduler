@@ -47,7 +47,6 @@ public class WorkPanel extends JPanel {
     private static final Color TAB_SELECTED_FG = Color.WHITE;
     private static final Color TAB_UNSELECTED_FG = COLOR_CHARCOAL;
 
-    public JButton notesB = new JButton();
 	public DailyItemsPanel dailyItemsPanel = new DailyItemsPanel(this);
 	public ResourcesPanel filesPanel = new ResourcesPanel();
 	TrainerPanel trainerPanel;
