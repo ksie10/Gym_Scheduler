@@ -233,6 +233,9 @@ public class AppFrame extends JFrame {
     JMenuItem jMenuGoToday = new JMenuItem(
             workPanel.dailyItemsPanel.calendar.todayAction);
 
+    // US19 task 93: Initializes jMenuGoPublicClassSchedule
+    JMenuItem jMenuGoPublicClassSchedule = new JMenuItem();
+
     JMenuItem jMenuEditPref = new JMenuItem(preferencesAction);
 
     JMenu jMenuInsertSpecial = new JMenu();
@@ -263,7 +266,7 @@ public class AppFrame extends JFrame {
         contentPane.setLayout(borderLayout1);
         //this.setSize(new Dimension(800, 500));
         //this.setTitle("Memoranda - " + CurrentProject.get().getTitle());
-        this.setTitle("Martial Arts Gym");
+        this.setTitle("Rhine Martial Arts");
         //Added a space to App.VERSION_INFO to make it look some nicer
         statusBar.setText(" Version:" + App.VERSION_INFO + " (Build "
                 + App.BUILD_INFO + " )");
@@ -559,6 +562,18 @@ public class AppFrame extends JFrame {
         workPanel.setBorder(null);
 
         setEnabledEditorMenus(false);
+
+        // US19 task 93: Successfully sets and implements the schedular UI in Go
+        jMenuGoPublicClassSchedule.setText("Schedule Public Class");
+        jMenuGoPublicClassSchedule.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                new PublicClassScheduleDialog(AppFrame.this).setVisible(true);
+            }
+        });
+
+        // US19 task 93: Adds public class schedule menu
+        jMenuGo.addSeparator();
+        jMenuGo.add(jMenuGoPublicClassSchedule);
 
         projectsPanel.AddExpandListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
