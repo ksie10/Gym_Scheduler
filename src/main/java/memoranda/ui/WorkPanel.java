@@ -35,7 +35,9 @@ public class WorkPanel extends JPanel {
 
 	public JButton notesB = new JButton();
 	public JButton trainerB = new JButton("Trainers"); //Eyad addition
-    // Tab Colors
+    public JButton trainerAppointmentsB = new JButton("Appointments");
+
+	// Tab Colors
     private static final Color COLOR_CHARCOAL = new Color(0x44, 0x44, 0x44);
     private static final Color COLOR_SILVER = new Color(0xb8, 0xb8, 0xb8);
     private static final Color COLOR_OLIVE = new Color(0x72, 0xa1, 0x14);
@@ -50,6 +52,8 @@ public class WorkPanel extends JPanel {
 	public DailyItemsPanel dailyItemsPanel = new DailyItemsPanel(this);
 	public ResourcesPanel filesPanel = new ResourcesPanel();
 	TrainerPanel trainerPanel;
+	public TrainerAppointmentsPanel trainerAppointmentsPanel;
+
 
 	public JButton agendaB = new JButton();
 	public JButton tasksB = new JButton();
@@ -240,14 +244,32 @@ public class WorkPanel extends JPanel {
 		//panel.add(trainerPanel, "TRAINERS");
 		trainerPanel = new TrainerPanel(); // create it
 		panel.add(trainerPanel, "TRAINERS"); // add to CardLayout with the key
-
-
-		toolBar.add(agendaB, null);
+		trainerAppointmentsPanel = new TrainerAppointmentsPanel(); // use field
+		panel.add(trainerAppointmentsPanel, "TRAINER_APPOINTMENTS");
+		
 		toolBar.add(eventsB, null);
 		toolBar.add(tasksB, null);
 		toolBar.add(notesB, null);
 		toolBar.add(filesB, null);
 		toolBar.add(trainerB, null);
+
+		toolBar.add(trainerAppointmentsB);
+		trainerAppointmentsB.setFont(new java.awt.Font("Dialog", 1, 10));
+		trainerAppointmentsB.setBackground(TAB_UNSELECTED_BG);
+		trainerAppointmentsB.setForeground(TAB_UNSELECTED_FG);
+		trainerAppointmentsB.setBorderPainted(false);
+		trainerAppointmentsB.setFocusPainted(false);
+		trainerAppointmentsB.setContentAreaFilled(false);
+		trainerAppointmentsB.setHorizontalTextPosition(SwingConstants.CENTER);
+		trainerAppointmentsB.setVerticalTextPosition(SwingConstants.BOTTOM);
+		
+		trainerAppointmentsB.addActionListener(e -> {
+			selectPanel("TRAINER_APPOINTMENTS");
+			setCurrentButton(trainerAppointmentsB);
+			trainerAppointmentsPanel.refreshTable(); 
+			Context.put("CURRENT_PANEL", "TRAINER_APPOINTMENTS");
+		});
+
 
 		trainerB.addActionListener(new java.awt.event.ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -285,6 +307,10 @@ public class WorkPanel extends JPanel {
 				System.out.println("TRAINERS PANEL SELECTED");
 				cardLayout1.show(panel, "TRAINERS");
 			}
+			else if (pan.equals("TRAINER_APPOINTMENTS")) {
+				cardLayout1.show(panel, "TRAINER_APPOINTMENTS");
+			}
+
 
 
 
