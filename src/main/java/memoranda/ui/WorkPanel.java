@@ -1,4 +1,6 @@
 package memoranda.ui;
+import memoranda.ui.App;
+import memoranda.ui.TrainerPanel;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -31,6 +33,8 @@ public class WorkPanel extends JPanel {
 	JPanel panel = new JPanel();
 	CardLayout cardLayout1 = new CardLayout();
 
+	public JButton notesB = new JButton();
+	public JButton trainerB = new JButton("Trainers"); //Eyad addition
     // Tab Colors
     private static final Color COLOR_CHARCOAL = new Color(0x44, 0x44, 0x44);
     private static final Color COLOR_SILVER = new Color(0xb8, 0xb8, 0xb8);
@@ -43,9 +47,10 @@ public class WorkPanel extends JPanel {
     private static final Color TAB_SELECTED_FG = Color.WHITE;
     private static final Color TAB_UNSELECTED_FG = COLOR_CHARCOAL;
 
-    public JButton notesB = new JButton();
 	public DailyItemsPanel dailyItemsPanel = new DailyItemsPanel(this);
 	public ResourcesPanel filesPanel = new ResourcesPanel();
+	TrainerPanel trainerPanel;
+
 	public JButton agendaB = new JButton();
 	public JButton tasksB = new JButton();
 	public JButton eventsB = new JButton();
@@ -231,11 +236,28 @@ public class WorkPanel extends JPanel {
 		this.add(panel, BorderLayout.CENTER);
 		panel.add(dailyItemsPanel, "DAILYITEMS");
 		panel.add(filesPanel, "FILES");
+		//TrainerPanel trainerPanel = App.getFrame().trainerPanel;
+		//panel.add(trainerPanel, "TRAINERS");
+		trainerPanel = new TrainerPanel(); // create it
+		panel.add(trainerPanel, "TRAINERS"); // add to CardLayout with the key
+
+
 		toolBar.add(agendaB, null);
 		toolBar.add(eventsB, null);
 		toolBar.add(tasksB, null);
 		toolBar.add(notesB, null);
 		toolBar.add(filesB, null);
+		toolBar.add(trainerB, null);
+
+		trainerB.addActionListener(new java.awt.event.ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				selectPanel("TRAINERS");
+				setCurrentButton(trainerB);
+				Context.put("CURRENT_PANEL", "TRAINERS");
+			}
+		});
+
+
 		currentB = agendaB;
         // Apply selected style to default tab
         currentB.setBackground(TAB_SELECTED_BG);
@@ -259,6 +281,14 @@ public class WorkPanel extends JPanel {
 				eventsB_actionPerformed(null);
 			else if (pan.equals("FILES"))
 				filesB_actionPerformed(null);
+			else if (pan.equals("TRAINERS")) {
+				System.out.println("TRAINERS PANEL SELECTED");
+				cardLayout1.show(panel, "TRAINERS");
+			}
+
+
+
+
 		}
 	}
 
