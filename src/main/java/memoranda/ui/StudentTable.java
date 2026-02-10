@@ -53,17 +53,21 @@ public class StudentTable extends JTable {
                         table, value, isSelected, hasFocus, row, column);
 
                 Student student = (Student) getModel().getValueAt(row, STUDENT);
+                boolean eligible = student.isEligibleForAdvancement();
 
-                if (student.isEligibleForAdvancement()) {
+                if (eligible) {
+                    Color lightGreen = new Color(200, 255, 200);
                     if (!isSelected) {
-                        comp.setBackground(new Color(200, 255, 200));
+                        comp.setBackground(lightGreen);
                     }
-                    comp.setFont(comp.getFont().deriveFont(Font.BOLD));
+                    Font boldFont = comp.getFont().deriveFont(Font.BOLD);
+                    comp.setFont(boldFont);
                 } else {
                     if (!isSelected) {
                         comp.setBackground(Color.WHITE);
                     }
-                    comp.setFont(comp.getFont().deriveFont(Font.PLAIN));
+                    Font normalFont = comp.getFont().deriveFont(Font.PLAIN);
+                    comp.setFont(normalFont);
                 }
 
                 return comp;

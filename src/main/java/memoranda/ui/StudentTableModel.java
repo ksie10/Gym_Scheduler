@@ -48,24 +48,36 @@ public class StudentTableModel extends AbstractTableModel {
 
     public Object getValueAt(int row, int col) {
         Student student = (Student) students.get(row);
-        switch (col) {
-            case 0:
-                return student.getName();
-            case 1:
-                return student.getEmail();
-            case 2:
-                return student.getCurrentBeltRank();
-            case 3:
-                return new Integer(student.getClassesAtCurrentBelt());
-            case 4:
-                return new Integer(student.getTotalClassesAttended());
-            case 5:
-                return student.isEligibleForAdvancement() ? "Yes" : "No";
-            case STUDENT_ID:
-                return student.getID();
-            case STUDENT:
-                return student;
+        
+        if (col == 0) {
+            return student.getName();
         }
+        if (col == 1) {
+            return student.getEmail();
+        }
+        if (col == 2) {
+            return student.getCurrentBeltRank();
+        }
+        if (col == 3) {
+            return student.getClassesAtCurrentBelt();
+        }
+        if (col == 4) {
+            return student.getTotalClassesAttended();
+        }
+        if (col == 5) {
+            if (student.isEligibleForAdvancement()) {
+                return "Yes";
+            } else {
+                return "No";
+            }
+        }
+        if (col == STUDENT_ID) {
+            return student.getID();
+        }
+        if (col == STUDENT) {
+            return student;
+        }
+        
         return null;
     }
 
@@ -74,13 +86,10 @@ public class StudentTableModel extends AbstractTableModel {
     }
 
     public Class getColumnClass(int col) {
-        switch (col) {
-            case 3:
-            case 4:
-                return Integer.class;
-            default:
-                return String.class;
+        if (col == 3 || col == 4) {
+            return Integer.class;
         }
+        return String.class;
     }
 
     public boolean isCellEditable(int row, int col) {
