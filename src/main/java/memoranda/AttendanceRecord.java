@@ -36,7 +36,10 @@ public class AttendanceRecord {
 
     public String getClassType() {
         Attribute attr = _element.getAttribute("classType");
-        return attr != null ? attr.getValue() : "";
+        if (attr == null) {
+            return "";
+        }
+        return attr.getValue();
     }
 
     public void setClassType(String classType) {
@@ -45,7 +48,10 @@ public class AttendanceRecord {
 
     public String getNotes() {
         Attribute attr = _element.getAttribute("notes");
-        return attr != null ? attr.getValue() : "";
+        if (attr == null) {
+            return "";
+        }
+        return attr.getValue();
     }
 
     public void setNotes(String notes) {

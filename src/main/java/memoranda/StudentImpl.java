@@ -25,7 +25,10 @@ public class StudentImpl implements Student {
 
     public String getName() {
         Attribute attr = _element.getAttribute("name");
-        return attr != null ? attr.getValue() : "";
+        if (attr == null) {
+            return "";
+        }
+        return attr.getValue();
     }
 
     public void setName(String name) {
@@ -34,7 +37,10 @@ public class StudentImpl implements Student {
 
     public String getEmail() {
         Attribute attr = _element.getAttribute("email");
-        return attr != null ? attr.getValue() : "";
+        if (attr == null) {
+            return "";
+        }
+        return attr.getValue();
     }
 
     public void setEmail(String email) {
@@ -43,7 +49,10 @@ public class StudentImpl implements Student {
 
     public String getPhone() {
         Attribute attr = _element.getAttribute("phone");
-        return attr != null ? attr.getValue() : "";
+        if (attr == null) {
+            return "";
+        }
+        return attr.getValue();
     }
 
     public void setPhone(String phone) {
@@ -52,7 +61,10 @@ public class StudentImpl implements Student {
 
     public String getCurrentBeltRank() {
         Attribute attr = _element.getAttribute("currentBeltRank");
-        return attr != null ? attr.getValue() : "White";
+        if (attr == null) {
+            return "White";
+        }
+        return attr.getValue();
     }
 
     public void setCurrentBeltRank(String beltRank) {
@@ -85,14 +97,14 @@ public class StudentImpl implements Student {
 
     public int getTotalClassesAttended() {
         Attribute attr = _element.getAttribute("totalClassesAttended");
-        if (attr != null) {
-            try {
-                return Integer.parseInt(attr.getValue());
-            } catch (NumberFormatException e) {
-                return 0;
-            }
+        if (attr == null) {
+            return 0;
         }
-        return 0;
+        try {
+            return Integer.parseInt(attr.getValue());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     public void setTotalClassesAttended(int count) {
@@ -101,14 +113,14 @@ public class StudentImpl implements Student {
 
     public int getClassesAtCurrentBelt() {
         Attribute attr = _element.getAttribute("classesAtCurrentBelt");
-        if (attr != null) {
-            try {
-                return Integer.parseInt(attr.getValue());
-            } catch (NumberFormatException e) {
-                return 0;
-            }
+        if (attr == null) {
+            return 0;
         }
-        return 0;
+        try {
+            return Integer.parseInt(attr.getValue());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     public void setClassesAtCurrentBelt(int count) {
@@ -117,10 +129,10 @@ public class StudentImpl implements Student {
 
     public boolean isEligibleForAdvancement() {
         Attribute attr = _element.getAttribute("eligibleForAdvancement");
-        if (attr != null) {
-            return attr.getValue().equalsIgnoreCase("true");
+        if (attr == null) {
+            return false;
         }
-        return false;
+        return attr.getValue().equalsIgnoreCase("true");
     }
 
     public void setEligibleForAdvancement(boolean eligible) {

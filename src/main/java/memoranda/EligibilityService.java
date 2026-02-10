@@ -74,8 +74,11 @@ public class EligibilityService {
         AttendanceRecord record = new AttendanceRecord(date, classType, "");
         student.getContent().appendChild(record.getContent());
 
-        student.setTotalClassesAttended(student.getTotalClassesAttended() + 1);
-        student.setClassesAtCurrentBelt(student.getClassesAtCurrentBelt() + 1);
+        int totalClasses = student.getTotalClassesAttended();
+        student.setTotalClassesAttended(totalClasses + 1);
+        
+        int classesAtBelt = student.getClassesAtCurrentBelt();
+        student.setClassesAtCurrentBelt(classesAtBelt + 1);
 
         updateEligibility(student);
         StudentManager.updateStudent(student);
@@ -124,7 +127,11 @@ public class EligibilityService {
         int endYear = end.getYear();
         int endMonth = end.getMonth();
 
-        return (endYear - startYear) * 12 + (endMonth - startMonth);
+        int yearDifference = endYear - startYear;
+        int monthDifference = endMonth - startMonth;
+        int totalMonths = (yearDifference * 12) + monthDifference;
+        
+        return totalMonths;
     }
 
     /**

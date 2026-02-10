@@ -32,9 +32,10 @@ public class StudentManager {
     public static Student getStudent(String id) {
         Elements students = _root.getChildElements("student");
         for (int i = 0; i < students.size(); i++) {
-            String sid = ((Element) students.get(i)).getAttribute("id").getValue();
-            if (sid.equals(id)) {
-                return new StudentImpl((Element) students.get(i));
+            Element studentElement = (Element) students.get(i);
+            String studentId = studentElement.getAttribute("id").getValue();
+            if (studentId.equals(id)) {
+                return new StudentImpl(studentElement);
             }
         }
         return null;
@@ -51,7 +52,8 @@ public class StudentManager {
 
     public static int getAllStudentsCount() {
         try {
-            return ((Elements)_root.getChildElements("student")).size();
+            Elements students = _root.getChildElements("student");
+            return students.size();
         } catch (NullPointerException e) {
             return 0;
         }
@@ -124,9 +126,10 @@ public class StudentManager {
         }
         Elements students = _root.getChildElements("student");
         for (int i = 0; i < students.size(); i++) {
-            String sid = ((Element) students.get(i)).getAttribute("id").getValue();
-            if (sid.equals(id)) {
-                _root.removeChild(students.get(i));
+            Element studentElement = (Element) students.get(i);
+            String studentId = studentElement.getAttribute("id").getValue();
+            if (studentId.equals(id)) {
+                _root.removeChild(studentElement);
                 CurrentStorage.get().storeStudentManager();
                 return;
             }

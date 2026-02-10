@@ -25,7 +25,10 @@ public class BeltProgression {
 
     public String getFromBelt() {
         Attribute attr = _element.getAttribute("fromBelt");
-        return attr != null ? attr.getValue() : "";
+        if (attr == null) {
+            return "";
+        }
+        return attr.getValue();
     }
 
     public void setFromBelt(String fromBelt) {
@@ -34,7 +37,10 @@ public class BeltProgression {
 
     public String getToBelt() {
         Attribute attr = _element.getAttribute("toBelt");
-        return attr != null ? attr.getValue() : "";
+        if (attr == null) {
+            return "";
+        }
+        return attr.getValue();
     }
 
     public void setToBelt(String toBelt) {
@@ -55,7 +61,10 @@ public class BeltProgression {
 
     public String getNotes() {
         Attribute attr = _element.getAttribute("notes");
-        return attr != null ? attr.getValue() : "";
+        if (attr == null) {
+            return "";
+        }
+        return attr.getValue();
     }
 
     public void setNotes(String notes) {
