@@ -45,7 +45,10 @@ public interface Storage {
    
     ResourcesList openResourcesList(Project prj);
     void storeResourcesList(ResourcesList rl, Project prj);
-    
+
+    void openTrainerNoteManager();
+    void storeTrainerNoteManager();
+
     void restoreContext();
     void storeContext(); 
        
