@@ -440,6 +440,28 @@ public class FileStorage implements Storage {
             JN_DOCPATH + prj.getID() + File.separator + ".resources");
     }
     /**
+     * @see memoranda.util.Storage#openTrainerNoteManager()
+     */
+    public void openTrainerNoteManager() {
+        if (!new File(JN_DOCPATH + ".trainernotes").exists()) {
+            memoranda.TrainerNoteManager._doc = null;
+            return;
+        }
+        /*DEBUG*/
+        System.out.println(
+                "[DEBUG] Open trainer note manager: " + JN_DOCPATH + ".trainernotes");
+        memoranda.TrainerNoteManager._doc = openDocument(JN_DOCPATH + ".trainernotes");
+    }
+    /**
+     * @see memoranda.util.Storage#storeTrainerNoteManager()
+     */
+    public void storeTrainerNoteManager() {
+        /*DEBUG*/
+        System.out.println(
+                "[DEBUG] Save trainer note manager: " + JN_DOCPATH + ".trainernotes");
+        saveDocument(memoranda.TrainerNoteManager._doc, JN_DOCPATH + ".trainernotes");
+    }
+    /**
      * @see memoranda.util.Storage#restoreContext()
      */
     public void restoreContext() {
