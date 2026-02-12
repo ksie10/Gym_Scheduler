@@ -19,13 +19,13 @@ import javax.swing.SpinnerDateModel;
 /**
  * US19 Task 19
  * Creates UI for public class scheduling.
- * Allows for data/time and rank management
+ * Allows for date/time and rank management
  * in scheduling.
+ * NOTE: To change date/time, highlight the portion you want to change
  */
 public class PublicClassScheduleDialog extends JDialog{
     // Owner inputs
-    private JSpinner date;
-    private JSpinner time;
+    private JSpinner dateTime;
     private JComboBox<String> rank;
 
     // System Outputs
@@ -49,43 +49,39 @@ public class PublicClassScheduleDialog extends JDialog{
     private void buildUI() {
         JPanel mainPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(5, 5, 5, 5);
+        gbc.insets = new Insets(20, 40, 20, 40);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        // Date
+        // Date/Time
         gbc.gridx = 0; gbc.gridy = 0;
-        mainPanel.add(new JLabel("Date:"), gbc);
-        date = new JSpinner(new SpinnerDateModel());
+        mainPanel.add(new JLabel("Date and Time:"), gbc);
+        dateTime = new JSpinner(new SpinnerDateModel());
         gbc.gridx = 1;
-        mainPanel.add(date, gbc);
+        mainPanel.add(dateTime, gbc);
 
-        // Time
+        // Trainer Rank
         gbc.gridx = 0; gbc.gridy = 1;
-        mainPanel.add(new JLabel("Time:"), gbc);
-        time = new JSpinner(new SpinnerDateModel());
-        gbc.gridx = 1;
-        mainPanel.add(time, gbc);
-
-        gbc.gridx = 0; gbc.gridy = 2;
         mainPanel.add(new JLabel("Trainer Rank:"), gbc);
         rank = new JComboBox<>(new String[]{"Beginner", "Advanced"});
         gbc.gridx = 1;
         mainPanel.add(rank, gbc);
 
-        gbc.gridx = 0; gbc.gridy = 3;
+        // Room
+        gbc.gridx = 0; gbc.gridy = 2;
         mainPanel.add(new JLabel("Room:"), gbc);
         roomLabel = new JLabel("-");
         gbc.gridx = 1;
         mainPanel.add(roomLabel, gbc);
 
-        gbc.gridx = 0; gbc.gridy = 4;
+        // Trainer
+        gbc.gridx = 0; gbc.gridy = 3;
         mainPanel.add(new JLabel("Trainer:"), gbc);
         trainerLabel = new JLabel("-");
         gbc.gridx = 1;
         mainPanel.add(trainerLabel, gbc);
 
         // Error label
-        gbc.gridx = 0; gbc.gridy = 5; gbc.gridwidth = 2;
+        gbc.gridx = 0; gbc.gridy = 4; gbc.gridwidth = 2;
         errorLabel = new JLabel();
         errorLabel.setForeground(Color.RED);
         mainPanel.add(errorLabel, gbc);
@@ -105,9 +101,20 @@ public class PublicClassScheduleDialog extends JDialog{
         getContentPane().add(buttonPanel, BorderLayout.SOUTH);
     }
 
-    // Will be implemented in future tasks for US19
+    /**
+     * US19 Task 94
+     * Validates whether owner input is successful
+     */
     private void confirm() {
+        java.util.Date dateTimeInput = getDateTime();
 
+        java.util.Date now = new java.util.Date();
+        if (dateTimeInput.before(now)) {
+            errorLabel.setText("Invalid date/time. Please select an available date/time.");
+            return;
+        }
+
+        errorLabel.setText("");
         dispose();
     }
 
@@ -116,12 +123,8 @@ public class PublicClassScheduleDialog extends JDialog{
         dispose();
     }
 
-    public java.util.Date getDate() {
-        return (java.util.Date) date.getValue();
-    }
-
-    public java.util.Date getTime() {
-        return (java.util.Date) time.getValue();
+    public java.util.Date getDateTime() {
+        return (java.util.Date) dateTime.getValue();
     }
 
     public String getRank() {
