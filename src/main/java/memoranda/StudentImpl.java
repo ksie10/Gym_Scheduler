@@ -92,7 +92,7 @@ public class StudentImpl implements Student {
     }
 
     public void setBeltStartDate(CalendarDate date) {
-        setAttr("beltStartDate", date.toString());
+        setAttr("beltStartDate", (date == null) ? null : date.toString());
     }
 
     public int getTotalClassesAttended() {
