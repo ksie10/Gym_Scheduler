@@ -211,14 +211,15 @@ public class StudentPanel extends JPanel {
 
         studentsTable.getSelectionModel().addListSelectionListener(new ListSelectionListener() {
             public void valueChanged(ListSelectionEvent e) {
-                boolean enbl = studentsTable.getSelectedRow() > -1;
-                editStudentB.setEnabled(enbl);
-                ppEditStudent.setEnabled(enbl);
-                removeStudentB.setEnabled(enbl);
-                ppRemoveStudent.setEnabled(enbl);
-                ppRecordAttendance.setEnabled(enbl);
-                trainerNotesB.setEnabled(enbl);
-                ppTrainerNotes.setEnabled(enbl);
+                int selectedRow = studentsTable.getSelectedRow();
+                boolean hasSelection = selectedRow > -1;
+                editStudentB.setEnabled(hasSelection);
+                ppEditStudent.setEnabled(hasSelection);
+                removeStudentB.setEnabled(hasSelection);
+                ppRemoveStudent.setEnabled(hasSelection);
+                ppRecordAttendance.setEnabled(hasSelection);
+                trainerNotesB.setEnabled(hasSelection);
+                ppTrainerNotes.setEnabled(hasSelection);
             }
         });
 
@@ -233,48 +234,70 @@ public class StudentPanel extends JPanel {
 
     void newStudentB_actionPerformed(ActionEvent e) {
         String name = JOptionPane.showInputDialog(this, "Student Name:", "New Student", JOptionPane.PLAIN_MESSAGE);
-        if (name != null && !name.trim().isEmpty()) {
-            String email = JOptionPane.showInputDialog(this, "Email:", "New Student", JOptionPane.PLAIN_MESSAGE);
-            String phone = JOptionPane.showInputDialog(this, "Phone:", "New Student", JOptionPane.PLAIN_MESSAGE);
-            StudentManager.createStudent(name, email != null ? email : "", phone != null ? phone : "", "White", CalendarDate.today());
-            studentsTable.refresh();
+        if (name == null || name.trim().isEmpty()) {
+            return;
         }
+        
+        String email = JOptionPane.showInputDialog(this, "Email:", "New Student", JOptionPane.PLAIN_MESSAGE);
+        if (email == null) {
+            email = "";
+        }
+        
+        String phone = JOptionPane.showInputDialog(this, "Phone:", "New Student", JOptionPane.PLAIN_MESSAGE);
+        if (phone == null) {
+            phone = "";
+        }
+        
+        StudentManager.createStudent(name, email, phone, "White", CalendarDate.today());
+        studentsTable.refresh();
     }
 
     void editStudentB_actionPerformed(ActionEvent e) {
         int row = studentsTable.getSelectedRow();
-        if (row > -1) {
-            Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
-            String name = JOptionPane.showInputDialog(this, "Student Name:", student.getName());
-            if (name != null && !name.trim().isEmpty()) {
-                student.setName(name);
-                String email = JOptionPane.showInputDialog(this, "Email:", student.getEmail());
-                if (email != null) {
-                    student.setEmail(email);
-                }
-                String phone = JOptionPane.showInputDialog(this, "Phone:", student.getPhone());
-                if (phone != null) {
-                    student.setPhone(phone);
-                }
-                StudentManager.updateStudent(student);
-                studentsTable.refresh();
-            }
+        if (row == -1) {
+            return;
         }
+        
+        Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
+        String name = JOptionPane.showInputDialog(this, "Student Name:", student.getName());
+        
+        if (name == null || name.trim().isEmpty()) {
+            return;
+        }
+        
+        student.setName(name);
+        
+        String email = JOptionPane.showInputDialog(this, "Email:", student.getEmail());
+        if (email != null) {
+            student.setEmail(email);
+        }
+        
+        String phone = JOptionPane.showInputDialog(this, "Phone:", student.getPhone());
+        if (phone != null) {
+            student.setPhone(phone);
+        }
+        
+        StudentManager.updateStudent(student);
+        studentsTable.refresh();
     }
 
     void removeStudentB_actionPerformed(ActionEvent e) {
         int row = studentsTable.getSelectedRow();
-        if (row > -1) {
-            Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
-            int result = JOptionPane.showConfirmDialog(
-                    this,
-                    "Remove student '" + student.getName() + "'?",
-                    "Remove Student",
-                    JOptionPane.YES_NO_OPTION);
-            if (result == JOptionPane.YES_OPTION) {
-                StudentManager.removeStudent(student.getID());
-                studentsTable.refresh();
-            }
+        if (row == -1) {
+            return;
+        }
+        
+        Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
+        String message = "Remove student '" + student.getName() + "'?";
+        int result = JOptionPane.showConfirmDialog(
+                this,
+                message,
+                "Remove Student",
+                JOptionPane.YES_NO_OPTION);
+        
+        if (result == JOptionPane.YES_OPTION) {
+            StudentManager.removeStudent(student.getID());
+            studentsTable.refresh();
         }
     }
 
@@ -297,15 +320,22 @@ public class StudentPanel extends JPanel {
 
     void ppRecordAttendance_actionPerformed(ActionEvent e) {
         int row = studentsTable.getSelectedRow();
-        if (row > -1) {
-            Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
-            String classType = JOptionPane.showInputDialog(this, "Class Type:", "Record Attendance", JOptionPane.PLAIN_MESSAGE);
-            if (classType != null && !classType.trim().isEmpty()) {
-                EligibilityService.recordAttendance(student, classType, CalendarDate.today());
-                studentsTable.refresh();
-                JOptionPane.showMessageDialog(this, "Attendance recorded for " + student.getName());
-            }
+        if (row == -1) {
+            return;
         }
+
+        Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
+        String classType = JOptionPane.showInputDialog(this, "Class Type:", "Record Attendance", JOptionPane.PLAIN_MESSAGE);
+
+        if (classType == null || classType.trim().isEmpty()) {
+            return;
+        }
+
+        EligibilityService.recordAttendance(student, classType, CalendarDate.today());
+        studentsTable.refresh();
+
+        String message = "Attendance recorded for " + student.getName();
+        JOptionPane.showMessageDialog(this, message);
     }
 
     void trainerNotesB_actionPerformed(ActionEvent e) {
@@ -363,6 +393,7 @@ public class StudentPanel extends JPanel {
                         "Note added for " + student.getName());
             }
         }
+
     }
 
     class PopupListener extends MouseAdapter {

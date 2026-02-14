@@ -4,6 +4,9 @@ plugins {
 }
 apply plugin: 'application'
 
+test {
+    useJUnitPlatform()
+}
 
 mainClassName = 'memoranda/Start'
 
