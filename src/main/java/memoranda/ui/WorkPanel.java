@@ -49,12 +49,14 @@ public class WorkPanel extends JPanel {
 
 	public DailyItemsPanel dailyItemsPanel = new DailyItemsPanel(this);
 	public ResourcesPanel filesPanel = new ResourcesPanel();
+    public StudentPanel studentsPanel = new StudentPanel();
 	TrainerPanel trainerPanel;
 
 	public JButton agendaB = new JButton();
 	public JButton tasksB = new JButton();
 	public JButton eventsB = new JButton();
 	public JButton filesB = new JButton();
+    public JButton studentsB = new JButton();
 	JButton currentB = null;
 	Border border1;
 
@@ -232,10 +234,38 @@ public class WorkPanel extends JPanel {
 		filesB.setMaximumSize(new Dimension(60, 80));
         filesB.setBackground(TAB_UNSELECTED_BG);
         filesB.setForeground(TAB_UNSELECTED_FG);
+
+        studentsB.setSelected(true);
+        studentsB.setMargin(new Insets(0, 0, 0, 0));
+        studentsB.setIcon(
+                new ImageIcon(
+                        memoranda.ui.AppFrame.class.getResource(
+                                "/ui/icons/tasks.png")));
+        studentsB.setVerticalTextPosition(SwingConstants.BOTTOM);
+        studentsB.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                studentsB_actionPerformed(e);
+            }
+        });
+        studentsB.setFont(new java.awt.Font("Dialog", 1, 10));
+        studentsB.setVerticalAlignment(SwingConstants.TOP);
+        studentsB.setText("Students");
+        studentsB.setHorizontalTextPosition(SwingConstants.CENTER);
+        studentsB.setFocusPainted(false);
+        studentsB.setBorderPainted(false);
+        studentsB.setContentAreaFilled(false);
+        studentsB.setPreferredSize(new Dimension(50, 50));
+        studentsB.setMinimumSize(new Dimension(30, 30));
+        studentsB.setOpaque(false);
+        studentsB.setMaximumSize(new Dimension(60, 80));
+        studentsB.setBackground(TAB_UNSELECTED_BG);
+        studentsB.setForeground(TAB_UNSELECTED_FG);
+
 		this.add(toolBar, BorderLayout.WEST);
 		this.add(panel, BorderLayout.CENTER);
 		panel.add(dailyItemsPanel, "DAILYITEMS");
 		panel.add(filesPanel, "FILES");
+		panel.add(studentsPanel, "STUDENTS");
 		//TrainerPanel trainerPanel = App.getFrame().trainerPanel;
 		//panel.add(trainerPanel, "TRAINERS");
 		trainerPanel = new TrainerPanel(); // create it
@@ -247,6 +277,7 @@ public class WorkPanel extends JPanel {
 		toolBar.add(tasksB, null);
 		toolBar.add(notesB, null);
 		toolBar.add(filesB, null);
+        toolBar.add(studentsB, null);
 		toolBar.add(trainerB, null);
 
 		trainerB.addActionListener(new java.awt.event.ActionListener() {
@@ -268,6 +299,7 @@ public class WorkPanel extends JPanel {
 		panel.setBorder(null);
 		dailyItemsPanel.setBorder(null);
 		filesPanel.setBorder(null);
+        studentsPanel.setBorder(null);
 
 	}
 
@@ -281,6 +313,8 @@ public class WorkPanel extends JPanel {
 				eventsB_actionPerformed(null);
 			else if (pan.equals("FILES"))
 				filesB_actionPerformed(null);
+      else if (pan.equals("STUDENTS"))
+        studentsB_actionPerformed(null);
 			else if (pan.equals("TRAINERS")) {
 				System.out.println("TRAINERS PANEL SELECTED");
 				cardLayout1.show(panel, "TRAINERS");
@@ -325,6 +359,13 @@ public class WorkPanel extends JPanel {
 		setCurrentButton(filesB);
 		Context.put("CURRENT_PANEL", "FILES");
 	}
+
+    public void studentsB_actionPerformed(ActionEvent e) {
+        cardLayout1.show(panel, "STUDENTS");
+        setCurrentButton(studentsB);
+        Context.put("CURRENT_PANEL", "STUDENTS");
+        studentsPanel.refresh();
+    }
 
 	void setCurrentButton(JButton cb) {
         // Reset previous tab to unselected style
