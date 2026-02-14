@@ -247,6 +247,7 @@ public class WorkPanel extends JPanel {
 		trainerAppointmentsPanel = new TrainerAppointmentsPanel(); // use field
 		panel.add(trainerAppointmentsPanel, "TRAINER_APPOINTMENTS");
 		
+		toolBar.add(agendaB, null);
 		toolBar.add(eventsB, null);
 		toolBar.add(tasksB, null);
 		toolBar.add(notesB, null);
