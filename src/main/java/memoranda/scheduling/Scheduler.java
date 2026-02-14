@@ -66,35 +66,15 @@ public class Scheduler {
      * Also schedules a class when no errors occur
      */
     public void publicClassScheduling(Date dateTime, String trainerRank) {
-        Room availableRoom = null;
-        Trainer availableTrainer = null;
-
-        // Error check for when a room is not available
-        for (Room room : rooms) {
-            if (room.isAvailable(dateTime)) {
-                availableRoom = room;
-                break;
+        Room room = null;
+        try {
+            room = assignRoom(dateTime);
+            Trainer trainer = assignTrainer(dateTime, trainerRank);
+        } catch (RuntimeException exception) {
+            if (room != null) {
+                room.cancel(dateTime);
             }
+            throw exception;
         }
-
-        if (availableRoom == null) {
-            throw new RuntimeException("Cannot schedule a class because no rooms are available.");
-        }
-
-        // Check trainer availability
-        for (Trainer trainer : TrainerManager.getTrainers()) {
-            if (trainer.getTrainingRank().equalsIgnoreCase(trainerRank)
-                    && trainer.isAvailable(dateTime)) {
-                availableTrainer = trainer;
-                break;
-            }
-        }
-
-        if (availableTrainer == null) {
-            throw new RuntimeException("Cannot schedule a class because no trainers are available.");
-        }
-
-        availableRoom.chooseRoom(dateTime);
-        availableTrainer.assignClass(dateTime);
     }
 }

@@ -53,7 +53,7 @@ public class PublicClassScheduleDialog extends JDialog{
     private void buildUI() {
         JPanel mainPanel = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(20, 40, 20, 40);
+        gbc.insets = new Insets(30, 100, 30, 100);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         // Date/Time
