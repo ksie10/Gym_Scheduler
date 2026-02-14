@@ -4,7 +4,6 @@ import java.util.Date;
 import java.util.ArrayList;
 import java.util.List;
 
-
 /**
  * US19 Task 95
  * Creates room information

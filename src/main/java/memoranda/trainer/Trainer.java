@@ -43,4 +43,13 @@ public class Trainer {
     public void assignClass(Date dateTime) {
         AssignedClass.add(dateTime);
     }
+
+    /**
+     * US19 Task 96
+     * Converts trainer to a string
+     */
+    @Override
+    public String toString() {
+        return name;
+    }
 }

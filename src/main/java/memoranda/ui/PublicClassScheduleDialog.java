@@ -1,5 +1,7 @@
 package memoranda.ui;
 
+import memoranda.scheduling.Scheduler;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
@@ -7,6 +9,7 @@ import java.awt.Frame;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.util.Date;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -17,7 +20,7 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerDateModel;
 
 /**
- * US19 Task 19
+ * US19 Task 93
  * Creates UI for public class scheduling.
  * Allows for date/time and rank management
  * in scheduling.
@@ -26,11 +29,9 @@ import javax.swing.SpinnerDateModel;
 public class PublicClassScheduleDialog extends JDialog{
     // Owner inputs
     private JSpinner dateTime;
-    private JComboBox<String> rank;
+    private JComboBox<String> trainingRank;
 
     // System Outputs
-    private JLabel roomLabel;
-    private JLabel trainerLabel;
     private JLabel errorLabel;
 
     // Buttons
@@ -39,8 +40,11 @@ public class PublicClassScheduleDialog extends JDialog{
 
     public boolean CANCELLED = false;
 
-    public PublicClassScheduleDialog(Frame parent) {
+    private Scheduler scheduler;
+
+    public PublicClassScheduleDialog(Frame parent, Scheduler scheduler) {
         super(parent, "Schedule Public Class", true);
+        this.scheduler = scheduler;
         buildUI();
         pack();
         setLocationRelativeTo(parent);
@@ -59,29 +63,15 @@ public class PublicClassScheduleDialog extends JDialog{
         gbc.gridx = 1;
         mainPanel.add(dateTime, gbc);
 
-        // Trainer Rank
+        // Training Rank
         gbc.gridx = 0; gbc.gridy = 1;
-        mainPanel.add(new JLabel("Trainer Rank:"), gbc);
-        rank = new JComboBox<>(new String[]{"Beginner", "Advanced"});
+        mainPanel.add(new JLabel("Training Rank:"), gbc);
+        trainingRank = new JComboBox<>(new String[]{"Beginner", "Advanced"});
         gbc.gridx = 1;
-        mainPanel.add(rank, gbc);
-
-        // Room
-        gbc.gridx = 0; gbc.gridy = 2;
-        mainPanel.add(new JLabel("Room:"), gbc);
-        roomLabel = new JLabel("-");
-        gbc.gridx = 1;
-        mainPanel.add(roomLabel, gbc);
-
-        // Trainer
-        gbc.gridx = 0; gbc.gridy = 3;
-        mainPanel.add(new JLabel("Trainer:"), gbc);
-        trainerLabel = new JLabel("-");
-        gbc.gridx = 1;
-        mainPanel.add(trainerLabel, gbc);
+        mainPanel.add(trainingRank, gbc);
 
         // Error label
-        gbc.gridx = 0; gbc.gridy = 4; gbc.gridwidth = 2;
+        gbc.gridx = 0; gbc.gridy = 5; gbc.gridwidth = 2;
         errorLabel = new JLabel();
         errorLabel.setForeground(Color.RED);
         mainPanel.add(errorLabel, gbc);
@@ -102,20 +92,42 @@ public class PublicClassScheduleDialog extends JDialog{
     }
 
     /**
-     * US19 Task 94
+     * US19 Task 94/95/96/97
      * Validates whether owner input is successful
+     *
+     * NOTE: This currently accepts a valid date/time and training
+     * rank based on trainer availability. This does not handle appointments and
+     * time conflicts, since only the start of the class is handled and not time
+     * durations. This also includes the class successfully being scheduled but
+     * not appearing outside the dialog ("GO")
      */
     private void confirm() {
-        java.util.Date dateTimeInput = getDateTime();
+        Date dateTimeInput = getDateTime();
+        String requiredRank = getTrainingRank();
 
-        java.util.Date now = new java.util.Date();
+        Date now = new Date();
         if (dateTimeInput.before(now)) {
             errorLabel.setText("Invalid date/time. Please select an available date/time.");
             return;
         }
 
-        errorLabel.setText("");
-        dispose();
+        /**
+         * US19 Task 97
+         * Error checking when there is no room or trainer
+         */
+        try {
+            scheduler.publicClassScheduling(dateTimeInput, requiredRank);
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Class has been scheduled for " + dateTimeInput + " with a trainer of rank "
+                            + requiredRank + ".","Class Scheduled", javax.swing.JOptionPane.INFORMATION_MESSAGE
+            );
+
+            dispose();
+        } catch (RuntimeException exception) {
+            errorLabel.setText(exception.getMessage());
+        }
     }
 
     private void cancel() {
@@ -123,11 +135,11 @@ public class PublicClassScheduleDialog extends JDialog{
         dispose();
     }
 
-    public java.util.Date getDateTime() {
-        return (java.util.Date) dateTime.getValue();
+    public Date getDateTime() {
+        return (Date) dateTime.getValue();
     }
 
-    public String getRank() {
-        return (String) rank.getSelectedItem();
+    public String getTrainingRank() {
+        return (String) trainingRank.getSelectedItem();
     }
 }

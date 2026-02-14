@@ -57,7 +57,7 @@ import nu.xom.Document;
 import nu.xom.Element;
 import nu.xom.Elements;
 
-import memoranda.ui.TrainerPanel;
+import memoranda.scheduling.Scheduler;
 /**
  * 
  * Copyright (c) 2003 Memoranda Team. http://memoranda.sf.net
@@ -66,6 +66,9 @@ import memoranda.ui.TrainerPanel;
 /*$Id: AppFrame.java,v 1.33 2005/07/05 08:17:24 alexeya Exp $*/
 
 public class AppFrame extends JFrame {
+
+    // US19 task 93: Initializes scheduler
+    Scheduler scheduler = new Scheduler();
 
     JPanel contentPane;
     JMenuBar menuBar = new JMenuBar();
@@ -575,7 +578,7 @@ public class AppFrame extends JFrame {
         jMenuGoPublicClassSchedule.setText("Schedule Public Class");
         jMenuGoPublicClassSchedule.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                new PublicClassScheduleDialog(AppFrame.this).setVisible(true);
+                new PublicClassScheduleDialog(AppFrame.this, scheduler).setVisible(true);
             }
         });
 
