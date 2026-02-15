@@ -24,15 +24,15 @@ public class Trainer {
         // US19 Task 96 addition
         this.assignedClasses = new ArrayList<>();
     }
-
+    
     public String getName() {
         return name;
     }
-
+    
     public String getBeltRank() {
         return beltRank;
     }
-
+    
     public String getTrainingRank() {
         return trainingRank;
     }
@@ -62,14 +62,22 @@ public class Trainer {
     public void assignClass(Date dateTime) {
         assignedClasses.add(dateTime);
     }
-
-    /**
-     * US19 Task 96
-     * Converts trainer to a string
-     */
+    
     @Override
     public String toString() {
-        return name;
+        return name + " (" + beltRank + ")";
+    }
+    
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Trainer trainer = (Trainer) obj;
+        return name.equals(trainer.name);
+    }
+    
+    @Override
+    public int hashCode() {
+        return name.hashCode();
     }
 }
-
