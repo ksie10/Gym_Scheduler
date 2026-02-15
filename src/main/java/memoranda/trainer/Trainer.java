@@ -1,31 +1,50 @@
 package memoranda.trainer;
 
-import java.util.Date;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
+/**
+ * Represents a trainer in the gym system.
+ * Belt and training ranks are stored as canonical strings (see memoranda.belt.BeltRank).
+ */
 public class Trainer {
     private String name;
     private String beltRank;
     private String trainingRank;
+
     // US19 Task 96 addition
-    private List<Date> AssignedClass;
+    private final List<Date> assignedClasses;
 
     public Trainer(String name, String beltRank, String trainingRank) {
         this.name = name;
         this.beltRank = beltRank;
         this.trainingRank = trainingRank;
+
         // US19 Task 96 addition
-        this.AssignedClass = new ArrayList<>();
+        this.assignedClasses = new ArrayList<>();
     }
+
     public String getName() {
         return name;
     }
+
     public String getBeltRank() {
         return beltRank;
     }
+
     public String getTrainingRank() {
         return trainingRank;
+    }
+
+    /** Sets belt rank using canonical enum names (e.g., "BLUE_STRIPE"). */
+    public void setBeltRank(String beltRank) {
+        this.beltRank = beltRank;
+    }
+
+    /** Sets training rank using canonical enum names (e.g., "GREEN"). */
+    public void setTrainingRank(String trainingRank) {
+        this.trainingRank = trainingRank;
     }
 
     /**
@@ -33,7 +52,7 @@ public class Trainer {
      * Checks if a trainer can be assigned to a class
      */
     public boolean isAvailable(Date dateTime) {
-        return !AssignedClass.contains(dateTime);
+        return !assignedClasses.contains(dateTime);
     }
 
     /**
@@ -41,7 +60,7 @@ public class Trainer {
      * Assigns a trainer to a class
      */
     public void assignClass(Date dateTime) {
-        AssignedClass.add(dateTime);
+        assignedClasses.add(dateTime);
     }
 
     /**
@@ -53,3 +72,4 @@ public class Trainer {
         return name;
     }
 }
+

@@ -83,17 +83,29 @@ public class StudentImpl implements Student {
         setAttr("enrollmentDate", date.toString());
     }
 
-    public CalendarDate getBeltStartDate() {
-        Attribute attr = _element.getAttribute("beltStartDate");
-        if (attr != null && !attr.getValue().isEmpty()) {
-            return new CalendarDate(attr.getValue());
-        }
-        return getEnrollmentDate();
+public CalendarDate getBeltStartDate() {
+    Attribute attr = _element.getAttribute("beltStartDate");
+    if (attr == null) {
+        return null;
     }
 
-    public void setBeltStartDate(CalendarDate date) {
-        setAttr("beltStartDate", (date == null) ? null : date.toString());
+    String val = attr.getValue();
+    if (val == null || val.isBlank()) {
+        return null;
     }
+
+    return new CalendarDate(val);
+}
+
+public void setBeltStartDate(CalendarDate date) {
+    if (date == null) {
+        // Either remove the attribute or set it empty
+        setAttr("beltStartDate", "");
+        return;
+    }
+    setAttr("beltStartDate", date.toString());
+}
+
 
     public int getTotalClassesAttended() {
         Attribute attr = _element.getAttribute("totalClassesAttended");

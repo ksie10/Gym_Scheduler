@@ -117,10 +117,10 @@ public class EligibilityService {
      * @param end End date
      * @return Number of months between the dates
      */
-    private static int monthsBetween(CalendarDate start, CalendarDate end) {
-        if (start == null || end == null) {
-            return 0;
-        }
+private static int monthsBetween(CalendarDate start, CalendarDate end) {
+    if (start == null || end == null) {
+        return 0;
+    }
 
         int startYear = start.getYear();
         int startMonth = start.getMonth();

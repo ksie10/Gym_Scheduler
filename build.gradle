@@ -4,26 +4,25 @@ plugins {
 }
 apply plugin: 'application'
 
-test {
-    useJUnitPlatform()
-}
-
 mainClassName = 'memoranda/Start'
 
 compileJava.options.encoding = 'UTF-8'
 
-// Repositories and dependencies for code go here
 repositories {
-  mavenCentral()
+    mavenCentral()
 }
 
 dependencies {
-  implementation 'com.io7m.xom:xom:1.2.+'
-  implementation 'net.sourceforge.nekohtml:nekohtml:1.9.+'
-  
-  // Testing dependencies
-  testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
-  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation 'com.io7m.xom:xom:1.2.+'
+    implementation 'net.sourceforge.nekohtml:nekohtml:1.9.+'
+
+    // JUnit 5 (Jupiter)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
 }
 
 // // Define the Java source and target compatibility
