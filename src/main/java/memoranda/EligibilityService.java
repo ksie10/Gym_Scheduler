@@ -2,6 +2,10 @@ package memoranda;
 
 import memoranda.date.CalendarDate;
 import memoranda.date.CurrentDate;
+import memoranda.belt.BeltRank;
+import memoranda.scheduling.ClassLevel;
+
+
 
 /**
  * EligibilityService contains business logic for determining
@@ -151,4 +155,42 @@ private static int monthsBetween(CalendarDate start, CalendarDate end) {
     public static int getMinMonthsAtBelt() {
         return MIN_MONTHS_AT_BELT;
     }
+    
+    /**
+     * US57: Students may not enroll in ADVANCED public classes unless they are at least BLUE belt.
+     *
+     * BEGINNER classes: always allowed.
+     * ADVANCED classes: requires belt >= BLUE.
+     *
+     * @param student The student attempting to enroll
+     * @param level The class level (BEGINNER/ADVANCED)
+     * @return true if student may enroll, false otherwise
+     */
+    public static boolean canEnrollInPublicClass(Student student, ClassLevel level) {
+        if (student == null || level == null) {
+            return false;
+        }
+
+        if (level == ClassLevel.BEGINNER) {
+            return true;
+        }
+
+        String rawRank = student.getCurrentBeltRank();
+        if (rawRank == null || rawRank.trim().isEmpty()) {
+            return false;
+        }
+
+        BeltRank rank;
+        try {
+            rank = BeltRank.parse(rawRank);
+        } catch (IllegalArgumentException ex) {
+            return false;
+        }
+
+        return rank.level() >= BeltRank.BLUE.level();
+    }
+
+    
+    
+    
 }
