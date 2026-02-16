@@ -21,20 +21,19 @@ public class TrainerNoteManager {
     }
 
     public static void init() {
-    // If tests (or other code) already seeded the document, don't let storage overwrite it.
-    if (_doc != null) {
-        _root = _doc.getRootElement();
-        return;
-    }
+        if (_doc != null) {
+            _root = _doc.getRootElement();
+            return;
+        }
 
-    CurrentStorage.get().openTrainerNoteManager();
+        CurrentStorage.get().openTrainerNoteManager();
 
-    if (_doc == null) {
-        _root = new Element("trainer-notes");
-        _doc = new Document(_root);
-    } else {
-        _root = _doc.getRootElement();
-    }
+        if (_doc == null) {
+            _root = new Element("trainer-notes");
+            _doc = new Document(_root);
+        } else {
+            _root = _doc.getRootElement();
+        }
 }
     /**
      * public static void init() {
