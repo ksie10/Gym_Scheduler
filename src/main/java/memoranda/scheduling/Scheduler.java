@@ -5,6 +5,12 @@ import java.util.Date;
 import java.util.List;
 import memoranda.trainer.Trainer;
 import memoranda.trainer.TrainerManager;
+import java.util.HashMap;
+import java.util.Map;
+
+import memoranda.EligibilityService;
+import memoranda.Student;
+
 
 /**
  * US19 Task 95/96/97
@@ -13,6 +19,9 @@ import memoranda.trainer.TrainerManager;
  */
 public class Scheduler {
     private List<Room> rooms;
+    // Minimal in-memory enrollment tracking by class date/time.
+    private Map<Date, List<Student>> enrollments = new HashMap<>();
+
 
     public Scheduler() {
         rooms = new ArrayList<>();
@@ -77,4 +86,35 @@ public class Scheduler {
             throw exception;
         }
     }
+    
+        /**
+     * US57: Enroll a student in a public class at a given time if eligible.
+     * Returns true if enrolled, false if rejected.
+     */
+    public boolean enrollStudentInPublicClass(Student student, Date dateTime, ClassLevel level) {
+        if (student == null || dateTime == null || level == null) {
+            return false;
+        }
+
+        // US57 enforcement
+        if (!EligibilityService.canEnrollInPublicClass(student, level)) {
+            return false;
+        }
+
+        enrollments.computeIfAbsent(dateTime, k -> new ArrayList<>());
+
+        // Prevent duplicate enrollments
+        if (!enrollments.get(dateTime).contains(student)) {
+            enrollments.get(dateTime).add(student);
+        }
+        return true;
+    }
+
+    /**
+     * US57 support: read-only view for tests/UI to confirm enrollment status.
+     */
+    public List<Student> getEnrolledStudents(Date dateTime) {
+        return enrollments.getOrDefault(dateTime, new ArrayList<>());
+    }
+
 }
