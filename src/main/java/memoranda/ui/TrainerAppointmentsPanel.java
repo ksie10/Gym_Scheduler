@@ -25,6 +25,9 @@ public class TrainerAppointmentsPanel extends JPanel {
     private JComboBox<String> startTimeCombo;
     private JComboBox<String> endTimeCombo;
     private JButton addButton;
+    
+    // Customer booking button
+    private JButton bookButton;
 
     public TrainerAppointmentsPanel() {
         setLayout(new BorderLayout(10, 10));
@@ -42,9 +45,9 @@ public class TrainerAppointmentsPanel extends JPanel {
         showAllDatesCheckbox.addActionListener(e -> refreshTable());
         topPanel.add(showAllDatesCheckbox);
     
-    add(topPanel, BorderLayout.NORTH);
         add(topPanel, BorderLayout.NORTH);
 
+        // Table with appointment slots
         tableModel = new DefaultTableModel(new Object[]{"Start", "End", "Booked"}, 0) {
             public boolean isCellEditable(int row, int column) { return false; }
         };
@@ -57,12 +60,24 @@ public class TrainerAppointmentsPanel extends JPanel {
                 BorderFactory.createEtchedBorder(),
                 "Existing Appointments",
                 TitledBorder.CENTER, TitledBorder.TOP));
-        add(tableScroll, BorderLayout.CENTER);
+        
+        JPanel centerPanel = new JPanel(new BorderLayout());
+        centerPanel.add(tableScroll, BorderLayout.CENTER);
+        
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        bookButton = new JButton("Book Selected Appointment");
+        bookButton.setFont(new Font("Dialog", Font.BOLD, 12));
+        bookButton.addActionListener(e -> bookAppointment());
+        buttonPanel.add(bookButton);
+        centerPanel.add(buttonPanel, BorderLayout.SOUTH);
+        
+        add(centerPanel, BorderLayout.CENTER);
 
         JPanel formPanel = new JPanel(new GridBagLayout());
         formPanel.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createEtchedBorder(),
-                "Add New Appointment", TitledBorder.CENTER, TitledBorder.TOP));
+                "Add New Appointment Slot (Trainer Only)", 
+                TitledBorder.CENTER, TitledBorder.TOP));
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(7, 7, 7, 7);
@@ -103,7 +118,7 @@ public class TrainerAppointmentsPanel extends JPanel {
         gbc.gridx = 0;
         gbc.gridy++;
         gbc.gridwidth = 2;
-        addButton = new JButton("Add Appointment");
+        addButton = new JButton("Add Appointment Slot");
         formPanel.add(addButton, gbc);
 
         add(formPanel, BorderLayout.EAST);
@@ -116,18 +131,20 @@ public class TrainerAppointmentsPanel extends JPanel {
 
         refreshTable();
     }
-        public void refreshTrainerList() {
-                trainerComboBox.removeAllItems();
-                for (Trainer t : TrainerManager.getTrainers()) {
-                    trainerComboBox.addItem(t);
-                }
-            }
-        private String[] generateTimeSlots() {
-        String[] slots = new String[13]; // 9 AM to 9 PM = 13 hours
+    
+    public void refreshTrainerList() {
+        trainerComboBox.removeAllItems();
+        for (Trainer t : TrainerManager.getTrainers()) {
+            trainerComboBox.addItem(t);
+        }
+    }
+    
+    private String[] generateTimeSlots() {
+        String[] slots = new String[13]; // 9 AM to 9 PM 
         int hour = 9;
         for (int i = 0; i < slots.length; i++) {
             slots[i] = String.format("%02d:00", hour);
-            hour++; // increment by 1 hour instead of 30 minutes
+            hour++;
         }
         return slots;
     }
@@ -140,110 +157,170 @@ public class TrainerAppointmentsPanel extends JPanel {
     }
 
     public void refreshTable() {
-    tableModel.setRowCount(0);
+        tableModel.setRowCount(0);
 
-    Trainer trainer = (Trainer) trainerComboBox.getSelectedItem();
-    if (trainer == null) return;
+        Trainer trainer = (Trainer) trainerComboBox.getSelectedItem();
+        if (trainer == null) return;
 
-    startTimeCombo.removeAllItems();
-    endTimeCombo.removeAllItems();
-    for (String t : generateTimeSlots()) {
-        startTimeCombo.addItem(t);
-        endTimeCombo.addItem(t);
-    }
-
-    LocalDate selectedDate = getSelectedDate();
-    JCheckBox showAllCheckbox = null;
-    for (Component c : ((JPanel)getComponent(0)).getComponents()) {
-        if (c instanceof JCheckBox) {
-            showAllCheckbox = (JCheckBox) c;
-            break;
+        startTimeCombo.removeAllItems();
+        endTimeCombo.removeAllItems();
+        for (String t : generateTimeSlots()) {
+            startTimeCombo.addItem(t);
+            endTimeCombo.addItem(t);
         }
-    }
-    boolean showAll = (showAllCheckbox != null && showAllCheckbox.isSelected());
 
-    List<AppointmentSlot> slots = AppointmentManager.getSlots();
-    for (AppointmentSlot slot : slots) {
-        if (!slot.getTrainer().equals(trainer)) continue;
-        if (showAll || slot.getStartTime().toLocalDate().equals(selectedDate)) {
-            tableModel.addRow(new Object[]{
-                    slot.getStartTime().toLocalDate() + " " + slot.getStartTime().toLocalTime(),
-                    slot.getEndTime().toLocalTime(),
-                    slot.isBooked() ? slot.getBookedBy() : "Available"
-            });
+        LocalDate selectedDate = getSelectedDate();
+        JCheckBox showAllCheckbox = null;
+        for (Component c : ((JPanel)getComponent(0)).getComponents()) {
+            if (c instanceof JCheckBox) {
+                showAllCheckbox = (JCheckBox) c;
+                break;
+            }
         }
+        boolean showAll = (showAllCheckbox != null && showAllCheckbox.isSelected());
+
+        List<AppointmentSlot> slots = AppointmentManager.getSlots();
+        for (AppointmentSlot slot : slots) {
+            if (!slot.getTrainer().equals(trainer)) continue;
+            if (showAll || slot.getStartTime().toLocalDate().equals(selectedDate)) {
+                tableModel.addRow(new Object[]{
+                        slot.getStartTime().toLocalDate() + " " + slot.getStartTime().toLocalTime(),
+                        slot.getEndTime().toLocalTime(),
+                        slot.isBooked() ? slot.getBookedBy() : "Available"
+                });
+            }
+            
+            if (slot.getStartTime().toLocalDate().equals(selectedDate)) {
+                String usedStart = slot.getStartTime().toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"));
+                String usedEnd = slot.getEndTime().toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"));
+                startTimeCombo.removeItem(usedStart);
+                endTimeCombo.removeItem(usedStart);
+                endTimeCombo.removeItem(usedEnd);
+            }
+        }
+
+        if (startTimeCombo.getItemCount() > 0) startTimeCombo.setSelectedIndex(0);
+        if (endTimeCombo.getItemCount() > 1) endTimeCombo.setSelectedIndex(1);
+    }
+    
+    private void bookAppointment() {
+        int selectedRow = appointmentTable.getSelectedRow();
         
-        if (slot.getStartTime().toLocalDate().equals(selectedDate)) {
-            String usedStart = slot.getStartTime().toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"));
-            String usedEnd = slot.getEndTime().toLocalTime().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"));
-            startTimeCombo.removeItem(usedStart);
-            endTimeCombo.removeItem(usedStart);
-            endTimeCombo.removeItem(usedEnd);
-        }
-    }
-
-    if (startTimeCombo.getItemCount() > 0) startTimeCombo.setSelectedIndex(0);
-    if (endTimeCombo.getItemCount() > 1) endTimeCombo.setSelectedIndex(1);
-}
- private void addAppointment() {
-    System.out.println("Add appointment button clicked!");
-    
-    Trainer trainer = (Trainer) trainerComboBox.getSelectedItem();
-    System.out.println("1. Got trainer: " + trainer);
-    if (trainer == null) {
-        System.out.println("Trainer is null, returning");
-        return;
-    }
-
-    LocalDate date;
-    try {
-        date = getSelectedDate();
-    } catch (Exception ex) {
-        ex.printStackTrace();
-        JOptionPane.showMessageDialog(this, 
-            "Invalid date selected. Please check the day/month combination.");
-        return;
-    }
-
-    String startStr = (String) startTimeCombo.getSelectedItem();
-    String endStr = (String) endTimeCombo.getSelectedItem();
-    
-    if (startStr == null || endStr == null) {
-        JOptionPane.showMessageDialog(this, "Please select a valid start and end time.");
-        return;
-    }
-
-    LocalDateTime start = LocalDateTime.of(date, LocalTime.parse(startStr));
-    LocalDateTime end = LocalDateTime.of(date, LocalTime.parse(endStr));
-
-    if (start.isBefore(LocalDateTime.now())) {
-        JOptionPane.showMessageDialog(this, "Start time cannot be in the past.");
-        return;
-    }
-    
-    if (!end.isAfter(start)) {
-        JOptionPane.showMessageDialog(this, "End time must be after start time.");
-        return;
-    }
-
-    for (AppointmentSlot slot : AppointmentManager.getSlots()) {
-        if (slot.getTrainer().equals(trainer) &&
-            start.isBefore(slot.getEndTime()) &&
-            end.isAfter(slot.getStartTime())) {
-            System.out.println("Found overlap, showing dialog");
-            JOptionPane.showMessageDialog(this, "This appointment overlaps with an existing one.");
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, 
+                "Please select an appointment slot to book.",
+                "No Selection", 
+                JOptionPane.WARNING_MESSAGE);
             return;
         }
+        
+        String startInfo = (String) tableModel.getValueAt(selectedRow, 0);
+        String bookedStatus = (String) tableModel.getValueAt(selectedRow, 2);
+        
+        // Checking if already booked
+        if (!bookedStatus.equals("Available")) {
+            JOptionPane.showMessageDialog(this, 
+                "This appointment is already booked by: " + bookedStatus,
+                "Already Booked", 
+                JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        
+        // Ask for customer name
+        String customerName = JOptionPane.showInputDialog(this, 
+            "Enter your name to book this appointment:",
+            "Book Appointment",
+            JOptionPane.QUESTION_MESSAGE);
+        
+        if (customerName == null || customerName.trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, 
+                "Booking cancelled. Name is required.",
+                "Cancelled", 
+                JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        
+        Trainer trainer = (Trainer) trainerComboBox.getSelectedItem();
+        if (trainer == null) return;
+        
+        List<AppointmentSlot> slots = AppointmentManager.getSlots();
+        for (AppointmentSlot slot : slots) {
+            if (!slot.getTrainer().equals(trainer)) continue;
+            
+            String slotStartInfo = slot.getStartTime().toLocalDate() + " " + 
+                                   slot.getStartTime().toLocalTime();
+            
+            if (slotStartInfo.equals(startInfo) && !slot.isBooked()) {
+                slot.book(customerName.trim());
+                refreshTable();
+                JOptionPane.showMessageDialog(this, 
+                    "Appointment booked successfully for " + customerName + "!",
+                    "Success", 
+                    JOptionPane.INFORMATION_MESSAGE);
+                return;
+            }
+        }
+        
+        JOptionPane.showMessageDialog(this, 
+            "Failed to book appointment. Please try again.",
+            "Error", 
+            JOptionPane.ERROR_MESSAGE);
     }
-
-    AppointmentSlot newSlot = new AppointmentSlot(trainer, start, end);
-    AppointmentManager.addSlot(newSlot);
-    dayCombo.setSelectedItem(start.getDayOfMonth());
-    monthCombo.setSelectedIndex(start.getMonthValue() - 1);
-    yearCombo.setSelectedItem(start.getYear());
-
-    refreshTable();
     
-    JOptionPane.showMessageDialog(this, "Appointment added successfully!");
-}
+    private void addAppointment() {
+        Trainer trainer = (Trainer) trainerComboBox.getSelectedItem();
+        if (trainer == null) {
+            return;
+        }
+
+        LocalDate date;
+        try {
+            date = getSelectedDate();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(this, 
+                "Invalid date selected. Please check the day/month combination.");
+            return;
+        }
+
+        String startStr = (String) startTimeCombo.getSelectedItem();
+        String endStr = (String) endTimeCombo.getSelectedItem();
+        
+        if (startStr == null || endStr == null) {
+            JOptionPane.showMessageDialog(this, "Please select a valid start and end time.");
+            return;
+        }
+
+        LocalDateTime start = LocalDateTime.of(date, LocalTime.parse(startStr));
+        LocalDateTime end = LocalDateTime.of(date, LocalTime.parse(endStr));
+
+        if (start.isBefore(LocalDateTime.now())) {
+            JOptionPane.showMessageDialog(this, "Start time cannot be in the past.");
+            return;
+        }
+        
+        if (!end.isAfter(start)) {
+            JOptionPane.showMessageDialog(this, "End time must be after start time.");
+            return;
+        }
+
+        for (AppointmentSlot slot : AppointmentManager.getSlots()) {
+            if (slot.getTrainer().equals(trainer) &&
+                start.isBefore(slot.getEndTime()) &&
+                end.isAfter(slot.getStartTime())) {
+                JOptionPane.showMessageDialog(this, "This appointment overlaps with an existing one.");
+                return;
+            }
+        }
+
+        AppointmentSlot newSlot = new AppointmentSlot(trainer, start, end);
+        AppointmentManager.addSlot(newSlot);
+        dayCombo.setSelectedItem(start.getDayOfMonth());
+        monthCombo.setSelectedIndex(start.getMonthValue() - 1);
+        yearCombo.setSelectedItem(start.getYear());
+
+        refreshTable();
+        
+        JOptionPane.showMessageDialog(this, "Appointment slot created successfully!");
+    }
 }

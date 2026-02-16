@@ -68,9 +68,11 @@ public class TrainerPanel extends JPanel {
         trainerList = new JList<>(trainerListModel);
         nameField = new JTextField();
         
+        // Belt rank dropdown
         beltRankCombo = new JComboBox<>(BELT_RANKS);
         beltRankCombo.setSelectedItem("Black Belt (1st Dan)"); // Default for trainers
         
+        // Training rank dropdown
         trainingRankCombo = new JComboBox<>(TRAINING_RANKS);
         trainingRankCombo.setSelectedItem("Instructor"); // Default
         
@@ -90,6 +92,7 @@ public class TrainerPanel extends JPanel {
         gbc.weightx = 0.7;
         formPanel.add(nameField, gbc);
         
+        // Belt rank row
         gbc.gridx = 0; gbc.gridy = 1;
         gbc.weightx = 0.3;
         formPanel.add(new JLabel("Belt Rank:"), gbc);
@@ -97,6 +100,7 @@ public class TrainerPanel extends JPanel {
         gbc.weightx = 0.7;
         formPanel.add(beltRankCombo, gbc);
         
+        // Training rank row
         gbc.gridx = 0; gbc.gridy = 2;
         gbc.weightx = 0.3;
         formPanel.add(new JLabel("Training Rank:"), gbc);
@@ -104,6 +108,7 @@ public class TrainerPanel extends JPanel {
         gbc.weightx = 0.7;
         formPanel.add(trainingRankCombo, gbc);
         
+        // Button row
         gbc.gridx = 0; gbc.gridy = 3;
         gbc.gridwidth = 2;
         formPanel.add(addTrainerButton, gbc);
@@ -260,6 +265,7 @@ public class TrainerPanel extends JPanel {
         TrainerManager.addTrainer(trainer);
         trainerListModel.addElement(name + " - " + beltRank + " - " + trainingRank);
         
+        // Clear and reset
         nameField.setText("");
         beltRankCombo.setSelectedItem("Black Belt (1st Dan)");
         trainingRankCombo.setSelectedItem("Instructor");

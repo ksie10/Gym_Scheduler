@@ -31,10 +31,18 @@ public class Trainer {
         this.assignedClasses = new ArrayList<>();
     }
     
-    public String getName() { return name; }
-    public String getBeltRank() { return beltRank; }
-    public String getTrainingRank() { return trainingRank; }
+    public String getName() {
+        return name;
+    }
     
+    public String getBeltRank() {
+        return beltRank;
+    }
+    
+    public String getTrainingRank() {
+        return trainingRank;
+    }
+
     /** Sets belt rank using canonical enum names (e.g., "BLUE_STRIPE"). */
     public void setBeltRank(String beltRank) {
         this.beltRank = beltRank;

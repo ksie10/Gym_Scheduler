@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Date;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -21,8 +22,14 @@ import javax.swing.event.ListSelectionListener;
 import memoranda.EligibilityService;
 import memoranda.Student;
 import memoranda.StudentManager;
+import memoranda.TrainerNote;
+import memoranda.TrainerNoteManager;
 import memoranda.date.CalendarDate;
 import memoranda.util.Local;
+
+// US57 additions
+import memoranda.scheduling.ClassLevel;
+import memoranda.scheduling.Scheduler;
 
 public class StudentPanel extends JPanel {
     BorderLayout borderLayout1 = new BorderLayout();
@@ -31,6 +38,11 @@ public class StudentPanel extends JPanel {
     JButton editStudentB = new JButton();
     JButton removeStudentB = new JButton();
     JButton refreshB = new JButton();
+
+    // US57: enroll UI
+    JButton enrollPublicClassB = new JButton();
+
+    JButton trainerNotesB = new JButton();
     JScrollPane scrollPane = new JScrollPane();
     StudentTable studentsTable = new StudentTable();
     JPopupMenu studentPPMenu = new JPopupMenu();
@@ -38,6 +50,10 @@ public class StudentPanel extends JPanel {
     JMenuItem ppRemoveStudent = new JMenuItem();
     JMenuItem ppNewStudent = new JMenuItem();
     JMenuItem ppRecordAttendance = new JMenuItem();
+    JMenuItem ppTrainerNotes = new JMenuItem();
+
+    // US57: enroll popup item
+    JMenuItem ppEnrollPublicClass = new JMenuItem();
 
     public StudentPanel() {
         try {
@@ -112,6 +128,38 @@ public class StudentPanel extends JPanel {
         refreshB.setMaximumSize(new Dimension(24, 24));
         refreshB.setText("↻");
 
+        // US57: enroll button configuration
+        enrollPublicClassB.setBorderPainted(false);
+        enrollPublicClassB.setFocusable(false);
+        enrollPublicClassB.setPreferredSize(new Dimension(24, 24));
+        enrollPublicClassB.setRequestFocusEnabled(false);
+        enrollPublicClassB.setToolTipText("Enroll in public class...");
+        enrollPublicClassB.setMinimumSize(new Dimension(24, 24));
+        enrollPublicClassB.setMaximumSize(new Dimension(24, 24));
+        enrollPublicClassB.setEnabled(false);
+        // Reuse an existing icon to keep it simple (you can swap later)
+        enrollPublicClassB.setIcon(
+                new ImageIcon(memoranda.ui.AppFrame.class.getResource("/ui/icons/event_new.png")));
+        enrollPublicClassB.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                enrollPublicClass_actionPerformed(e);
+            }
+        });
+        trainerNotesB.setBorderPainted(false);
+        trainerNotesB.setFocusable(false);
+        trainerNotesB.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                trainerNotesB_actionPerformed(e);
+            }
+        });
+        trainerNotesB.setPreferredSize(new Dimension(24, 24));
+        trainerNotesB.setRequestFocusEnabled(false);
+        trainerNotesB.setToolTipText("View trainer notes");
+        trainerNotesB.setMinimumSize(new Dimension(24, 24));
+        trainerNotesB.setMaximumSize(new Dimension(24, 24));
+        trainerNotesB.setText("📝");
+        trainerNotesB.setEnabled(false);
+
         this.setLayout(borderLayout1);
         scrollPane.getViewport().setBackground(Color.white);
         studentsTable.setMaximumSize(new Dimension(32767, 32767));
@@ -158,13 +206,36 @@ public class StudentPanel extends JPanel {
         });
         ppRecordAttendance.setEnabled(false);
 
+        // US57: enroll popup configuration
+        ppEnrollPublicClass.setFont(new java.awt.Font("Dialog", 1, 11));
+        ppEnrollPublicClass.setText("Enroll in public class...");
+        ppEnrollPublicClass.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                enrollPublicClass_actionPerformed(e);
+            }
+        });
+        ppEnrollPublicClass.setEnabled(false);
+        ppTrainerNotes.setFont(new java.awt.Font("Dialog", 1, 11));
+        ppTrainerNotes.setText("Trainer notes...");
+        ppTrainerNotes.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                ppTrainerNotes_actionPerformed(e);
+            }
+        });
+        ppTrainerNotes.setEnabled(false);
+
         scrollPane.getViewport().add(studentsTable, null);
         this.add(scrollPane, BorderLayout.CENTER);
         studentsToolBar.add(newStudentB, null);
         studentsToolBar.add(editStudentB, null);
         studentsToolBar.add(removeStudentB, null);
         studentsToolBar.addSeparator(new Dimension(8, 24));
+        studentsToolBar.add(trainerNotesB, null);
+        studentsToolBar.addSeparator(new Dimension(8, 24));
         studentsToolBar.add(refreshB, null);
+
+        // US57: add enroll button to toolbar (after refresh)
+        studentsToolBar.add(enrollPublicClassB, null);
 
         this.add(studentsToolBar, BorderLayout.NORTH);
 
@@ -173,6 +244,10 @@ public class StudentPanel extends JPanel {
         studentPPMenu.add(ppRemoveStudent);
         studentPPMenu.addSeparator();
         studentPPMenu.add(ppRecordAttendance);
+        // US57: add enroll item at end
+        studentPPMenu.addSeparator();
+        studentPPMenu.add(ppEnrollPublicClass);
+        studentPPMenu.add(ppTrainerNotes);
 
         PopupListener ppListener = new PopupListener();
         scrollPane.addMouseListener(ppListener);
@@ -187,6 +262,12 @@ public class StudentPanel extends JPanel {
                 removeStudentB.setEnabled(hasSelection);
                 ppRemoveStudent.setEnabled(hasSelection);
                 ppRecordAttendance.setEnabled(hasSelection);
+
+                // US57 enablement
+                enrollPublicClassB.setEnabled(hasSelection);
+                ppEnrollPublicClass.setEnabled(hasSelection);
+                trainerNotesB.setEnabled(hasSelection);
+                ppTrainerNotes.setEnabled(hasSelection);
             }
         });
 
@@ -204,17 +285,17 @@ public class StudentPanel extends JPanel {
         if (name == null || name.trim().isEmpty()) {
             return;
         }
-        
+
         String email = JOptionPane.showInputDialog(this, "Email:", "New Student", JOptionPane.PLAIN_MESSAGE);
         if (email == null) {
             email = "";
         }
-        
+
         String phone = JOptionPane.showInputDialog(this, "Phone:", "New Student", JOptionPane.PLAIN_MESSAGE);
         if (phone == null) {
             phone = "";
         }
-        
+
         StudentManager.createStudent(name, email, phone, "White", CalendarDate.today());
         studentsTable.refresh();
     }
@@ -224,26 +305,26 @@ public class StudentPanel extends JPanel {
         if (row == -1) {
             return;
         }
-        
+
         Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
         String name = JOptionPane.showInputDialog(this, "Student Name:", student.getName());
-        
+
         if (name == null || name.trim().isEmpty()) {
             return;
         }
-        
+
         student.setName(name);
-        
+
         String email = JOptionPane.showInputDialog(this, "Email:", student.getEmail());
         if (email != null) {
             student.setEmail(email);
         }
-        
+
         String phone = JOptionPane.showInputDialog(this, "Phone:", student.getPhone());
         if (phone != null) {
             student.setPhone(phone);
         }
-        
+
         StudentManager.updateStudent(student);
         studentsTable.refresh();
     }
@@ -253,7 +334,7 @@ public class StudentPanel extends JPanel {
         if (row == -1) {
             return;
         }
-        
+
         Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
         String message = "Remove student '" + student.getName() + "'?";
         int result = JOptionPane.showConfirmDialog(
@@ -261,7 +342,7 @@ public class StudentPanel extends JPanel {
                 message,
                 "Remove Student",
                 JOptionPane.YES_NO_OPTION);
-        
+
         if (result == JOptionPane.YES_OPTION) {
             StudentManager.removeStudent(student.getID());
             studentsTable.refresh();
@@ -290,19 +371,127 @@ public class StudentPanel extends JPanel {
         if (row == -1) {
             return;
         }
-        
+
         Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
         String classType = JOptionPane.showInputDialog(this, "Class Type:", "Record Attendance", JOptionPane.PLAIN_MESSAGE);
-        
+
         if (classType == null || classType.trim().isEmpty()) {
             return;
         }
-        
+
         EligibilityService.recordAttendance(student, classType, CalendarDate.today());
         studentsTable.refresh();
-        
+
         String message = "Attendance recorded for " + student.getName();
         JOptionPane.showMessageDialog(this, message);
+    }
+
+    // US57: Enrollment action (Option A: independent of owner scheduling UI)
+    void enrollPublicClass_actionPerformed(ActionEvent e) {
+        int row = studentsTable.getSelectedRow();
+        if (row == -1) {
+            return;
+        }
+
+        Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
+
+        Object[] options = {"BEGINNER", "ADVANCED"};
+        Object choice = JOptionPane.showInputDialog(
+                this,
+                "Select class level:",
+                "Enroll in Public Class",
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
+
+        if (choice == null) {
+            return;
+        }
+
+        ClassLevel level = ClassLevel.valueOf(choice.toString());
+
+        // Minimal: treat enrollment as "now". Later you can select from scheduled public classes.
+        Date dateTime = new Date();
+
+        Scheduler scheduler = new Scheduler();
+        boolean enrolled = scheduler.enrollStudentInPublicClass(student, dateTime, level);
+
+        if (!enrolled) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Enrollment denied. Advanced public classes require at least a BLUE belt.",
+                    "Enrollment Denied",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Student enrolled successfully.",
+                "Enrolled",
+                JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
+    void trainerNotesB_actionPerformed(ActionEvent e) {
+        int row = studentsTable.getSelectedRow();
+        if (row == -1) {
+            return;
+        }
+
+        Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
+        showTrainerNotesDialog(student);
+    }
+
+    void ppTrainerNotes_actionPerformed(ActionEvent e) {
+        trainerNotesB_actionPerformed(e);
+    }
+
+    void showTrainerNotesDialog(Student student) {
+        String trainerId = "default-trainer";
+        String traineeId = student.getID();
+
+        java.util.Vector notes = TrainerNoteManager.getNotesForTrainee(traineeId);
+
+        StringBuilder message = new StringBuilder();
+        message.append("Trainer Notes for: ").append(student.getName()).append("\n\n");
+
+        if (notes.size() == 0) {
+            message.append("No notes yet.\n\n");
+        } else {
+            for (int i = 0; i < notes.size(); i++) {
+                TrainerNote note = (TrainerNote) notes.get(i);
+                message.append(note.getTimestamp()).append(":\n");
+                message.append(note.getNoteText()).append("\n\n");
+            }
+        }
+
+        message.append("Add a new note? (Click Yes)");
+
+        int choice = JOptionPane.showConfirmDialog(
+                this,
+                message.toString(),
+                "Trainer Notes - " + student.getName(),
+                JOptionPane.YES_NO_OPTION);
+
+        if (choice == JOptionPane.YES_OPTION) {
+            String newNote = JOptionPane.showInputDialog(
+                    this,
+                    "Enter trainer note:",
+                    "New Note",
+                    JOptionPane.PLAIN_MESSAGE);
+
+            if (newNote != null && !newNote.trim().isEmpty()) {
+                TrainerNoteManager.createNote(trainerId, traineeId, newNote);
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Note added for " + student.getName());
+            }
+        }
+
     }
 
     class PopupListener extends MouseAdapter {
