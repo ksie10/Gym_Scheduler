@@ -387,6 +387,7 @@ public class StudentPanel extends JPanel {
     }
 
     // US57: Enrollment action (Option A: independent of owner scheduling UI)
+    // Edited to resolve build fail
     void enrollPublicClass_actionPerformed(ActionEvent e) {
         int row = studentsTable.getSelectedRow();
         if (row == -1) {
@@ -491,7 +492,6 @@ public class StudentPanel extends JPanel {
                         "Note added for " + student.getName());
             }
         }
-
     }
 
     class PopupListener extends MouseAdapter {
