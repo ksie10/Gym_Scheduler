@@ -61,7 +61,8 @@ Track meeting notes and progress. Fill in the table below during each Daily Scru
 
 ### Sprint Review (Answer as a team)
 #### Screen Cast Link:  
-- _Insert the link to your Sprint review screencast here._
+[Screen Cast Video](https://youtu.be/GsT0qZv1VE8)
+
 
 #### Sprint Review Questions:
 - **What value did you create during this Sprint?**
@@ -251,29 +252,31 @@ Please provide the links to your key contributions on GitHub. Include **commits,
 
 #### Consistency and Effort:
 - **Did you work consistently and contribute enough to the project?**
-    > _Your Answer_
+    > _I contributed, but not as consistently as I should have. I made strong progress early and late in the sprint, but I should have completed at least a few tasks more steadily throughout the middle._
 
 - **What business value did you deliver personally?**
-    > _Your Answer_
+    > _I implemented the logic for owners to update belt ranks and enforce belt-based rules. I also added class-level enrollment logic, including eligibility checks based on belt rank and time requirements._
 
 #### GitHub Links to Work:
 Please provide the links to your key contributions on GitHub. Include **commits, pull requests**, and other important work items.
 
 - **GitHub Commits (Up to 5)**
-    - [Commit 1](link) - _Short description of what the commit is about_
-    - [Commit 2](link) - _Short description of what the commit is about_
+    - [Commit 1](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/5ebb0abc3354f2c6fa0ca1346cf18dc0cfec44e2) - _US#57: Enrollment rules + supporting UI logic_
+    - [Commit 2](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/b1d42fa3900b0a8753e96beb3f96538a962c55b8) - _US#55: Added belt-rank setter support for Trainer_
+    - [Commit 3](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/473f8b2c1330d8ffabc0fd28d5b6fc5405e1f66f) - _US#55: Belt rank enum + core belt logic_
 
 - **GitHub Pull Requests (Up to 3)**
-    - [PR 1](link) - _Short description of the PR_
-    - [PR 2](link) - _Short description of the PR_
+    - [PR 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/24) - _US#55: Belt rank assignment + belt logic_
+    - [PR 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/27) - _US#57: Class enrollment rules_
 
 - **GitHub Unit Tests (Up to 3, start in Sprint 2)**
-    - [Test 1](link) - _Short description of the test_
-    - [Test 2](link) - _Short description of the test_
+    - [Test 1](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/473f8b2c1330d8ffabc0fd28d5b6fc5405e1f66f) - _US#55: Black-box and white-box tests_
+    - [Test 2](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/5ebb0abc3354f2c6fa0ca1346cf18dc0cfec44e2) - _US#57: Tests to ensure enrollment rules are enforced_
 
 - **Code Reviews (Up to 3, start in Sprint 2)**
-    - [Review 1](link) - _Short description of the code review_
-    - [Review 2](link) - _Short description of the code review_
+    - [Review 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/26) - _Reviewed Kit’s US#53 PR_
+    - [Review 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/23) - _Reviewed Kit’s US#40 PR_
+
 
 ---
 
