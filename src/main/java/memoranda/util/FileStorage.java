@@ -439,6 +439,54 @@ public class FileStorage implements Storage {
             rl.getXMLContent(),
             JN_DOCPATH + prj.getID() + File.separator + ".resources");
     }
+
+
+
+    /**
+     * @see memoranda.util.Storage#openStudentManager()
+     */
+    public void openStudentManager() {
+        if (!new File(JN_DOCPATH + ".students").exists()) {
+            memoranda.StudentManager._doc = null;
+            return;
+        }
+        /*DEBUG*/
+        System.out.println(
+                "[DEBUG] Open student manager: " + JN_DOCPATH + ".students");
+        memoranda.StudentManager._doc = openDocument(JN_DOCPATH + ".students");
+    }
+    /**
+     * @see memoranda.util.Storage#storeStudentManager()
+     */
+    public void storeStudentManager() {
+        /*DEBUG*/
+        System.out.println(
+                "[DEBUG] Save student manager: " + JN_DOCPATH + ".students");
+        saveDocument(memoranda.StudentManager._doc, JN_DOCPATH + ".students");
+    }
+
+    /**
+     * @see memoranda.util.Storage#openTrainerNoteManager()
+     */
+    public void openTrainerNoteManager() {
+        if (!new File(JN_DOCPATH + ".trainernotes").exists()) {
+            memoranda.TrainerNoteManager._doc = null;
+            return;
+        }
+        /*DEBUG*/
+        System.out.println(
+                "[DEBUG] Open trainer note manager: " + JN_DOCPATH + ".trainernotes");
+        memoranda.TrainerNoteManager._doc = openDocument(JN_DOCPATH + ".trainernotes");
+    }
+    /**
+     * @see memoranda.util.Storage#storeTrainerNoteManager()
+     */
+    public void storeTrainerNoteManager() {
+        /*DEBUG*/
+        System.out.println(
+                "[DEBUG] Save trainer note manager: " + JN_DOCPATH + ".trainernotes");
+        saveDocument(memoranda.TrainerNoteManager._doc, JN_DOCPATH + ".trainernotes");
+    }
     /**
      * @see memoranda.util.Storage#restoreContext()
      */

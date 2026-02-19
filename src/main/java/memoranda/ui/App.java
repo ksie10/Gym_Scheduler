@@ -90,8 +90,26 @@ public class App {
 			System.out.println("[DEBUG] first day of week is set to " + fdow);
 		}
 
+		// Task 26: Basic login UI gate before starting the main app window
+		LoginDialog login = new LoginDialog(null);
+		login.setVisible(true);
+
+		if (!login.isSucceeded()) {
+    		// User cancelled login
+    		System.exit(0);
+		}	
+		
+		String username = login.getUsername();
+		System.setProperty("memoranda.user", username);
+		System.out.println("[DEBUG] Logged in as: " + username);
+
+
+
+
+
 		EventsScheduler.init();
-		frame = new AppFrame();
+        memoranda.StudentManager.init(); //new
+        frame = new AppFrame();
 		if (fullmode) {
 			init();
 		}
@@ -150,7 +168,7 @@ public class App {
 	private void showSplash() {
 		splash = new JFrame();
 		ImageIcon spl =
-			new ImageIcon(App.class.getResource("/ui/splash.png"));
+			new ImageIcon(App.class.getResource("/ui/RhineMartialArts.png"));
 		JLabel l = new JLabel();
 		l.setSize(400, 300);
 		l.setIcon(spl);

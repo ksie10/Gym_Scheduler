@@ -1,4 +1,6 @@
 package memoranda.ui;
+import memoranda.ui.App;
+import memoranda.ui.TrainerPanel;
 
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
@@ -32,12 +34,33 @@ public class WorkPanel extends JPanel {
 	CardLayout cardLayout1 = new CardLayout();
 
 	public JButton notesB = new JButton();
+	public JButton trainerB = new JButton("Trainers"); //Eyad addition
+    public JButton trainerAppointmentsB = new JButton("Appointments");
+
+	// Tab Colors
+    private static final Color COLOR_CHARCOAL = new Color(0x44, 0x44, 0x44);
+    private static final Color COLOR_SILVER = new Color(0xb8, 0xb8, 0xb8);
+    private static final Color COLOR_OLIVE = new Color(0x72, 0xa1, 0x14);
+    private static final Color COLOR_LIME = new Color(0x9d, 0xce, 0x0a);
+    private static final Color COLOR_SAGE = new Color(0x87, 0x9b, 0x89);
+
+    private static final Color TAB_SELECTED_BG = COLOR_OLIVE;
+    private static final Color TAB_UNSELECTED_BG = COLOR_SILVER;
+    private static final Color TAB_SELECTED_FG = Color.WHITE;
+    private static final Color TAB_UNSELECTED_FG = COLOR_CHARCOAL;
+
 	public DailyItemsPanel dailyItemsPanel = new DailyItemsPanel(this);
 	public ResourcesPanel filesPanel = new ResourcesPanel();
+    public StudentPanel studentsPanel = new StudentPanel();
+	TrainerPanel trainerPanel;
+	public TrainerAppointmentsPanel trainerAppointmentsPanel;
+
+
 	public JButton agendaB = new JButton();
 	public JButton tasksB = new JButton();
 	public JButton eventsB = new JButton();
 	public JButton filesB = new JButton();
+    public JButton studentsB = new JButton();
 	JButton currentB = null;
 	Border border1;
 
@@ -62,13 +85,14 @@ public class WorkPanel extends JPanel {
 
 		this.setLayout(borderLayout1);
 		toolBar.setOrientation(JToolBar.VERTICAL);
-		toolBar.setBackground(Color.white);
+        toolBar.setBackground(TAB_UNSELECTED_BG);
 
 		toolBar.setBorderPainted(false);
 		toolBar.setFloatable(false);
 		panel.setLayout(cardLayout1);
 
-		agendaB.setBackground(Color.white);
+        agendaB.setBackground(TAB_UNSELECTED_BG);
+        agendaB.setForeground(TAB_UNSELECTED_FG);
 		agendaB.setMaximumSize(new Dimension(60, 80));
 		agendaB.setMinimumSize(new Dimension(30, 30));
 
@@ -86,15 +110,22 @@ public class WorkPanel extends JPanel {
 				agendaB_actionPerformed(e);
 			}
 		});
-		agendaB.setIcon(
-			new ImageIcon(
-				memoranda.ui.AppFrame.class.getResource(
-					"/ui/icons/agenda.png")));
+		// agendaB.setIcon(
+		// 	new ImageIcon(
+		// 		memoranda.ui.AppFrame.class.getResource(
+		// 			"/ui/icons/flyingKick.png")));
+		java.net.URL url = memoranda.ui.AppFrame.class.getResource("/ui/icons/flyingKick.png");
+		ImageIcon icon = new ImageIcon(url);
+		java.awt.Image scaled = icon.getImage().getScaledInstance(32, 32, java.awt.Image.SCALE_SMOOTH);
+		agendaB.setIcon(new ImageIcon(scaled));
+		///
+
 		agendaB.setOpaque(false);
 		agendaB.setMargin(new Insets(0, 0, 0, 0));
 		agendaB.setSelected(true);
 
-		eventsB.setBackground(Color.white);
+        eventsB.setBackground(TAB_UNSELECTED_BG);
+        eventsB.setForeground(TAB_UNSELECTED_FG);
 		eventsB.setMaximumSize(new Dimension(60, 80));
 		eventsB.setMinimumSize(new Dimension(30, 30));
 
@@ -112,10 +143,18 @@ public class WorkPanel extends JPanel {
 				eventsB_actionPerformed(e);
 			}
 		});
-		eventsB.setIcon(
-			new ImageIcon(
-				memoranda.ui.AppFrame.class.getResource(
-					"/ui/icons/events.png")));
+		
+		// eventsB.setIcon(
+		// 	new ImageIcon(
+		// 		memoranda.ui.AppFrame.class.getResource(
+		// 			"/ui/icons/events.png")));
+		java.net.URL eventsUrl = memoranda.ui.AppFrame.class.getResource("/ui/icons/katanas.png");
+		ImageIcon eventsIcon = new ImageIcon(eventsUrl);
+		java.awt.Image eventsScaled = eventsIcon.getImage().getScaledInstance(32, 32, java.awt.Image.SCALE_SMOOTH);
+		eventsB.setIcon(new ImageIcon(eventsScaled));
+		///
+		
+
 		eventsB.setOpaque(false);
 		eventsB.setMargin(new Insets(0, 0, 0, 0));
 		//eventsB.setSelected(true);
@@ -143,10 +182,12 @@ public class WorkPanel extends JPanel {
 		tasksB.setMinimumSize(new Dimension(30, 30));
 		tasksB.setOpaque(false);
 		tasksB.setMaximumSize(new Dimension(60, 80));
-		tasksB.setBackground(Color.white);
+        tasksB.setBackground(TAB_UNSELECTED_BG);
+        tasksB.setForeground(TAB_UNSELECTED_FG);
 
 		notesB.setFont(new java.awt.Font("Dialog", 1, 10));
-		notesB.setBackground(Color.white);
+        notesB.setBackground(TAB_UNSELECTED_BG);
+        notesB.setForeground(TAB_UNSELECTED_FG);
 		notesB.setBorder(null);
 		notesB.setMaximumSize(new Dimension(60, 80));
 		notesB.setMinimumSize(new Dimension(30, 30));
@@ -195,25 +236,93 @@ public class WorkPanel extends JPanel {
 		filesB.setMinimumSize(new Dimension(30, 30));
 		filesB.setOpaque(false);
 		filesB.setMaximumSize(new Dimension(60, 80));
-		filesB.setBackground(Color.white);
+        filesB.setBackground(TAB_UNSELECTED_BG);
+        filesB.setForeground(TAB_UNSELECTED_FG);
+
+        studentsB.setSelected(true);
+        studentsB.setMargin(new Insets(0, 0, 0, 0));
+        studentsB.setIcon(
+                new ImageIcon(
+                        memoranda.ui.AppFrame.class.getResource(
+                                "/ui/icons/tasks.png")));
+        studentsB.setVerticalTextPosition(SwingConstants.BOTTOM);
+        studentsB.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                studentsB_actionPerformed(e);
+            }
+        });
+        studentsB.setFont(new java.awt.Font("Dialog", 1, 10));
+        studentsB.setVerticalAlignment(SwingConstants.TOP);
+        studentsB.setText("Students");
+        studentsB.setHorizontalTextPosition(SwingConstants.CENTER);
+        studentsB.setFocusPainted(false);
+        studentsB.setBorderPainted(false);
+        studentsB.setContentAreaFilled(false);
+        studentsB.setPreferredSize(new Dimension(50, 50));
+        studentsB.setMinimumSize(new Dimension(30, 30));
+        studentsB.setOpaque(false);
+        studentsB.setMaximumSize(new Dimension(60, 80));
+        studentsB.setBackground(TAB_UNSELECTED_BG);
+        studentsB.setForeground(TAB_UNSELECTED_FG);
+
 		this.add(toolBar, BorderLayout.WEST);
 		this.add(panel, BorderLayout.CENTER);
 		panel.add(dailyItemsPanel, "DAILYITEMS");
 		panel.add(filesPanel, "FILES");
+		panel.add(studentsPanel, "STUDENTS");
+		//TrainerPanel trainerPanel = App.getFrame().trainerPanel;
+		//panel.add(trainerPanel, "TRAINERS");
+		trainerPanel = new TrainerPanel(); // create it
+		panel.add(trainerPanel, "TRAINERS"); // add to CardLayout with the key
+		trainerAppointmentsPanel = new TrainerAppointmentsPanel(); // use field
+		panel.add(trainerAppointmentsPanel, "TRAINER_APPOINTMENTS");
+		
 		toolBar.add(agendaB, null);
 		toolBar.add(eventsB, null);
 		toolBar.add(tasksB, null);
 		toolBar.add(notesB, null);
 		toolBar.add(filesB, null);
+        toolBar.add(studentsB, null);
+		toolBar.add(trainerB, null);
+
+		toolBar.add(trainerAppointmentsB);
+		trainerAppointmentsB.setFont(new java.awt.Font("Dialog", 1, 10));
+		trainerAppointmentsB.setBackground(TAB_UNSELECTED_BG);
+		trainerAppointmentsB.setForeground(TAB_UNSELECTED_FG);
+		trainerAppointmentsB.setBorderPainted(false);
+		trainerAppointmentsB.setFocusPainted(false);
+		trainerAppointmentsB.setContentAreaFilled(false);
+		trainerAppointmentsB.setHorizontalTextPosition(SwingConstants.CENTER);
+		trainerAppointmentsB.setVerticalTextPosition(SwingConstants.BOTTOM);
+		
+		trainerAppointmentsB.addActionListener(e -> {
+			selectPanel("TRAINER_APPOINTMENTS");
+			setCurrentButton(trainerAppointmentsB);
+			trainerAppointmentsPanel.refreshTable(); 
+			Context.put("CURRENT_PANEL", "TRAINER_APPOINTMENTS");
+		});
+
+
+		trainerB.addActionListener(new java.awt.event.ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				selectPanel("TRAINERS");
+				setCurrentButton(trainerB);
+				Context.put("CURRENT_PANEL", "TRAINERS");
+			}
+		});
+
+
 		currentB = agendaB;
-		// Default blue color
-		currentB.setBackground(new Color(215, 225, 250));
+        // Apply selected style to default tab
+        currentB.setBackground(TAB_SELECTED_BG);
+        currentB.setForeground(TAB_SELECTED_FG);
 		currentB.setOpaque(true);
 
 		toolBar.setBorder(null);
 		panel.setBorder(null);
 		dailyItemsPanel.setBorder(null);
 		filesPanel.setBorder(null);
+        studentsPanel.setBorder(null);
 
 	}
 
@@ -227,6 +336,20 @@ public class WorkPanel extends JPanel {
 				eventsB_actionPerformed(null);
 			else if (pan.equals("FILES"))
 				filesB_actionPerformed(null);
+      else if (pan.equals("STUDENTS"))
+        studentsB_actionPerformed(null);
+			else if (pan.equals("TRAINERS")) {
+				System.out.println("TRAINERS PANEL SELECTED");
+				cardLayout1.show(panel, "TRAINERS");
+			}
+			else if (pan.equals("TRAINER_APPOINTMENTS")) {
+				cardLayout1.show(panel, "TRAINER_APPOINTMENTS");
+			}
+
+
+
+
+
 		}
 	}
 
@@ -264,12 +387,22 @@ public class WorkPanel extends JPanel {
 		Context.put("CURRENT_PANEL", "FILES");
 	}
 
+    public void studentsB_actionPerformed(ActionEvent e) {
+        cardLayout1.show(panel, "STUDENTS");
+        setCurrentButton(studentsB);
+        Context.put("CURRENT_PANEL", "STUDENTS");
+        studentsPanel.refresh();
+    }
+
 	void setCurrentButton(JButton cb) {
-		currentB.setBackground(Color.white);
+        // Reset previous tab to unselected style
+        currentB.setBackground(TAB_UNSELECTED_BG);
+        currentB.setForeground(TAB_UNSELECTED_FG);
 		currentB.setOpaque(false);
 		currentB = cb;
-		// Default color blue
-		currentB.setBackground(new Color(215, 225, 250));
+        // Apply selected style to new current tab
+        currentB.setBackground(TAB_SELECTED_BG);
+        currentB.setForeground(TAB_SELECTED_FG);
 		currentB.setOpaque(true);
 	}
 }
