@@ -52,7 +52,7 @@ Describe your Blackbox testing policy. Include:
 - When are tests written? (before code, after code, during development)
 - How do you ensure tests are meaningful and not just for coverage?
 
-> _Your Blackbox Testing Policy_
+> _Our blackbox testing will cover the code we write for new features, the code written by peers when our work depends on it or interacts with it, and any existing code that is relevant to the functionality we are implementing or modifying. We will write tests using blackbox techniques such as equivalence partitioning to separate valid and invalid input categories, and boundary value analysis to verify behavior at edge conditions. Our minimum test coverage expectation is 4 high quality black and white box testing for the code we push for a PR. Tests will be written during development and immediately after completing a task, and bug fixes will include a test that demonstrates the failure before verifying the fix. To ensure tests are meaningful and not only written to increase coverage, each test will include clear input conditions, explicit expected results, and assertions that verify observable outcomes such as returned values, error conditions, or state changes tied to the intended behavior._
 
 ---
 
@@ -63,7 +63,7 @@ Describe your Whitebox testing policy. Include:
 - What is your code coverage goal?
 - How do you ensure all critical paths are tested?
 
-> _Your Whitebox Testing Policy_
+> _Our whitebox testing will cover the code we write for new features, the code written by peers when it is part of shared logic we rely on, and any existing code that we modify or that directly supports the behavior we are implementing. We will test internal code structures including conditional branches, loops (including zero- and multiple-iteration cases), and important execution paths such as success paths and error/exception paths. Our code coverage goal is 4 unit tests for the code we create or update, with additional focus on achieving high coverage for critical logic. To ensure all critical paths are tested, we will identify the main decision points and failure modes in each feature and write tests that exercise each major branch and outcome, including both expected behavior and edge-case behavior._
 
 ---
 
@@ -83,6 +83,17 @@ Example items to consider:
 - [ ] No debugging code or print statements left in
 
 > _Your Developer Checklist (add your own items)_
+- [ ] I pulled latest dev and resolved any conflicts locally
+- [ ] Code compiles (./gradlew clean build)
+- [ ] All tests pass locally (./gradlew test)
+- [ ] I added/updated unit tests for new behavior or bug fix
+- [ ] Tests include meaningful assertions
+- [ ] I did not introduce duplicate models/enums/services
+- [ ] Public methods/classes have javadoc or clear comments where needed
+- [ ] No debug prints/commented-out blocks/ temporary code remains
+- [ ] Data persistence format is unchanged OR changes are documented and backward-compatible
+- [ ] PR description explains: What, Why, How to test, and any known limitations
+
 
 ### Reviewer Checklist (for Code Review)
 Create a checklist/questions that every reviewer must complete when conducting a code review. This checklist and the reviewer's answers must be included in the **Pull Request review comments section**.
@@ -95,6 +106,15 @@ Example items to consider:
 - [ ] Documentation is clear and accurate
 
 > _Your Reviewer Checklist (add your own items)_
+- [ ] Does this PR satisfy the user story/task acceptance criteria?
+- [ ] Are edge cases handled?
+- [ ] Are tests present for new/changed logic?
+- [ ] Do tests assert behavior, not just execute code?
+- [ ] Are failure paths tested?
+- [ ] Is the code readable and maintainable?
+- [ ] Any code smells/ risky patterns?
+- [ ] Could this break other stories?
+- [ ] Approve/Request changes.
 
 ---
 

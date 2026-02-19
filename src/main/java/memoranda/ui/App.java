@@ -108,7 +108,8 @@ public class App {
 
 
 		EventsScheduler.init();
-		frame = new AppFrame();
+        memoranda.StudentManager.init(); //new
+        frame = new AppFrame();
 		if (fullmode) {
 			init();
 		}
