@@ -4,7 +4,10 @@ import memoranda.trainer.Trainer;
 import memoranda.trainer.TrainerManager;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.time.DayOfWeek;
+import java.time.LocalTime;
 
 public class TrainerPanel extends JPanel {
     private DefaultListModel<String> trainerListModel;
@@ -13,6 +16,13 @@ public class TrainerPanel extends JPanel {
     
     private JComboBox<String> beltRankCombo;
     private JComboBox<String> trainingRankCombo;
+    
+    private JComboBox<Trainer> scheduleTrainerCombo;
+    private JComboBox<DayOfWeek> dayCombo;
+    private JComboBox<String> startHourCombo;
+    private JComboBox<String> endHourCombo;
+    private JTable scheduleTable;
+    private DefaultTableModel scheduleTableModel;
     
     private static final String[] BELT_RANKS = {
         "White Belt",
@@ -24,6 +34,7 @@ public class TrainerPanel extends JPanel {
         "Brown Belt",
         "Red Belt",
         "Black Belt",
+        "Master"
     };
     
     private static final String[] TRAINING_RANKS = {
@@ -36,18 +47,34 @@ public class TrainerPanel extends JPanel {
     
     public TrainerPanel() {
         setLayout(new BorderLayout());
+        
+        // LEFT SIDE - Adding trainers
+        JPanel leftPanel = createTrainerListPanel();
+        
+        // RIGHT SIDE - Setting weekly hours
+        JPanel rightPanel = createWeeklySchedulePanel();
+        
+        // Splitting the screen
+        JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, leftPanel, rightPanel);
+        splitPane.setDividerLocation(350);
+        add(splitPane, BorderLayout.CENTER);
+    }
+    
+    // LEFT PANEL - Adding trainers with DROPDOWNS
+    private JPanel createTrainerListPanel() {
+        JPanel panel = new JPanel(new BorderLayout());
+        
         trainerListModel = new DefaultListModel<>();
         trainerList = new JList<>(trainerListModel);
-        
         nameField = new JTextField();
         
         // Belt rank dropdown
         beltRankCombo = new JComboBox<>(BELT_RANKS);
-        beltRankCombo.setSelectedItem("Black Belt (1st Dan)"); 
+        beltRankCombo.setSelectedItem("Black Belt (1st Dan)"); // Default for trainers
         
         // Training rank dropdown
         trainingRankCombo = new JComboBox<>(TRAINING_RANKS);
-        trainingRankCombo.setSelectedItem("Instructor"); 
+        trainingRankCombo.setSelectedItem("Instructor"); // Default
         
         JButton addTrainerButton = new JButton("Add Trainer");
         
@@ -85,12 +112,145 @@ public class TrainerPanel extends JPanel {
         gbc.gridx = 0; gbc.gridy = 3;
         gbc.gridwidth = 2;
         formPanel.add(addTrainerButton, gbc);
-
-        add(new JScrollPane(trainerList), BorderLayout.CENTER);
-        add(formPanel, BorderLayout.SOUTH);
+        
+        panel.add(new JScrollPane(trainerList), BorderLayout.CENTER);
+        panel.add(formPanel, BorderLayout.SOUTH);
+        
         addTrainerButton.addActionListener(e -> addTrainer());
+        
+        return panel;
     }
-
+    
+    private JPanel createWeeklySchedulePanel() {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBorder(BorderFactory.createTitledBorder("My Weekly Schedule"));
+        
+        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        topPanel.add(new JLabel("Trainer:"));
+        scheduleTrainerCombo = new JComboBox<>();
+        refreshScheduleTrainerCombo();
+        scheduleTrainerCombo.addActionListener(e -> refreshScheduleTable());
+        topPanel.add(scheduleTrainerCombo);
+        panel.add(topPanel, BorderLayout.NORTH);
+        
+        scheduleTableModel = new DefaultTableModel(
+            new Object[]{"Day", "Working Hours"}, 0) {
+            public boolean isCellEditable(int row, int column) { return false; }
+        };
+        scheduleTable = new JTable(scheduleTableModel);
+        scheduleTable.setRowHeight(25);
+        JScrollPane tableScroll = new JScrollPane(scheduleTable);
+        panel.add(tableScroll, BorderLayout.CENTER);
+        
+        JPanel formPanel = new JPanel(new GridBagLayout());
+        formPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(5, 5, 5, 5);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        
+        gbc.gridx = 0; gbc.gridy = 0;
+        formPanel.add(new JLabel("Day:"), gbc);
+        gbc.gridx = 1;
+        dayCombo = new JComboBox<>(DayOfWeek.values());
+        formPanel.add(dayCombo, gbc);
+        
+        gbc.gridx = 0; gbc.gridy = 1;
+        formPanel.add(new JLabel("Start Time:"), gbc);
+        gbc.gridx = 1;
+        startHourCombo = new JComboBox<>(generateHours());
+        startHourCombo.setSelectedItem("09:00");
+        formPanel.add(startHourCombo, gbc);
+        
+        gbc.gridx = 0; gbc.gridy = 2;
+        formPanel.add(new JLabel("End Time:"), gbc);
+        gbc.gridx = 1;
+        endHourCombo = new JComboBox<>(generateHours());
+        endHourCombo.setSelectedItem("17:00");
+        formPanel.add(endHourCombo, gbc);
+        
+        gbc.gridx = 0; gbc.gridy = 3;
+        gbc.gridwidth = 2;
+        JButton setHoursButton = new JButton("Set Hours");
+        setHoursButton.addActionListener(e -> setWorkingHours());
+        formPanel.add(setHoursButton, gbc);
+        
+        gbc.gridy = 4;
+        JButton clearButton = new JButton("Clear Selected Day");
+        clearButton.addActionListener(e -> clearWorkingHours());
+        formPanel.add(clearButton, gbc);
+        
+        panel.add(formPanel, BorderLayout.SOUTH);
+        
+        return panel;
+    }
+    
+    private String[] generateHours() {
+        String[] hours = new String[24];
+        for (int i = 0; i < 24; i++) {
+            hours[i] = String.format("%02d:00", i);
+        }
+        return hours;
+    }
+    
+    private void refreshScheduleTrainerCombo() {
+        scheduleTrainerCombo.removeAllItems();
+        for (Trainer t : TrainerManager.getTrainers()) {
+            scheduleTrainerCombo.addItem(t);
+        }
+    }
+    
+    private void refreshScheduleTable() {
+        scheduleTableModel.setRowCount(0);
+        Trainer trainer = (Trainer) scheduleTrainerCombo.getSelectedItem();
+        if (trainer == null) return;
+        
+        for (DayOfWeek day : DayOfWeek.values()) {
+            String hours = trainer.getHoursForDay(day);
+            scheduleTableModel.addRow(new Object[]{day, hours});
+        }
+    }
+    
+    private void setWorkingHours() {
+        Trainer trainer = (Trainer) scheduleTrainerCombo.getSelectedItem();
+        if (trainer == null) {
+            JOptionPane.showMessageDialog(this, "Please select a trainer.");
+            return;
+        }
+        
+        DayOfWeek day = (DayOfWeek) dayCombo.getSelectedItem();
+        String startStr = (String) startHourCombo.getSelectedItem();
+        String endStr = (String) endHourCombo.getSelectedItem();
+        
+        LocalTime start = LocalTime.parse(startStr);
+        LocalTime end = LocalTime.parse(endStr);
+        
+        if (!end.isAfter(start)) {
+            JOptionPane.showMessageDialog(this, "End time must be after start time.");
+            return;
+        }
+        
+        trainer.setWorkHours(day, start, end);
+        refreshScheduleTable();
+        JOptionPane.showMessageDialog(this, 
+            "Hours set for " + day + ": " + start + " - " + end);
+    }
+    
+    private void clearWorkingHours() {
+        int selectedRow = scheduleTable.getSelectedRow();
+        if (selectedRow == -1) {
+            JOptionPane.showMessageDialog(this, "Please select a day to clear.");
+            return;
+        }
+        
+        Trainer trainer = (Trainer) scheduleTrainerCombo.getSelectedItem();
+        if (trainer == null) return;
+        
+        DayOfWeek day = (DayOfWeek) scheduleTableModel.getValueAt(selectedRow, 0);
+        trainer.clearWorkHours(day);
+        refreshScheduleTable();
+        JOptionPane.showMessageDialog(this, "Hours cleared for " + day);
+    }
+    
     private void addTrainer() {
         String name = nameField.getText().trim();
         String beltRank = (String) beltRankCombo.getSelectedItem();
@@ -109,6 +269,8 @@ public class TrainerPanel extends JPanel {
         nameField.setText("");
         beltRankCombo.setSelectedItem("Black Belt (1st Dan)");
         trainingRankCombo.setSelectedItem("Instructor");
+        
+        refreshScheduleTrainerCombo();
         
         try {
             WorkPanel workPanel = (WorkPanel) SwingUtilities.getAncestorOfClass(WorkPanel.class, this);

@@ -386,20 +386,7 @@ public class StudentPanel extends JPanel {
         JOptionPane.showMessageDialog(this, message);
     }
 
-    // Attempt to fix build
-    void trainerNotesB_actionPerformed(ActionEvent e) {
-        int row = studentsTable.getSelectedRow();
-        if (row == -1) {
-            return;
-        }
-
-        Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
-
-        showTrainerNotesDialog(student);
-    }
-
-
-        // US57: Enrollment action (Option A: independent of owner scheduling UI)
+    // US57: Enrollment action (Option A: independent of owner scheduling UI)
     // Edited to resolve build fail
     void enrollPublicClass_actionPerformed(ActionEvent e) {
         int row = studentsTable.getSelectedRow();
@@ -450,6 +437,16 @@ public class StudentPanel extends JPanel {
         );
     }
 
+    void trainerNotesB_actionPerformed(ActionEvent e) {
+        int row = studentsTable.getSelectedRow();
+        if (row == -1) {
+            return;
+        }
+
+        Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
+        showTrainerNotesDialog(student);
+    }
+
     void ppTrainerNotes_actionPerformed(ActionEvent e) {
         trainerNotesB_actionPerformed(e);
     }
@@ -495,7 +492,6 @@ public class StudentPanel extends JPanel {
                         "Note added for " + student.getName());
             }
         }
-
     }
 
     class PopupListener extends MouseAdapter {
@@ -518,4 +514,3 @@ public class StudentPanel extends JPanel {
         studentsTable.refresh();
     }
 }
-
