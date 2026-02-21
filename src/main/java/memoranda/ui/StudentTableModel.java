@@ -112,4 +112,26 @@ public class StudentTableModel extends AbstractTableModel {
     }
     fireTableDataChanged();
     }
+
+    public void filterByNameAndBelt(String searchText, String beltRank) {
+        Vector allStudents = StudentManager.getAllStudents();
+        students = new Vector();
+        for (int i = 0; i < allStudents.size(); i++) {
+            Student s = (Student) allStudents.get(i);
+            boolean nameMatch = true;
+            boolean beltMatch = true;
+
+            if (searchText != null && !searchText.trim().isEmpty()) {
+                nameMatch = s.getName().toLowerCase().contains(searchText.toLowerCase());
+            }
+            if (beltRank != null && !beltRank.equals("All")) {
+                beltMatch = s.getCurrentBeltRank().equalsIgnoreCase(beltRank);
+            }
+
+            if (nameMatch && beltMatch) {
+                students.add(s);
+            }
+        }
+        fireTableDataChanged();
+    }
 }
