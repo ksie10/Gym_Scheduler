@@ -95,4 +95,21 @@ public class StudentTableModel extends AbstractTableModel {
     public boolean isCellEditable(int row, int col) {
         return false;
     }
+
+    public void filterByName(String searchText) {
+    Vector allStudents = StudentManager.getAllStudents();
+    if (searchText == null || searchText.trim().isEmpty()) {
+        students = allStudents;
+    } else {
+        String searchLower = searchText.toLowerCase();
+        students = new Vector();
+        for (int i = 0; i < allStudents.size(); i++) {
+            Student s = (Student) allStudents.get(i);
+            if (s.getName().toLowerCase().contains(searchLower)) {
+                students.add(s);
+            }
+        }
+    }
+    fireTableDataChanged();
+    }
 }
