@@ -28,7 +28,8 @@ import javax.swing.SpinnerDateModel;
  */
 public class PublicClassScheduleDialog extends JDialog{
     // Owner inputs
-    private JSpinner dateTime;
+    private JSpinner startDateTime;
+    private JSpinner endDateTime;
     private JComboBox<String> trainingRank;
 
     // System Outputs
@@ -56,15 +57,22 @@ public class PublicClassScheduleDialog extends JDialog{
         gbc.insets = new Insets(30, 100, 30, 100);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        // Date/Time
+        // Start Date/Time
         gbc.gridx = 0; gbc.gridy = 0;
-        mainPanel.add(new JLabel("Date and Time:"), gbc);
-        dateTime = new JSpinner(new SpinnerDateModel());
+        mainPanel.add(new JLabel("Start Date and Time:"), gbc);
+        startDateTime = new JSpinner(new SpinnerDateModel());
         gbc.gridx = 1;
-        mainPanel.add(dateTime, gbc);
+        mainPanel.add(startDateTime, gbc);
+
+        // End Date/Time
+        gbc.gridx = 0; gbc.gridy = 1;
+        mainPanel.add(new JLabel("End Date and Time:"), gbc);
+        endDateTime = new JSpinner(new SpinnerDateModel());
+        gbc.gridx = 1;
+        mainPanel.add(endDateTime, gbc);
 
         // Training Rank
-        gbc.gridx = 0; gbc.gridy = 1;
+        gbc.gridx = 0; gbc.gridy = 2;
         mainPanel.add(new JLabel("Training Rank:"), gbc);
         trainingRank = new JComboBox<>(new String[]{"Beginner", "Advanced"});
         gbc.gridx = 1;
@@ -102,12 +110,18 @@ public class PublicClassScheduleDialog extends JDialog{
      * not appearing outside the dialog ("GO")
      */
     private void confirm() {
-        Date dateTimeInput = getDateTime();
+        Date start = getStartDateTime();
+        Date end = getEndDateTime();
         String requiredRank = getTrainingRank();
 
         Date now = new Date();
-        if (dateTimeInput.before(now)) {
-            errorLabel.setText("Invalid date/time. Please select an available date/time.");
+        if (start.before(now)) {
+            errorLabel.setText("Invalid start date/time. Please select an available date/time.");
+            return;
+        }
+
+        if (!end.after(start)) {
+            errorLabel.setText("End time must be after start time.");
             return;
         }
 
@@ -116,11 +130,13 @@ public class PublicClassScheduleDialog extends JDialog{
          * Error checking when there is no room or trainer
          */
         try {
-            scheduler.publicClassScheduling(dateTimeInput, requiredRank);
+            // For now, the scheduler only takes one Date.
+            // We use the start date/time when scheduling.
+            scheduler.publicClassScheduling(start, requiredRank);
 
             javax.swing.JOptionPane.showMessageDialog(
                     this,
-                    "Class has been scheduled for " + dateTimeInput + " with a trainer of rank "
+                    "Class has been scheduled for " + start + " with a trainer of rank "
                             + requiredRank + ".","Class Scheduled", javax.swing.JOptionPane.INFORMATION_MESSAGE
             );
 
@@ -135,8 +151,12 @@ public class PublicClassScheduleDialog extends JDialog{
         dispose();
     }
 
-    public Date getDateTime() {
-        return (Date) dateTime.getValue();
+    public Date getStartDateTime() {
+        return (Date) startDateTime.getValue();
+    }
+
+    public Date getEndDateTime() {
+        return (Date) endDateTime.getValue();
     }
 
     public String getTrainingRank() {
