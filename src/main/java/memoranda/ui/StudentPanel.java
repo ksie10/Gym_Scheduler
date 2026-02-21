@@ -52,6 +52,7 @@ public class StudentPanel extends JPanel {
     JMenuItem ppRecordAttendance = new JMenuItem();
     JMenuItem ppTrainerNotes = new JMenuItem();
 
+    javax.swing.JTextField searchField = new javax.swing.JTextField(15); //US#133
     // US57: enroll popup item
     JMenuItem ppEnrollPublicClass = new JMenuItem();
 
@@ -236,6 +237,15 @@ public class StudentPanel extends JPanel {
 
         // US57: add enroll button to toolbar (after refresh)
         studentsToolBar.add(enrollPublicClassB, null);
+
+        studentsToolBar.addSeparator(new Dimension(8, 24));
+        studentsToolBar.add(new javax.swing.JLabel("Search: "));
+        studentsToolBar.add(searchField);
+        searchField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent e) {
+                ((StudentTableModel) studentsTable.getModel()).filterByName(searchField.getText());
+            }
+        });
 
         this.add(studentsToolBar, BorderLayout.NORTH);
 
