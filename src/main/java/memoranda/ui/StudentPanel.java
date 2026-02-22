@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
 import java.util.Date;
 
 import javax.swing.ImageIcon;
@@ -55,7 +56,12 @@ public class StudentPanel extends JPanel {
     // US57: enroll popup item
     JMenuItem ppEnrollPublicClass = new JMenuItem();
 
-    public StudentPanel() {
+    // US137 Task 149: add scheduler from Scheduler.java
+    private Scheduler scheduler;
+
+    // US137 Task 149 (updates): adds Scheduler.java class logic
+    public StudentPanel(Scheduler scheduler) {
+        this.scheduler = scheduler;
         try {
             jbInit();
         } catch (Exception ex) {
@@ -416,13 +422,12 @@ public class StudentPanel extends JPanel {
         // Minimal: treat enrollment as "now". Later you can select from scheduled public classes.
         Date dateTime = new Date();
 
-        Scheduler scheduler = new Scheduler();
         boolean enrolled = scheduler.enrollStudentInPublicClass(student, dateTime, level);
 
         if (!enrolled) {
             JOptionPane.showMessageDialog(
                     this,
-                    "Enrollment denied. Advanced public classes require at least a BLUE belt.",
+                    "Enrollment denied. A public class of this type is not available.",
                     "Enrollment Denied",
                     JOptionPane.ERROR_MESSAGE
             );
