@@ -293,14 +293,26 @@ public class TrainerPanel extends JPanel {
             return;
         }
         
+        // US#147 Task#154: Validate belt rank qualification
+        if (!isQualifiedForTrainingRank(beltRank, trainingRank)) {
+            JOptionPane.showMessageDialog(
+                this, 
+                "Belt rank '" + beltRank + "' is not qualified to teach " + trainingRank + " classes.\n\n" +
+                "Advanced classes require Green Belt or higher.",
+                "Invalid Qualification",
+                JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+        
         Trainer trainer = new Trainer(name, beltRank, trainingRank);
         TrainerManager.addTrainer(trainer);
         trainerListModel.addElement(name + " - " + beltRank + " - " + trainingRank);
         
         // Clear and reset
         nameField.setText("");
-        beltRankCombo.setSelectedItem("Black Belt (1st Dan)");
-        trainingRankCombo.setSelectedItem("Instructor");
+        beltRankCombo.setSelectedItem("Black1 Belt");
+        trainingRankCombo.setSelectedItem("Beginner");
         
         refreshScheduleTrainerCombo();
         
