@@ -38,12 +38,10 @@ public class TrainerPanel extends JPanel {
     };
     
     private static final String[] TRAINING_RANKS = {
-        "Assistant Instructor",
-        "Instructor",
-        "Senior Instructor",
-        "Master Instructor",
-        "Head Instructor"
-    };
+    "Beginner",
+    "Advanced",
+    "Beginner and Advanced"
+};
     
     public TrainerPanel() {
         setLayout(new BorderLayout());
