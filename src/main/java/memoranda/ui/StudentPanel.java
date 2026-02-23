@@ -419,8 +419,27 @@ public class StudentPanel extends JPanel {
 
         ClassLevel level = ClassLevel.valueOf(choice.toString());
 
-        // Minimal: treat enrollment as "now". Later you can select from scheduled public classes.
-        Date dateTime = new Date();
+        // US137 Task 149: date/time is null before receiving scheduler value
+        Date dateTime = null;
+
+        // US137 Task 149: Iterates through until a valid date/time is found
+        for (Date date : scheduler.getScheduledPublicClasses().keySet()) {
+            if (scheduler.getScheduledPublicClasses().get(date) == level) {
+                dateTime = date;
+                break;
+            }
+        }
+
+        // US137 Task 149: Error message when no public class is available for the student
+        if (dateTime == null) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "No scheduled public class available for this level.",
+                    "Enrollment Denied",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
 
         boolean enrolled = scheduler.enrollStudentInPublicClass(student, dateTime, level);
 
