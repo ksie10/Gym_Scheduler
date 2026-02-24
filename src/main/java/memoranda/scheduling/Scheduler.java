@@ -60,13 +60,28 @@ public class Scheduler {
      */
     public Trainer assignTrainer(Date dateTime, String trainingRank) {
         for (Trainer trainer : TrainerManager.getTrainers()) {
-            if (trainer.getTrainingRank().equalsIgnoreCase(trainingRank)
+            if (canTeachLevel(trainer.getTrainingRank(), trainingRank)
                     && trainer.isAvailable(dateTime)) {
                 trainer.assignClass(dateTime);
                 return trainer;
             }
         }
         throw new RuntimeException("No trainer is available to be scheduled with training rank " + trainingRank + " at " + dateTime);
+    }
+    
+    /**
+     * Checks if a trainer with the given training rank can teach the requested level.
+     * Trainers with "Beginner and Advanced" can teach both levels.
+     */
+    private boolean canTeachLevel(String trainerRank, String requestedLevel) {
+        if (trainerRank.equalsIgnoreCase(requestedLevel)) {
+            return true;
+        }
+        if (trainerRank.equalsIgnoreCase("Beginner and Advanced")) {
+            return requestedLevel.equalsIgnoreCase("Beginner") || 
+                   requestedLevel.equalsIgnoreCase("Advanced");
+        }
+        return false;
     }
 
     /**
