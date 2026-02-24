@@ -89,14 +89,14 @@ public class Scheduler {
      * Prevents public class scheduling when no room or trainer are available
      * Also schedules a class when no errors occur
      */
-    public void publicClassScheduling(Date dateTime, String trainerRank) {
+    public void publicClassScheduling(Date startTime, Date endTime, String trainerRank) {
         Room room = null;
         try {
-            room = assignRoom(dateTime);
-            Trainer trainer = assignTrainer(dateTime, trainerRank);
+            room = assignRoom(startTime);
+            Trainer trainer = assignTrainer(startTime, trainerRank);
         } catch (RuntimeException exception) {
             if (room != null) {
-                room.cancel(dateTime);
+                room.cancel(startTime);
             }
             throw exception;
         }
