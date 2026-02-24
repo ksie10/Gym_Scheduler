@@ -130,9 +130,7 @@ public class PublicClassScheduleDialog extends JDialog{
          * Error checking when there is no room or trainer
          */
         try {
-            // For now, the scheduler only takes one Date.
-            // We use the start date/time when scheduling.
-            scheduler.publicClassScheduling(start, requiredRank);
+            scheduler.publicClassScheduling(start, end, requiredRank);
 
             javax.swing.JOptionPane.showMessageDialog(
                     this,
