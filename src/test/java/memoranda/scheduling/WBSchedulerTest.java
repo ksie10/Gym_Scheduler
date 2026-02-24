@@ -67,8 +67,9 @@ public class WBSchedulerTest {
         Room roomBefore = scheduler.getRooms().get(0);
         boolean wasAvailableBefore = roomBefore.isAvailable(dateTime);
 
+        Date endTime = new Date(dateTime.getTime() + 3600000);
         assertThrows(RuntimeException.class,
-                () -> scheduler.publicClassScheduling(dateTime, "Beginner"));
+                () -> scheduler.publicClassScheduling(dateTime, endTime, "Beginner"));
 
         assertTrue(roomBefore.isAvailable(dateTime),
                 "Room should be available after trainer assignment failure");
@@ -87,7 +88,8 @@ public class WBSchedulerTest {
     @Test
     void testPublicClassSchedulingPastDate() {
         Date past = new Date(System.currentTimeMillis() - 60000);
-        assertDoesNotThrow(() -> scheduler.publicClassScheduling(past, "Beginner"),
+        Date pastEnd = new Date(past.getTime() + 3600000);
+        assertDoesNotThrow(() -> scheduler.publicClassScheduling(past, pastEnd, "Beginner"),
                 "Public class scheduler should not prevent scheduling a class for a past date/time");
     }
 }

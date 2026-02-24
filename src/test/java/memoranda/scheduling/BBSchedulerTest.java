@@ -90,8 +90,9 @@ public class BBSchedulerTest {
      */
     @Test
     void testPublicClassSchedulingSuccess() {
-        Date dateTime = new Date();
-        assertDoesNotThrow(() -> scheduler.publicClassScheduling(dateTime, "Beginner"),
+        Date past = new Date();
+        Date pastEnd = new Date(past.getTime() + 3600000);
+        assertDoesNotThrow(() -> scheduler.publicClassScheduling(past, pastEnd, "Beginner"),
                 "Class scheduling should be successful");
     }
 
@@ -106,8 +107,9 @@ public class BBSchedulerTest {
             scheduler.assignRoom(dateTime);
         }
 
+        Date endTime = new Date(dateTime.getTime() + 3600000);
         RuntimeException exception = assertThrows(RuntimeException.class,
-                () -> scheduler.publicClassScheduling(dateTime, "Beginner"),
+                () -> scheduler.publicClassScheduling(dateTime, endTime, "Beginner"),
                 "Exception should be thrown when no rooms are available");
         assertTrue(exception.getMessage().toLowerCase().contains("rooms cannot be scheduled"));
     }
@@ -121,8 +123,9 @@ public class BBSchedulerTest {
         Date dateTime = new Date();
         scheduler.assignTrainer(dateTime, "Beginner");
 
+        Date endTime = new Date(dateTime.getTime() + 3600000);
         RuntimeException exception = assertThrows(RuntimeException.class,
-                () -> scheduler.publicClassScheduling(dateTime, "Beginner"),
+                () -> scheduler.publicClassScheduling(dateTime, endTime, "Beginner"),
                 "Exception should be thrown when no trainers are available");
         assertTrue(exception.getMessage().toLowerCase().contains("no trainer"));
     }
