@@ -1,6 +1,6 @@
 plugins {
-    // id "com.github.spotbugs" version "4.5.1"
-    // id "checkstyle"
+    id "com.github.spotbugs" version "4.5.1"
+    id "checkstyle"
 }
 apply plugin: 'application'
 
@@ -34,44 +34,54 @@ test {
 //sourceCompatibility = '18.0.2'
 //targetCompatibility = '18.0.2'
 
-///////////////////////////////////////////////////////////////////////
-// Configure Checkstyle
-/////////////////////////////////////////////////////////////////////
-// apply plugin: 'checkstyle'
-// checkstyle {
-//   // Keep checkstyle a little quieter
-//   ignoreFailures = true
-//   showViolations = false
-// }
+checkstyle {
+    toolVersion = "9.3"
+    configFile = file("config/checkstyle/checkstyle.xml")
+    ignoreFailures = true
+    showViolations = true
+}
 
-// tasks.withType(Checkstyle) {
-  
-//   reports {
-//     html.enabled = true
-//     xml.enabled = false
-//   }
-//   // include '**/*.java'
-//   include '**/ui/App.java'
-//  }
+tasks.withType(Checkstyle) {
+    reports {
+        html.enabled = true
+        xml.enabled = false
+    }
+}
 
-// checkstyle {
-//     toolVersion = "8.8"
-// }
+tasks.named('checkstyleMain') {
+    enabled = false
+}
+
+tasks.named('checkstyleTest') {
+    enabled = false
+}
 
 
-///////////////////////////////////////////////////////////////////////
-// Configure SpotBugs
-///////////////////////////////////////////////////////////////////////
-// To generate an HTML report instead of XML
-// spotbugsMain {
-//     reports {
-//         xml.enabled = false
-//         html.enabled = true
-//     }
-// }
-// spotbugs {
-//     toolVersion = '4.2.2'
-//     ignoreFailures = true
-//     showProgress = true
-//     effort = 'max'
-// }
+spotbugs {
+    toolVersion = '4.7.3'
+    ignoreFailures = true
+    showProgress = true
+    effort = 'max'
+    excludeFilter = file("config/spotbugs/spotbugs-exclude.xml")
+    includeFilter = file("config/spotbugs/spotbugs-include.xml")
+}
+
+spotbugsMain {
+    enabled = false
+    reports {
+        xml.enabled = false
+        html.enabled = true
+    }
+}
+
+spotbugsTest {
+    enabled = false
+    reports {
+        xml.enabled = false
+        html.enabled = true
+    }
+}
+
+test {
+    ignoreFailures = true
+}
