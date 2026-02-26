@@ -5,6 +5,8 @@ import memoranda.trainer.TrainerManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.DayOfWeek;
+import java.time.LocalTime;
 import java.util.Date;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -22,8 +24,16 @@ public class BBSchedulerTest {
 
         TrainerManager.getTrainers().clear();
 
-        TrainerManager.addTrainer(new Trainer("Mary", "black1", "Beginner"));
-        TrainerManager.addTrainer(new Trainer("John", "blue", "Advanced"));
+        Trainer mary = new Trainer("Mary", "black1", "Beginner");
+        Trainer john = new Trainer("John", "blue", "Advanced");
+        
+        for (DayOfWeek day : DayOfWeek.values()) {
+            mary.setWorkHours(day, LocalTime.of(8, 0), LocalTime.of(18, 0));
+            john.setWorkHours(day, LocalTime.of(8, 0), LocalTime.of(18, 0));
+        }
+        
+        TrainerManager.addTrainer(mary);
+        TrainerManager.addTrainer(john);
     }
 
     /**
@@ -152,7 +162,11 @@ public class BBSchedulerTest {
     void testMultipleTrainersSameRank() {
         Date dateTime = new Date();
 
-        TrainerManager.addTrainer(new Trainer("Ben", "black1", "Beginner"));
+        Trainer ben = new Trainer("Ben", "black1", "Beginner");
+        for (DayOfWeek day : DayOfWeek.values()) {
+            ben.setWorkHours(day, LocalTime.of(8, 0), LocalTime.of(18, 0));
+        }
+        TrainerManager.addTrainer(ben);
 
         Trainer first = scheduler.assignTrainer(dateTime, "Beginner");
         Trainer second = scheduler.assignTrainer(dateTime, "Beginner");
