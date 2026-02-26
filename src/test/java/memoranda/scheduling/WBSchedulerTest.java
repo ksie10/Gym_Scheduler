@@ -5,6 +5,8 @@ import memoranda.trainer.TrainerManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.DayOfWeek;
+import java.time.LocalTime;
 import java.util.Date;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -22,8 +24,14 @@ public class WBSchedulerTest {
 
         TrainerManager.getTrainers().clear();
 
-        TrainerManager.addTrainer(new Trainer("Mary", "black1", "Beginner"));
-        TrainerManager.addTrainer(new Trainer("John", "blue", "Advanced"));
+        Trainer alice = new Trainer("Alice", "blue", "Beginner");
+        Trainer john = new Trainer("John", "blue", "Advanced");
+        for (DayOfWeek day : DayOfWeek.values()) {
+            alice.setWorkHours(day, LocalTime.of(8, 0), LocalTime.of(18, 0));
+            john.setWorkHours(day, LocalTime.of(8, 0), LocalTime.of(18, 0));
+        }
+        TrainerManager.addTrainer(alice);
+        TrainerManager.addTrainer(john);
     }
 
     /**
