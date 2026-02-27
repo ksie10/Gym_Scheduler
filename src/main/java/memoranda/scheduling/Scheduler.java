@@ -21,7 +21,6 @@ public class Scheduler {
     private List<Room> rooms;
     // Minimal in-memory enrollment tracking by class date/time.
     private Map<Date, List<Student>> enrollments = new HashMap<>();
-    private Map<Date, ClassLevel> scheduledPublicClasses = new HashMap<>();
 
 
     public Scheduler() {
@@ -61,7 +60,7 @@ public class Scheduler {
      */
     public Trainer assignTrainer(Date dateTime, String trainingRank) {
         for (Trainer trainer : TrainerManager.getTrainers()) {
-            if (trainer.getTrainingRank().equalsIgnoreCase(trainingRank)
+            if (canTeachLevel(trainer.getTrainingRank(), trainingRank)
                     && trainer.isAvailable(dateTime)) {
                 trainer.assignClass(dateTime);
                 return trainer;
@@ -69,33 +68,38 @@ public class Scheduler {
         }
         throw new RuntimeException("No trainer is available to be scheduled with training rank " + trainingRank + " at " + dateTime);
     }
+    
+    /**
+     * Checks if a trainer with the given training rank can teach the requested level.
+     * Trainers with "Beginner and Advanced" can teach both levels.
+     */
+    private boolean canTeachLevel(String trainerRank, String requestedLevel) {
+        if (trainerRank.equalsIgnoreCase(requestedLevel)) {
+            return true;
+        }
+        if (trainerRank.equalsIgnoreCase("Beginner and Advanced")) {
+            return requestedLevel.equalsIgnoreCase("Beginner") || 
+                   requestedLevel.equalsIgnoreCase("Advanced");
+        }
+        return false;
+    }
 
     /**
      * US19 Task 97
      * Prevents public class scheduling when no room or trainer are available
      * Also schedules a class when no errors occur
      */
-    public void publicClassScheduling(Date dateTime, String trainerRank, ClassLevel level) {
+    public void publicClassScheduling(Date startTime, Date endTime, String trainerRank) {
         Room room = null;
         try {
-            room = assignRoom(dateTime);
-            Trainer trainer = assignTrainer(dateTime, trainerRank);
-            // US137 Task 149: Sets the public class when scheduled
-            scheduledPublicClasses.put(dateTime, level);
+            room = assignRoom(startTime);
+            Trainer trainer = assignTrainer(startTime, trainerRank);
         } catch (RuntimeException exception) {
             if (room != null) {
-                room.cancel(dateTime);
+                room.cancel(startTime);
             }
             throw exception;
         }
-    }
-
-    /**
-     * US137 Task 149
-     * Returns a scheduled public class
-     */
-    public Map<Date, ClassLevel> getScheduledPublicClasses() {
-        return scheduledPublicClasses;
     }
     
         /**
@@ -104,11 +108,6 @@ public class Scheduler {
      */
     public boolean enrollStudentInPublicClass(Student student, Date dateTime, ClassLevel level) {
         if (student == null || dateTime == null || level == null) {
-            return false;
-        }
-
-        // US137 Task 149: Checks if a public class is scheduled
-        if (!scheduledPublicClasses.containsKey(dateTime)) {
             return false;
         }
 

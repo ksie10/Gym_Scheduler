@@ -24,26 +24,29 @@ public class TrainerPanel extends JPanel {
     private JTable scheduleTable;
     private DefaultTableModel scheduleTableModel;
     
-    private static final String[] BELT_RANKS = {
+   private static final String[] BELT_RANKS = {
         "White Belt",
         "Yellow Belt", 
         "Orange Belt",
-        "Green Belt",
-        "Blue Belt",
         "Purple Belt",
-        "Brown Belt",
-        "Red Belt",
-        "Black Belt",
+        "Blue Belt",
+        "Blue Belt (Stripe)",        
+        "Green Belt",
+        "Green Belt (Stripe)",       
+        "Brown1 Belt",  
+        "Brown2 Belt",  
+        "Brown3 Belt",  
+        "Black1 Belt",     
+        "Black2 Belt",     
+        "Black3 Belt",      
         "Master"
-    };
+};
     
     private static final String[] TRAINING_RANKS = {
-        "Assistant Instructor",
-        "Instructor",
-        "Senior Instructor",
-        "Master Instructor",
-        "Head Instructor"
-    };
+        "Beginner",
+        "Advanced",
+        "Beginner and Advanced"
+};
     
     public TrainerPanel() {
         setLayout(new BorderLayout());
@@ -70,11 +73,11 @@ public class TrainerPanel extends JPanel {
         
         // Belt rank dropdown
         beltRankCombo = new JComboBox<>(BELT_RANKS);
-        beltRankCombo.setSelectedItem("Black Belt (1st Dan)"); // Default for trainers
+        beltRankCombo.setSelectedItem("Black1 Belt"); // Default for trainers
         
         // Training rank dropdown
         trainingRankCombo = new JComboBox<>(TRAINING_RANKS);
-        trainingRankCombo.setSelectedItem("Instructor"); // Default
+        trainingRankCombo.setSelectedItem("Beginner"); // Default
         
         JButton addTrainerButton = new JButton("Add Trainer");
         
@@ -250,7 +253,36 @@ public class TrainerPanel extends JPanel {
         refreshScheduleTable();
         JOptionPane.showMessageDialog(this, "Hours cleared for " + day);
     }
+
+    /**
+    * US#147 Task#154: Validates if trainer's belt rank qualifies for selected training rank.
+    */
+    private boolean isQualifiedForTrainingRank(String beltRank, String trainingRank) {
+        if (trainingRank.equals("Beginner")) {
+            return true;
+        }
+        
+        String[] advancedEligibleRanks = {
+            "Green Belt",
+            "Green Belt (Stripe)",
+            "Brown1 Belt",
+            "Brown2 Belt",
+            "Brown3 Belt",
+            "Black1 Belt",
+            "Black2 Belt",
+            "Black3 Belt",
+            "Master"
+        };
     
+        for (String eligibleRank : advancedEligibleRanks) {
+            if (beltRank.equals(eligibleRank)) {
+                return true;
+            }
+        }
+        
+        return false;
+    }
+        
     private void addTrainer() {
         String name = nameField.getText().trim();
         String beltRank = (String) beltRankCombo.getSelectedItem();
@@ -261,14 +293,26 @@ public class TrainerPanel extends JPanel {
             return;
         }
         
+        // US#147 Task#154: Validate belt rank qualification
+        if (!isQualifiedForTrainingRank(beltRank, trainingRank)) {
+            JOptionPane.showMessageDialog(
+                this, 
+                "Belt rank '" + beltRank + "' is not qualified to teach " + trainingRank + " classes.\n\n" +
+                "Advanced classes require Green Belt or higher.",
+                "Invalid Qualification",
+                JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+        
         Trainer trainer = new Trainer(name, beltRank, trainingRank);
         TrainerManager.addTrainer(trainer);
         trainerListModel.addElement(name + " - " + beltRank + " - " + trainingRank);
         
         // Clear and reset
         nameField.setText("");
-        beltRankCombo.setSelectedItem("Black Belt (1st Dan)");
-        trainingRankCombo.setSelectedItem("Instructor");
+        beltRankCombo.setSelectedItem("Black1 Belt");
+        trainingRankCombo.setSelectedItem("Beginner");
         
         refreshScheduleTrainerCombo();
         
