@@ -36,6 +36,7 @@ public class WorkPanel extends JPanel {
 	public JButton notesB = new JButton();
 	public JButton trainerB = new JButton("Trainers"); //Eyad addition
     public JButton trainerAppointmentsB = new JButton("Appointments");
+    public JButton ownerRanksB = new JButton("Ranks");
 
 	// Tab Colors
     private static final Color COLOR_CHARCOAL = new Color(0x44, 0x44, 0x44);
@@ -54,7 +55,7 @@ public class WorkPanel extends JPanel {
     public StudentPanel studentsPanel = new StudentPanel();
 	TrainerPanel trainerPanel;
 	public TrainerAppointmentsPanel trainerAppointmentsPanel;
-
+	public OwnerRankManagementPanel ownerRankPanel = new OwnerRankManagementPanel();
 
 	public JButton agendaB = new JButton();
 	public JButton tasksB = new JButton();
@@ -276,16 +277,22 @@ public class WorkPanel extends JPanel {
 		panel.add(trainerPanel, "TRAINERS"); // add to CardLayout with the key
 		trainerAppointmentsPanel = new TrainerAppointmentsPanel(); // use field
 		panel.add(trainerAppointmentsPanel, "TRAINER_APPOINTMENTS");
+		panel.add(ownerRankPanel, "OWNER_RANKS");
+		
 		
 		toolBar.add(agendaB, null);
 		toolBar.add(eventsB, null);
 		toolBar.add(tasksB, null);
 		toolBar.add(notesB, null);
 		toolBar.add(filesB, null);
-        toolBar.add(studentsB, null);
+        	toolBar.add(studentsB, null);
 		toolBar.add(trainerB, null);
-
 		toolBar.add(trainerAppointmentsB);
+		if (AuthService.isOwner()) {
+    		toolBar.add(ownerRanksB, null);
+		}
+
+		
 		trainerAppointmentsB.setFont(new java.awt.Font("Dialog", 1, 10));
 		trainerAppointmentsB.setBackground(TAB_UNSELECTED_BG);
 		trainerAppointmentsB.setForeground(TAB_UNSELECTED_FG);
@@ -310,6 +317,13 @@ public class WorkPanel extends JPanel {
 				Context.put("CURRENT_PANEL", "TRAINERS");
 			}
 		});
+		
+		ownerRanksB.addActionListener(e -> {
+    		selectPanel("OWNER_RANKS");
+    		setCurrentButton(ownerRanksB);
+    		Context.put("CURRENT_PANEL", "OWNER_RANKS");
+		});
+
 
 
 		currentB = agendaB;
@@ -345,6 +359,9 @@ public class WorkPanel extends JPanel {
 			else if (pan.equals("TRAINER_APPOINTMENTS")) {
 				cardLayout1.show(panel, "TRAINER_APPOINTMENTS");
 			}
+			else if (pan.equals("OWNER_RANKS")) {
+    				cardLayout1.show(panel, "OWNER_RANKS");
+}
 
 
 
