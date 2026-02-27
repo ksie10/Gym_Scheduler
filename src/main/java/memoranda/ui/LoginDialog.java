@@ -101,6 +101,7 @@ public class LoginDialog extends JDialog {
     }
 
     succeeded = true;
+    AuthService.setCurrentUser(u);
     dispose();
 }
 

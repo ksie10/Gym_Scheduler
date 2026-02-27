@@ -34,5 +34,19 @@ public final class AuthService {
         String expected = USERS.get(username.trim());
         return expected != null && expected.equals(password);
     }
+    
+    private static String currentUser = null;
+
+public static void setCurrentUser(String username) {
+    currentUser = username;
+}
+
+public static String getCurrentUser() {
+    return currentUser;
+}
+
+public static boolean isOwner() {
+    return "admin".equalsIgnoreCase(currentUser);
+}
 }
 
