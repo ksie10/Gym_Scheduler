@@ -24,30 +24,30 @@ public class TrainerPanel extends JPanel {
     private JComboBox<String> endHourCombo;
     private JTable scheduleTable;
     private DefaultTableModel scheduleTableModel;
-    
-   private static final String[] BELT_RANKS = {
-        "White Belt",
-        "Yellow Belt", 
-        "Orange Belt",
-        "Purple Belt",
-        "Blue Belt",
-        "Blue Belt (Stripe)",        
-        "Green Belt",
-        "Green Belt (Stripe)",       
-        "Brown1 Belt",  
-        "Brown2 Belt",  
-        "Brown3 Belt",  
-        "Black1 Belt",     
-        "Black2 Belt",     
-        "Black3 Belt",      
-        "Master"
-};
-    
+
+    private static final String[] BELT_RANKS = {
+            "White Belt",
+            "Yellow Belt",
+            "Orange Belt",
+            "Purple Belt",
+            "Blue Belt",
+            "Blue Belt (Stripe)",
+            "Green Belt",
+            "Green Belt (Stripe)",
+            "Brown1 Belt",
+            "Brown2 Belt",
+            "Brown3 Belt",
+            "Black1 Belt",
+            "Black2 Belt",
+            "Black3 Belt",
+            "Master"
+    };
+
     private static final String[] TRAINING_RANKS = {
-        "Beginner",
-        "Advanced",
-        "Beginner and Advanced"
-};
+            "Beginner",
+            "Advanced",
+            "Beginner and Advanced"
+    };
 
     public TrainerPanel() {
         setLayout(new BorderLayout());
@@ -79,7 +79,7 @@ public class TrainerPanel extends JPanel {
         // Training rank dropdown
         trainingRankCombo = new JComboBox<>(TRAINING_RANKS);
         trainingRankCombo.setSelectedItem("Beginner"); // Default
-        
+
         JButton addTrainerButton = new JButton("Add Trainer");
 
         JPanel formPanel = new JPanel(new GridBagLayout());
@@ -89,7 +89,8 @@ public class TrainerPanel extends JPanel {
         gbc.insets = new Insets(5, 5, 5, 5);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        gbc.gridx = 0; gbc.gridy = 0;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
         gbc.weightx = 0.3;
         formPanel.add(new JLabel("Name:"), gbc);
         gbc.gridx = 1;
@@ -97,7 +98,8 @@ public class TrainerPanel extends JPanel {
         formPanel.add(nameField, gbc);
 
         // Belt rank row
-        gbc.gridx = 0; gbc.gridy = 1;
+        gbc.gridx = 0;
+        gbc.gridy = 1;
         gbc.weightx = 0.3;
         formPanel.add(new JLabel("Belt Rank:"), gbc);
         gbc.gridx = 1;
@@ -105,7 +107,8 @@ public class TrainerPanel extends JPanel {
         formPanel.add(beltRankCombo, gbc);
 
         // Training rank row
-        gbc.gridx = 0; gbc.gridy = 2;
+        gbc.gridx = 0;
+        gbc.gridy = 2;
         gbc.weightx = 0.3;
         formPanel.add(new JLabel("Training Rank:"), gbc);
         gbc.gridx = 1;
@@ -113,7 +116,8 @@ public class TrainerPanel extends JPanel {
         formPanel.add(trainingRankCombo, gbc);
 
         // Button row
-        gbc.gridx = 0; gbc.gridy = 3;
+        gbc.gridx = 0;
+        gbc.gridy = 3;
         gbc.gridwidth = 2;
         formPanel.add(addTrainerButton, gbc);
 
@@ -139,7 +143,9 @@ public class TrainerPanel extends JPanel {
 
         scheduleTableModel = new DefaultTableModel(
                 new Object[]{"Day", "Working Hours"}, 0) {
-            public boolean isCellEditable(int row, int column) { return false; }
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
         };
         scheduleTable = new JTable(scheduleTableModel);
         scheduleTable.setRowHeight(25);
@@ -152,27 +158,31 @@ public class TrainerPanel extends JPanel {
         gbc.insets = new Insets(5, 5, 5, 5);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        gbc.gridx = 0; gbc.gridy = 0;
+        gbc.gridx = 0;
+        gbc.gridy = 0;
         formPanel.add(new JLabel("Day:"), gbc);
         gbc.gridx = 1;
         dayCombo = new JComboBox<>(DayOfWeek.values());
         formPanel.add(dayCombo, gbc);
 
-        gbc.gridx = 0; gbc.gridy = 1;
+        gbc.gridx = 0;
+        gbc.gridy = 1;
         formPanel.add(new JLabel("Start Time:"), gbc);
         gbc.gridx = 1;
         startHourCombo = new JComboBox<>(generateHours());
         startHourCombo.setSelectedItem("09:00");
         formPanel.add(startHourCombo, gbc);
 
-        gbc.gridx = 0; gbc.gridy = 2;
+        gbc.gridx = 0;
+        gbc.gridy = 2;
         formPanel.add(new JLabel("End Time:"), gbc);
         gbc.gridx = 1;
         endHourCombo = new JComboBox<>(generateHours());
         endHourCombo.setSelectedItem("17:00");
         formPanel.add(endHourCombo, gbc);
 
-        gbc.gridx = 0; gbc.gridy = 3;
+        gbc.gridx = 0;
+        gbc.gridy = 3;
         gbc.gridwidth = 2;
         JButton setHoursButton = new JButton("Set Hours");
         setHoursButton.addActionListener(e -> setWorkingHours());
@@ -256,56 +266,56 @@ public class TrainerPanel extends JPanel {
     }
 
     /**
-    * US#147 Task#154: Validates if trainer's belt rank qualifies for selected training rank.
-    */
+     * US#147 Task#154: Validates if trainer's belt rank qualifies for selected training rank.
+     */
     private boolean isQualifiedForTrainingRank(String beltRank, String trainingRank) {
         if (trainingRank.equals("Beginner")) {
             return true;
         }
-        
+
         String[] advancedEligibleRanks = {
-            "Green Belt",
-            "Green Belt (Stripe)",
-            "Brown1 Belt",
-            "Brown2 Belt",
-            "Brown3 Belt",
-            "Black1 Belt",
-            "Black2 Belt",
-            "Black3 Belt",
-            "Master"
+                "Green Belt",
+                "Green Belt (Stripe)",
+                "Brown1 Belt",
+                "Brown2 Belt",
+                "Brown3 Belt",
+                "Black1 Belt",
+                "Black2 Belt",
+                "Black3 Belt",
+                "Master"
         };
-        
+
         for (String eligibleRank : advancedEligibleRanks) {
             if (beltRank.equals(eligibleRank)) {
                 return true;
             }
         }
-        
+
         return false;
     }
-    
+
     private void addTrainer() {
         String name = nameField.getText().trim();
         String beltRank = (String) beltRankCombo.getSelectedItem();
         String trainingRank = (String) trainingRankCombo.getSelectedItem();
 
-        if(name.isEmpty()) {
+        if (name.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please enter a name");
             return;
         }
-        
+
         // US#147 Task#154: Validate belt rank qualification
         if (!isQualifiedForTrainingRank(beltRank, trainingRank)) {
             JOptionPane.showMessageDialog(
-                this, 
-                "Belt rank '" + beltRank + "' is not qualified to teach " + trainingRank + " classes.\n\n" +
-                "Advanced classes require Green Belt or higher.",
-                "Invalid Qualification",
-                JOptionPane.ERROR_MESSAGE
+                    this,
+                    "Belt rank '" + beltRank + "' is not qualified to teach " + trainingRank + " classes.\n\n" +
+                            "Advanced classes require Green Belt or higher.",
+                    "Invalid Qualification",
+                    JOptionPane.ERROR_MESSAGE
             );
             return;
         }
-        
+
         Trainer trainer = new Trainer(name, beltRank, trainingRank);
         TrainerManager.addTrainer(trainer);
         trainerListModel.addElement(name + " - " + beltRank + " - " + trainingRank);
@@ -314,7 +324,7 @@ public class TrainerPanel extends JPanel {
         nameField.setText("");
         beltRankCombo.setSelectedItem("Black1 Belt");
         trainingRankCombo.setSelectedItem("Beginner");
-        
+
         refreshScheduleTrainerCombo();
 
         try {

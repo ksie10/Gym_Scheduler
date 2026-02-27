@@ -1,5 +1,6 @@
 package memoranda.ui;
 
+import memoranda.scheduling.ClassLevel;
 import memoranda.scheduling.Scheduler;
 
 import java.awt.BorderLayout;
@@ -113,6 +114,15 @@ public class PublicClassScheduleDialog extends JDialog{
         Date start = getStartDateTime();
         Date end = getEndDateTime();
         String requiredRank = getTrainingRank();
+        ClassLevel classLevel;
+
+        if ("Beginner".equals(requiredRank)) {
+            classLevel = memoranda.scheduling.ClassLevel.BEGINNER;
+        } else if ("Advanced".equals(requiredRank)) {
+            classLevel = memoranda.scheduling.ClassLevel.ADVANCED;
+        } else {
+            throw new RuntimeException("Invalid class level selected");
+        }
 
         Date now = new Date();
         if (start.before(now)) {
@@ -130,7 +140,7 @@ public class PublicClassScheduleDialog extends JDialog{
          * Error checking when there is no room or trainer
          */
         try {
-            scheduler.publicClassScheduling(start, end, requiredRank);
+            scheduler.publicClassScheduling(start, end, requiredRank, classLevel);
 
             javax.swing.JOptionPane.showMessageDialog(
                     this,
