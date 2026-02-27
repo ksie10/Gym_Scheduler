@@ -21,6 +21,7 @@ public class Scheduler {
     private List<Room> rooms;
     // Minimal in-memory enrollment tracking by class date/time.
     private Map<Date, List<Student>> enrollments = new HashMap<>();
+    private Map<Date, ClassLevel> scheduledPublicClasses = new HashMap<>();
 
 
     public Scheduler() {
@@ -89,17 +90,29 @@ public class Scheduler {
      * Prevents public class scheduling when no room or trainer are available
      * Also schedules a class when no errors occur
      */
-    public void publicClassScheduling(Date startTime, Date endTime, String trainerRank) {
+    public void publicClassScheduling(Date startTime, Date endTime, String trainerRank, ClassLevel level) {
         Room room = null;
         try {
             room = assignRoom(startTime);
             Trainer trainer = assignTrainer(startTime, trainerRank);
+
+            // US137 Task 149: Sets the public class when scheduled
+            scheduledPublicClasses.put(startTime, level);
+
         } catch (RuntimeException exception) {
             if (room != null) {
                 room.cancel(startTime);
             }
             throw exception;
         }
+    }
+
+    /**
+     * US137 Task 149
+     * Returns a scheduled public class
+     */
+    public Map<Date, ClassLevel> getScheduledPublicClasses() {
+        return scheduledPublicClasses;
     }
     
         /**
@@ -108,6 +121,11 @@ public class Scheduler {
      */
     public boolean enrollStudentInPublicClass(Student student, Date dateTime, ClassLevel level) {
         if (student == null || dateTime == null || level == null) {
+            return false;
+        }
+
+        // US137 Task 149: Checks if a public class is scheduled
+        if (!scheduledPublicClasses.containsKey(dateTime)) {
             return false;
         }
 
