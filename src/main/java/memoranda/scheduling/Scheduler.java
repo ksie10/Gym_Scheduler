@@ -1,15 +1,14 @@
 package memoranda.scheduling;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
+
 import memoranda.trainer.Trainer;
 import memoranda.trainer.TrainerManager;
-import java.util.HashMap;
-import java.util.Map;
 
 import memoranda.EligibilityService;
 import memoranda.Student;
+import memoranda.EventsManager;
+import memoranda.date.CalendarDate;
 
 
 /**
@@ -22,6 +21,8 @@ public class Scheduler {
     // Minimal in-memory enrollment tracking by class date/time.
     private Map<Date, List<Student>> enrollments = new HashMap<>();
     private Map<Date, ClassLevel> scheduledPublicClasses = new HashMap<>();
+    // US138 Task 151: Maps trainers scheduled to a class
+    private Map<Date, Trainer> scheduledTrainers = new HashMap<>();
 
 
     public Scheduler() {
@@ -99,12 +100,17 @@ public class Scheduler {
             // US137 Task 149: Sets the public class when scheduled
             scheduledPublicClasses.put(startTime, level);
 
+            // US138 Task 151: Sets the trainer when scheduled
+            scheduledTrainers.put(startTime, trainer);
+
         } catch (RuntimeException exception) {
             if (room != null) {
                 room.cancel(startTime);
             }
             throw exception;
         }
+
+
     }
 
     /**
@@ -115,7 +121,7 @@ public class Scheduler {
         return scheduledPublicClasses;
     }
     
-        /**
+    /**
      * US57: Enroll a student in a public class at a given time if eligible.
      * Returns true if enrolled, false if rejected.
      */
@@ -150,4 +156,10 @@ public class Scheduler {
         return enrollments.getOrDefault(dateTime, new ArrayList<>());
     }
 
+    /**
+     * US138 Task 151: Returns the scheduled trainer for a class
+     */
+    public Trainer getScheduledTrainer(Date dateTime) {
+        return scheduledTrainers.get(dateTime);
+    }
 }

@@ -1,7 +1,12 @@
 package memoranda.ui;
 
+import memoranda.EventsManager;
+import memoranda.EventsScheduler;
+import memoranda.date.CalendarDate;
 import memoranda.scheduling.ClassLevel;
 import memoranda.scheduling.Scheduler;
+import memoranda.trainer.Trainer;
+import memoranda.util.CurrentStorage;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -10,6 +15,7 @@ import java.awt.Frame;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.util.Calendar;
 import java.util.Date;
 
 import javax.swing.JButton;
@@ -141,6 +147,28 @@ public class PublicClassScheduleDialog extends JDialog{
          */
         try {
             scheduler.publicClassScheduling(start, end, requiredRank, classLevel);
+
+            // US138 Task 151: Initialize trainer values to display in Events
+            Trainer assignedTrainer = scheduler.getScheduledTrainer(start);
+            String trainerName = assignedTrainer.getName();
+            String trainerBeltRank = assignedTrainer.getBeltRank();
+
+            // US138 Task 151: Converts start time to
+            // individual hour and minute values
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(start);
+            int hour = calendar.get(Calendar.HOUR_OF_DAY);
+            int minute = calendar.get(Calendar.MINUTE);
+
+            // US138 Task 151: Displays public class UI in Events
+            CalendarDate calendarDate = new CalendarDate(start);
+            EventsManager.createEvent(calendarDate, hour, minute, "Public Class: " + " | Class Level- "
+                    + classLevel + " | Start Time- " + start + " | End Time- " + end + " | Trainer- "
+                    + trainerName + " | Trainer Belt Rank- " + trainerBeltRank + " | Trainer Rank- " + requiredRank);
+
+            // US138 Task 151: Stores and initializes the scheduled class to display in Events
+            CurrentStorage.get().storeEventsManager();
+            EventsScheduler.init();
 
             javax.swing.JOptionPane.showMessageDialog(
                     this,
