@@ -23,7 +23,10 @@ public class Scheduler {
     private Map<Date, ClassLevel> scheduledPublicClasses = new HashMap<>();
     // US138 Task 151: Maps trainers scheduled to a class
     private Map<Date, Trainer> scheduledTrainers = new HashMap<>();
-
+    // US137 Task 150: Maps scheduled trainer ranks, class end times, and calendar dates
+    private Map<Date, String> scheduledTrainerRanks = new HashMap<>();
+    private Map<Date, Date> scheduledEndTimes = new HashMap<>();
+    private Map<Date, CalendarDate> scheduledCalendarDates = new HashMap<>();
 
     public Scheduler() {
         rooms = new ArrayList<>();
@@ -103,6 +106,11 @@ public class Scheduler {
             // US138 Task 151: Sets the trainer when scheduled
             scheduledTrainers.put(startTime, trainer);
 
+            // US137 Task 150: Sets the trainer's rank, class end time, and calendar date
+            scheduledTrainerRanks.put(startTime, trainerRank);
+            scheduledEndTimes.put(startTime, endTime);
+            scheduledCalendarDates.put(startTime, new CalendarDate(startTime));
+
         } catch (RuntimeException exception) {
             if (room != null) {
                 room.cancel(startTime);
@@ -161,5 +169,26 @@ public class Scheduler {
      */
     public Trainer getScheduledTrainer(Date dateTime) {
         return scheduledTrainers.get(dateTime);
+    }
+
+    /**
+     * US137 Task 150: Returns the scheduled trainer's rank for a class
+     */
+    public String getRequiredRank(Date dateTime) {
+        return scheduledTrainerRanks.get(dateTime);
+    }
+
+    /**
+     * US137 Task 150: Returns the scheduled end time for a class
+     */
+    public Date getEndTime(Date dateTime) {
+        return scheduledEndTimes.get(dateTime);
+    }
+
+    /**
+     * US137 Task 150: Returns the scheduled calendar date for a class
+     */
+    public CalendarDate getCalendarDate(Date dateTime) {
+        return scheduledCalendarDates.get(dateTime);
     }
 }

@@ -7,7 +7,9 @@ import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
+import java.util.Map;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -20,12 +22,10 @@ import javax.swing.JToolBar;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import memoranda.EligibilityService;
-import memoranda.Student;
-import memoranda.StudentManager;
-import memoranda.TrainerNote;
-import memoranda.TrainerNoteManager;
+import memoranda.*;
 import memoranda.date.CalendarDate;
+import memoranda.trainer.Trainer;
+import memoranda.util.CurrentStorage;
 import memoranda.util.Local;
 
 // US57 additions
@@ -419,22 +419,16 @@ public class StudentPanel extends JPanel {
 
         ClassLevel level = ClassLevel.valueOf(choice.toString());
 
-        // US137 Task 149: date/time is null before receiving scheduler value
-        Date dateTime = null;
-
-        // US137 Task 149: Iterates through until a valid date/time is found
-        for (Date date : scheduler.getScheduledPublicClasses().keySet()) {
-            if (scheduler.getScheduledPublicClasses().get(date) == level) {
-                dateTime = date;
-                break;
-            }
-        }
+        // US137 Task 150: date/time for a specific class
+        Date dateTime = scheduler.getScheduledPublicClasses().entrySet().stream()
+                .filter(entry -> entry.getValue() == level).map(Map.Entry::getKey)
+                .findFirst().orElse(null);
 
         // US137 Task 149: Error message when no public class is available for the student
         if (dateTime == null) {
             JOptionPane.showMessageDialog(
                     this,
-                    "No scheduled public class available for this level.",
+                    "No scheduled public class available for this class level.",
                     "Enrollment Denied",
                     JOptionPane.ERROR_MESSAGE
             );
@@ -452,6 +446,32 @@ public class StudentPanel extends JPanel {
             );
             return;
         }
+
+        // US137 Task 150: Initialize trainer and class values to display in Events
+        Trainer assignedTrainer = scheduler.getScheduledTrainer(dateTime);
+        String trainerName = assignedTrainer.getName();
+        String trainerBeltRank = assignedTrainer.getBeltRank();
+        String requiredRank = scheduler.getRequiredRank(dateTime);
+        Date end = scheduler.getEndTime(dateTime);
+        int studentCount = scheduler.getEnrolledStudents(dateTime).size();
+
+        // US137 Task 150: Converts start time to
+        // individual hour and minute values
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(dateTime);
+        int hour = calendar.get(Calendar.HOUR_OF_DAY);
+        int minute = calendar.get(Calendar.MINUTE);
+
+        // US137 Task 150: Displays public class UI updates for students in Events
+        CalendarDate calendarDate = scheduler.getCalendarDate(dateTime);
+        EventsManager.updateEvent(calendarDate, hour, minute, "Public Class: " + " | Class Level- "
+                + level + " | Start Time- " + dateTime + " | End Time- " + end + " | Trainer- "
+                + trainerName + " | Trainer Belt Rank- " + trainerBeltRank + " | Trainer Rank- " + requiredRank
+                + " | Students- " + studentCount);
+
+        // US137 Task 150: Stores and initializes the scheduled class to display in Events
+        CurrentStorage.get().storeEventsManager();
+        EventsScheduler.init();
 
         JOptionPane.showMessageDialog(
                 this,

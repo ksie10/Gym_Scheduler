@@ -2,6 +2,7 @@ package memoranda.ui;
 
 import memoranda.EventsManager;
 import memoranda.EventsScheduler;
+import memoranda.Student;
 import memoranda.date.CalendarDate;
 import memoranda.scheduling.ClassLevel;
 import memoranda.scheduling.Scheduler;
@@ -164,7 +165,7 @@ public class PublicClassScheduleDialog extends JDialog{
             CalendarDate calendarDate = new CalendarDate(start);
             EventsManager.createEvent(calendarDate, hour, minute, "Public Class: " + " | Class Level- "
                     + classLevel + " | Start Time- " + start + " | End Time- " + end + " | Trainer- "
-                    + trainerName + " | Trainer Belt Rank- " + trainerBeltRank + " | Trainer Rank- " + requiredRank);
+                    + trainerName + " | Trainer Belt Rank- " + trainerBeltRank + " | Trainer Rank- " + requiredRank + " | Students- 0");
 
             // US138 Task 151: Stores and initializes the scheduled class to display in Events
             CurrentStorage.get().storeEventsManager();
