@@ -12,6 +12,9 @@ import javax.swing.UIManager;
 
 import memoranda.EventsScheduler;
 import memoranda.util.Configuration;
+import memoranda.trainer.Trainer;
+import memoranda.trainer.TrainerManager;
+
 
 /**
  * 
@@ -102,10 +105,6 @@ public class App {
 		String username = login.getUsername();
 		System.setProperty("memoranda.user", username);
 		System.out.println("[DEBUG] Logged in as: " + username);
-
-
-
-
 
 		EventsScheduler.init();
         memoranda.StudentManager.init(); //new

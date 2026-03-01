@@ -319,6 +319,7 @@ public class WorkPanel extends JPanel {
 		});
 		
 		ownerRanksB.addActionListener(e -> {
+		ownerRankPanel.refreshAll();
     		selectPanel("OWNER_RANKS");
     		setCurrentButton(ownerRanksB);
     		Context.put("CURRENT_PANEL", "OWNER_RANKS");
