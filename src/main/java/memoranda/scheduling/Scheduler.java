@@ -54,20 +54,24 @@ public class Scheduler {
     }
 
     /**
-     * US19 Task 96
+     * US19 Task 96, US147 Task 164
      * System assigns a trainer to a public scheduled class based on owner input
      * Based on rank qualifications and availability
+     * Trainers with "Beginner and Advanced" can teach both Beginner and Advanced classes
      */
     public Trainer assignTrainer(Date dateTime, String trainingRank) {
         for (Trainer trainer : TrainerManager.getTrainers()) {
-            if (trainer.getTrainingRank().equalsIgnoreCase(trainingRank)
-                    && trainer.isAvailable(dateTime)) {
+            // US147 Task#164: Check if trainer qualifies for the requested class level
+            boolean isQualified = trainer.getTrainingRank().equalsIgnoreCase(trainingRank) ||
+                                trainer.getTrainingRank().equalsIgnoreCase("Beginner and Advanced");
+            
+            if (isQualified && trainer.isAvailable(dateTime)) {
                 trainer.assignClass(dateTime);
                 return trainer;
             }
         }
         throw new RuntimeException("No trainer is available to be scheduled with training rank " + trainingRank + " at " + dateTime);
-    }
+}
 
     /**
      * US19 Task 97
