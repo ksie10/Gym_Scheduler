@@ -52,6 +52,12 @@ public class StudentPanel extends JPanel {
     JMenuItem ppRecordAttendance = new JMenuItem();
     JMenuItem ppTrainerNotes = new JMenuItem();
 
+    javax.swing.JTextField searchField = new javax.swing.JTextField(15); //US#133
+    javax.swing.JComboBox beltFilterCombo = new javax.swing.JComboBox(new String[] {
+            "All", "White", "Yellow", "Orange", "Purple", "Blue", "Blue Stripe",
+            "Green", "Green Stripe", "Brown 1", "Brown 2", "Brown 3",
+            "Black 1", "Black 2", "Black 3"
+    }); //US#133
     // US57: enroll popup item
     JMenuItem ppEnrollPublicClass = new JMenuItem();
 
@@ -236,6 +242,26 @@ public class StudentPanel extends JPanel {
 
         // US57: add enroll button to toolbar (after refresh)
         studentsToolBar.add(enrollPublicClassB, null);
+
+        studentsToolBar.addSeparator(new Dimension(8, 24));
+        studentsToolBar.add(new javax.swing.JLabel("Search: "));
+        studentsToolBar.add(searchField);
+        searchField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent e) {
+                ((StudentTableModel) studentsTable.getModel()).filterByNameAndBelt(
+                        searchField.getText(), (String) beltFilterCombo.getSelectedItem());
+            }
+        });
+
+        studentsToolBar.addSeparator(new Dimension(8, 24));
+        studentsToolBar.add(new javax.swing.JLabel("Belt: "));
+        studentsToolBar.add(beltFilterCombo);
+        beltFilterCombo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                ((StudentTableModel) studentsTable.getModel()).filterByNameAndBelt(
+                        searchField.getText(), (String) beltFilterCombo.getSelectedItem());
+            }
+        });
 
         this.add(studentsToolBar, BorderLayout.NORTH);
 
