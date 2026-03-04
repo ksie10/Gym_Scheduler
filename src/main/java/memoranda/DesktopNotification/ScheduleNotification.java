@@ -14,12 +14,14 @@ import java.util.TimerTask;
  */
 public class ScheduleNotification {
     private final Timer timer;
+    private final boolean running;
 
     /**
      * Instantiate the timer
      */
     public ScheduleNotification() {
         timer = new Timer();
+        running = false;
     }
 
     /**
@@ -28,7 +30,7 @@ public class ScheduleNotification {
      * trigger a notification 24-hours before the scheduled class
      * @param classObject The data model used to represent a class
      */
-    public void scheduleNotification(ClassObject classObject) {
+    public boolean scheduleNotification(ClassObject classObject) {
         Date classDate = classObject.getDate(); // Get the class's date
         long dayMillis = 24 * 60 * 60 * 1000;   // Calculates 24 hours in milliseconds
         long timeTillClass = classDate.getTime() - System.currentTimeMillis() - dayMillis; // Get time timeTillClass
@@ -36,7 +38,7 @@ public class ScheduleNotification {
         // If the timeTillClass is less than 0, the class has already started/passed
         if (timeTillClass < 0) {
             System.out.println("Class already started.");
-            return;
+            return false;
         }
 
         // Create a timer task, based on the time till the appointment
@@ -52,6 +54,7 @@ public class ScheduleNotification {
                                                                         // to signal a notification
             }
         }, timeTillClass); // This is the delay until this notification pops up
+        return true;
     }
 
     /**
