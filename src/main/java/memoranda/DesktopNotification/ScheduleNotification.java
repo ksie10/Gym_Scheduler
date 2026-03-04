@@ -14,7 +14,7 @@ import java.util.TimerTask;
  */
 public class ScheduleNotification {
     private final Timer timer;
-    private final boolean running;
+    private boolean running;
 
     /**
      * Instantiate the timer
@@ -38,7 +38,7 @@ public class ScheduleNotification {
         // If the timeTillClass is less than 0, the class has already started/passed
         if (timeTillClass < 0) {
             System.out.println("Class already started.");
-            return false;
+            return running;
         }
 
         // Create a timer task, based on the time till the appointment
@@ -54,7 +54,8 @@ public class ScheduleNotification {
                                                                         // to signal a notification
             }
         }, timeTillClass); // This is the delay until this notification pops up
-        return true;
+        running = true;
+        return running;
     }
 
     /**
