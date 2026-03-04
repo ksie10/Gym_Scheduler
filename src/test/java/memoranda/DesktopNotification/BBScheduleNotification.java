@@ -34,4 +34,20 @@ public class BBScheduleNotification {
         assertFalse(sn.scheduleNotification(classObject));
     }
 
+    /**
+     * This method tests the VALID threshold to trigger a notification (24 hours)
+     */
+    @Test
+    public void test24HourClassObject() {
+        ScheduleNotification sn = new ScheduleNotification();
+        long millis24hrs = System.currentTimeMillis() + (24 * 60 * 60 * 1000);
+
+        ClassObject classObject = new ClassObject(new Date(millis24hrs),new Room(1),
+                new Trainer("Test","White","Beginner"));
+
+        assertTrue(sn.scheduleNotification(classObject));
+    }
+
+
+
 }
