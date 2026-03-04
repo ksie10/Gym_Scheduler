@@ -74,4 +74,11 @@ public class BBScheduleNotification {
         assertTrue(sn.scheduleNotification(classObject));
     }
 
+    @Test
+    public void testCancel() {
+        ScheduleNotification sn = new ScheduleNotification();
+
+        assertDoesNotThrow(() -> sn.cancelNotification());
+    }
+
 }
