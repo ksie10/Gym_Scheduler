@@ -2,6 +2,8 @@ package memoranda.scheduling;
 
 import java.util.*;
 
+import memoranda.DesktopNotification.ClassObject;
+import memoranda.DesktopNotification.ScheduleNotification;
 import memoranda.trainer.Trainer;
 import memoranda.trainer.TrainerManager;
 
@@ -111,6 +113,12 @@ public class Scheduler {
             scheduledTrainerRanks.put(startTime, trainerRank);
             scheduledEndTimes.put(startTime, endTime);
             scheduledCalendarDates.put(startTime, new CalendarDate(startTime));
+
+            // Attempt to add in desktop notification
+            // IMPLEMENTED FROM US 118
+            ClassObject newClass = new ClassObject(startTime, room, trainer);
+            ScheduleNotification sn = new ScheduleNotification();
+            sn.scheduleNotification(newClass);
 
         } catch (RuntimeException exception) {
             if (room != null) {
