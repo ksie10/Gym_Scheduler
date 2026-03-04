@@ -2,6 +2,7 @@ package memoranda.trainer;
 
 import java.time.DayOfWeek;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.ArrayList;
@@ -77,11 +78,23 @@ public class Trainer {
     }
     
     /**
-     * US19 Task 96
+     * US19 Task 96 / Task 156
      * Checks if a trainer can be assigned to a class
+     * Validates both class conflicts and weekly schedule availability
      */
     public boolean isAvailable(Date dateTime) {
-        return !assignedClasses.contains(dateTime);
+        if (assignedClasses.contains(dateTime)) {
+            return false;
+        }
+        
+        DayOfWeek day = dateTime.toInstant()
+                .atZone(ZoneId.systemDefault())
+                .getDayOfWeek();
+        LocalTime time = dateTime.toInstant()
+                .atZone(ZoneId.systemDefault())
+                .toLocalTime();
+        
+        return isWorking(day, time);
     }
 
     /**

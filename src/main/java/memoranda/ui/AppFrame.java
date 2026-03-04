@@ -92,7 +92,8 @@ public class AppFrame extends JFrame {
     //public TrainerPanel trainerPanel;
     public TrainerPanel trainerPanel = new TrainerPanel();
 
-    public WorkPanel workPanel = new WorkPanel();
+    // US137 Task 149 (update): Changes workPanel to accept the scheduler
+    public WorkPanel workPanel = new WorkPanel(scheduler);
 
     //Eyad addition
     //public TrainerPanel trainerPanel = new TrainerPanel();
