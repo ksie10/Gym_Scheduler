@@ -66,24 +66,13 @@ public class Scheduler {
      */
     public Trainer assignTrainer(Date dateTime, String trainingRank) {
         for (Trainer trainer : TrainerManager.getTrainers()) {
-<<<<<<< HEAD
-            // US147 Task#164: Check if trainer qualifies for the requested class level
-            boolean isQualified = trainer.getTrainingRank().equalsIgnoreCase(trainingRank) ||
-                                trainer.getTrainingRank().equalsIgnoreCase("Beginner and Advanced");
-            
-            if (isQualified && trainer.isAvailable(dateTime)) {
-=======
             if (canTeachLevel(trainer.getTrainingRank(), trainingRank)
                     && trainer.isAvailable(dateTime)) {
->>>>>>> origin/US138-class-events
                 trainer.assignClass(dateTime);
                 return trainer;
             }
         }
         throw new RuntimeException("No trainer is available to be scheduled with training rank " + trainingRank + " at " + dateTime);
-<<<<<<< HEAD
-}
-=======
     }
     
     /**
@@ -100,7 +89,6 @@ public class Scheduler {
         }
         return false;
     }
->>>>>>> origin/US138-class-events
 
     /**
      * US19 Task 97

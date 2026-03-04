@@ -1,11 +1,6 @@
 plugins {
-<<<<<<< HEAD
     id "com.github.spotbugs" version "4.5.1"
     id "checkstyle"
-=======
-   id "com.github.spotbugs" version "4.5.1"
-   id "checkstyle"
->>>>>>> origin/US138-class-events
 }
 apply plugin: 'application'
 
@@ -47,7 +42,7 @@ test {
 //sourceCompatibility = '18.0.2'
 //targetCompatibility = '18.0.2'
 
-<<<<<<< HEAD
+
 checkstyle {
     toolVersion = "9.3"
     configFile = file("config/checkstyle/checkstyle.xml")
@@ -98,51 +93,4 @@ spotbugsTest {
 
 test {
     ignoreFailures = true
-=======
-
-checkstyle {
-   toolVersion = "8.45"
-   config = resources.text.fromUri("https://raw.githubusercontent.com/checkstyle/checkstyle/checkstyle-8.45/src/main/resources/sun_checks.xml")
-   ignoreFailures = true
-   showViolations = false
-}
-
-tasks.withType(Checkstyle) {
-   reports {
-       html.required = true
-       xml.required = false
-   }
-}
-
-
-
-
-
-
-spotbugs {
-   toolVersion = '4.2.2'
-   ignoreFailures = true
-   showProgress = true
-   effort = 'max'
-}
-
-
-spotbugsMain {
-   reports {
-       xml.required = false
-       html.required = true
-   }
-}
-
-spotbugsTest {
-   reports {
-       xml.required = false
-       html.required = true
-   }
-}
-
-
-test {
-   ignoreFailures = true
->>>>>>> origin/US138-class-events
 }

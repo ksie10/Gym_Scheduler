@@ -24,33 +24,6 @@ public class TrainerPanel extends JPanel {
     private JComboBox<String> endHourCombo;
     private JTable scheduleTable;
     private DefaultTableModel scheduleTableModel;
-<<<<<<< HEAD
-    
-   private static final String[] BELT_RANKS = {
-        "White Belt",
-        "Yellow Belt", 
-        "Orange Belt",
-        "Purple Belt",
-        "Blue Belt",
-        "Blue Belt (Stripe)",        
-        "Green Belt",
-        "Green Belt (Stripe)",       
-        "Brown1 Belt",  
-        "Brown2 Belt",  
-        "Brown3 Belt",  
-        "Black1 Belt",     
-        "Black2 Belt",     
-        "Black3 Belt",      
-        "Master"
-};
-    
-    private static final String[] TRAINING_RANKS = {
-        "Beginner",
-        "Advanced",
-        "Beginner and Advanced"
-};
-    
-=======
 
     private static final String[] BELT_RANKS = {
             "White Belt",
@@ -75,8 +48,6 @@ public class TrainerPanel extends JPanel {
             "Advanced",
             "Beginner and Advanced"
     };
-
->>>>>>> origin/US138-class-events
     public TrainerPanel() {
         setLayout(new BorderLayout());
 
@@ -103,19 +74,11 @@ public class TrainerPanel extends JPanel {
         // Belt rank dropdown
         beltRankCombo = new JComboBox<>(BELT_RANKS);
         beltRankCombo.setSelectedItem("Black1 Belt"); // Default for trainers
-<<<<<<< HEAD
-        
-        // Training rank dropdown
-        trainingRankCombo = new JComboBox<>(TRAINING_RANKS);
-        trainingRankCombo.setSelectedItem("Beginner"); // Default
-        
-=======
 
         // Training rank dropdown
         trainingRankCombo = new JComboBox<>(TRAINING_RANKS);
         trainingRankCombo.setSelectedItem("Beginner"); // Default
 
->>>>>>> origin/US138-class-events
         JButton addTrainerButton = new JButton("Add Trainer");
 
         JPanel formPanel = new JPanel(new GridBagLayout());
@@ -302,32 +265,12 @@ public class TrainerPanel extends JPanel {
     }
 
     /**
-<<<<<<< HEAD
-    * US#147 Task#154: Validates if trainer's belt rank qualifies for selected training rank.
-    */
-=======
      * US#147 Task#154: Validates if trainer's belt rank qualifies for selected training rank.
      */
->>>>>>> origin/US138-class-events
     private boolean isQualifiedForTrainingRank(String beltRank, String trainingRank) {
         if (trainingRank.equals("Beginner")) {
             return true;
         }
-<<<<<<< HEAD
-        
-        String[] advancedEligibleRanks = {
-            "Green Belt",
-            "Green Belt (Stripe)",
-            "Brown1 Belt",
-            "Brown2 Belt",
-            "Brown3 Belt",
-            "Black1 Belt",
-            "Black2 Belt",
-            "Black3 Belt",
-            "Master"
-        };
-    
-=======
 
         String[] advancedEligibleRanks = {
                 "Green Belt",
@@ -341,23 +284,15 @@ public class TrainerPanel extends JPanel {
                 "Master"
         };
 
->>>>>>> origin/US138-class-events
         for (String eligibleRank : advancedEligibleRanks) {
             if (beltRank.equals(eligibleRank)) {
                 return true;
             }
         }
-<<<<<<< HEAD
-        
-        return false;
-    }
-        
-=======
 
         return false;
     }
 
->>>>>>> origin/US138-class-events
     private void addTrainer() {
         String name = nameField.getText().trim();
         String beltRank = (String) beltRankCombo.getSelectedItem();
@@ -367,21 +302,6 @@ public class TrainerPanel extends JPanel {
             JOptionPane.showMessageDialog(this, "Please enter a name");
             return;
         }
-<<<<<<< HEAD
-        
-        // US#147 Task#154: Validate belt rank qualification
-        if (!isQualifiedForTrainingRank(beltRank, trainingRank)) {
-            JOptionPane.showMessageDialog(
-                this, 
-                "Belt rank '" + beltRank + "' is not qualified to teach " + trainingRank + " classes.\n\n" +
-                "Advanced classes require Green Belt or higher.",
-                "Invalid Qualification",
-                JOptionPane.ERROR_MESSAGE
-            );
-            return;
-        }
-        
-=======
 
         // US#147 Task#154: Validate belt rank qualification
         if (!isQualifiedForTrainingRank(beltRank, trainingRank)) {
@@ -395,7 +315,6 @@ public class TrainerPanel extends JPanel {
             return;
         }
 
->>>>>>> origin/US138-class-events
         Trainer trainer = new Trainer(name, beltRank, trainingRank);
         TrainerManager.addTrainer(trainer);
         trainerListModel.addElement(name + " - " + beltRank + " - " + trainingRank);
@@ -404,11 +323,6 @@ public class TrainerPanel extends JPanel {
         nameField.setText("");
         beltRankCombo.setSelectedItem("Black1 Belt");
         trainingRankCombo.setSelectedItem("Beginner");
-<<<<<<< HEAD
-        
-=======
-
->>>>>>> origin/US138-class-events
         refreshScheduleTrainerCombo();
 
         try {
