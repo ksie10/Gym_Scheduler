@@ -240,10 +240,26 @@ public class EventsManager {
 		return null;
 	}
 
+	// US137 Task 150 (update): Changes the method to remove UI changes
 	public static void removeEvent(CalendarDate date, int hh, int mm) {
 		Day d = getDay(date);
-		if (d == null)
-			d.getElement().removeChild(getEvent(date, hh, mm).getContent());
+		if (d != null) {
+			Event event = getEvent(date, hh, mm);
+			if (event != null) {
+				d.getElement().removeChild(event.getContent());
+			}
+		}
+	}
+
+	/**
+	 * US137 Task 150: Updates the old Event message to display a new one
+	 */
+	public static void updateEvent(CalendarDate date, int hh, int mm, String newText) {
+		Event event = getEvent(date, hh, mm);
+		if (event != null) {
+			event.getContent().removeChildren();
+			event.getContent().appendChild(newText);
+		}
 	}
 
 	public static void removeEvent(Event ev) {
