@@ -1,9 +1,13 @@
 package memoranda.ui;
 
+import memoranda.EventsManager;
+import memoranda.EventsScheduler;
+import memoranda.date.CalendarDate;
 import memoranda.trainer.Trainer;
 import memoranda.trainer.TrainerManager;
 import memoranda.appointment.AppointmentSlot;
 import memoranda.appointment.AppointmentManager;
+import memoranda.util.CurrentStorage;
 
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
@@ -12,6 +16,7 @@ import java.awt.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.Calendar;
 import java.util.List;
 
 public class TrainerAppointmentsPanel extends JPanel {
@@ -320,6 +325,28 @@ public class TrainerAppointmentsPanel extends JPanel {
         yearCombo.setSelectedItem(start.getYear());
 
         refreshTable();
+
+        // US138 Task 152: Initialize trainer values to display in Events
+        Trainer assignedTrainer = trainer;
+        String trainerName = assignedTrainer.getName();
+        String trainerBeltRank = assignedTrainer.getBeltRank();
+
+        // US138 Task 152: Converts start time to
+        // individual hour and minute values
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(start.getYear(), start.getMonthValue() - 1, start.getDayOfMonth(),
+                start.getHour(), start.getMinute(), start.getSecond());
+        int hour = calendar.get(Calendar.HOUR_OF_DAY);
+        int minute = calendar.get(Calendar.MINUTE);
+
+        // US138 Task 152: Displays private class appointment UI in Events
+        CalendarDate calendarDate = new CalendarDate(calendar);
+        EventsManager.createEvent(calendarDate, hour, minute, "Private Class: " + " | Start Time- " + start
+                + " | End Time- " + end + " | Trainer- " + trainerName + " | Trainer Belt Rank- " + trainerBeltRank);
+
+        // US138 Task 152: Stores and initializes the scheduled class to display in Events
+        CurrentStorage.get().storeEventsManager();
+        EventsScheduler.init();
         
         JOptionPane.showMessageDialog(this, "Appointment slot created successfully!");
     }

@@ -6,6 +6,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import memoranda.trainer.Trainer;
 import memoranda.trainer.TrainerManager;
+import memoranda.scheduling.ClassLevel;
 import java.util.Date;
 
 /**
@@ -157,14 +158,15 @@ public class WBTrainerQualificationTest {
     @DisplayName("WB: publicClassScheduling rolls back room when assignTrainer fails")
     void testPublicClassSchedulingRollsBackRoom() {
         // No trainers → assignTrainer throws → room must be cancelled
+        Date endTime = new Date(testDateTime.getTime() + 3_600_000L);
         assertThrows(RuntimeException.class,
-            () -> scheduler.publicClassScheduling(testDateTime, "Advanced"),
+            () -> scheduler.publicClassScheduling(testDateTime, endTime, "Advanced", ClassLevel.ADVANCED),
             "Exception should propagate after room rollback");
 
         // Scheduling the same slot again must succeed (room was freed)
         TrainerManager.addTrainer(new Trainer("Leo", "Black1 Belt", "Advanced"));
         assertDoesNotThrow(
-            () -> scheduler.publicClassScheduling(testDateTime, "Advanced"),
+            () -> scheduler.publicClassScheduling(testDateTime, endTime, "Advanced", ClassLevel.ADVANCED),
             "Room should have been rolled back — same slot must be re-schedulable");
     }
 

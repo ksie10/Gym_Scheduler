@@ -1,6 +1,13 @@
 package memoranda.ui;
 
+import memoranda.EventsManager;
+import memoranda.EventsScheduler;
+import memoranda.Student;
+import memoranda.date.CalendarDate;
+import memoranda.scheduling.ClassLevel;
 import memoranda.scheduling.Scheduler;
+import memoranda.trainer.Trainer;
+import memoranda.util.CurrentStorage;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -9,6 +16,7 @@ import java.awt.Frame;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.util.Calendar;
 import java.util.Date;
 
 import javax.swing.JButton;
@@ -28,7 +36,8 @@ import javax.swing.SpinnerDateModel;
  */
 public class PublicClassScheduleDialog extends JDialog{
     // Owner inputs
-    private JSpinner dateTime;
+    private JSpinner startDateTime;
+    private JSpinner endDateTime;
     private JComboBox<String> trainingRank;
 
     // System Outputs
@@ -56,15 +65,22 @@ public class PublicClassScheduleDialog extends JDialog{
         gbc.insets = new Insets(30, 100, 30, 100);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        // Date/Time
+        // Start Date/Time
         gbc.gridx = 0; gbc.gridy = 0;
-        mainPanel.add(new JLabel("Date and Time:"), gbc);
-        dateTime = new JSpinner(new SpinnerDateModel());
+        mainPanel.add(new JLabel("Start Date and Time:"), gbc);
+        startDateTime = new JSpinner(new SpinnerDateModel());
         gbc.gridx = 1;
-        mainPanel.add(dateTime, gbc);
+        mainPanel.add(startDateTime, gbc);
+
+        // End Date/Time
+        gbc.gridx = 0; gbc.gridy = 1;
+        mainPanel.add(new JLabel("End Date and Time:"), gbc);
+        endDateTime = new JSpinner(new SpinnerDateModel());
+        gbc.gridx = 1;
+        mainPanel.add(endDateTime, gbc);
 
         // Training Rank
-        gbc.gridx = 0; gbc.gridy = 1;
+        gbc.gridx = 0; gbc.gridy = 2;
         mainPanel.add(new JLabel("Training Rank:"), gbc);
         trainingRank = new JComboBox<>(new String[]{"Beginner", "Advanced"});
         gbc.gridx = 1;
@@ -102,12 +118,27 @@ public class PublicClassScheduleDialog extends JDialog{
      * not appearing outside the dialog ("GO")
      */
     private void confirm() {
-        Date dateTimeInput = getDateTime();
+        Date start = getStartDateTime();
+        Date end = getEndDateTime();
         String requiredRank = getTrainingRank();
+        ClassLevel classLevel;
+
+        if ("Beginner".equals(requiredRank)) {
+            classLevel = memoranda.scheduling.ClassLevel.BEGINNER;
+        } else if ("Advanced".equals(requiredRank)) {
+            classLevel = memoranda.scheduling.ClassLevel.ADVANCED;
+        } else {
+            throw new RuntimeException("Invalid class level selected");
+        }
 
         Date now = new Date();
-        if (dateTimeInput.before(now)) {
-            errorLabel.setText("Invalid date/time. Please select an available date/time.");
+        if (start.before(now)) {
+            errorLabel.setText("Invalid start date/time. Please select an available date/time.");
+            return;
+        }
+
+        if (!end.after(start)) {
+            errorLabel.setText("End time must be after start time.");
             return;
         }
 
@@ -116,11 +147,33 @@ public class PublicClassScheduleDialog extends JDialog{
          * Error checking when there is no room or trainer
          */
         try {
-            scheduler.publicClassScheduling(dateTimeInput, requiredRank);
+            scheduler.publicClassScheduling(start, end, requiredRank, classLevel);
+
+            // US138 Task 151: Initialize trainer values to display in Events
+            Trainer assignedTrainer = scheduler.getScheduledTrainer(start);
+            String trainerName = assignedTrainer.getName();
+            String trainerBeltRank = assignedTrainer.getBeltRank();
+
+            // US138 Task 151: Converts start time to
+            // individual hour and minute values
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(start);
+            int hour = calendar.get(Calendar.HOUR_OF_DAY);
+            int minute = calendar.get(Calendar.MINUTE);
+
+            // US138 Task 151: Displays public class UI in Events
+            CalendarDate calendarDate = new CalendarDate(start);
+            EventsManager.createEvent(calendarDate, hour, minute, "Public Class: " + " | Class Level- "
+                    + classLevel + " | Start Time- " + start + " | End Time- " + end + " | Trainer- "
+                    + trainerName + " | Trainer Belt Rank- " + trainerBeltRank + " | Trainer Rank- " + requiredRank + " | Students- 0");
+
+            // US138 Task 151: Stores and initializes the scheduled class to display in Events
+            CurrentStorage.get().storeEventsManager();
+            EventsScheduler.init();
 
             javax.swing.JOptionPane.showMessageDialog(
                     this,
-                    "Class has been scheduled for " + dateTimeInput + " with a trainer of rank "
+                    "Class has been scheduled for " + start + " with a trainer of rank "
                             + requiredRank + ".","Class Scheduled", javax.swing.JOptionPane.INFORMATION_MESSAGE
             );
 
@@ -135,8 +188,12 @@ public class PublicClassScheduleDialog extends JDialog{
         dispose();
     }
 
-    public Date getDateTime() {
-        return (Date) dateTime.getValue();
+    public Date getStartDateTime() {
+        return (Date) startDateTime.getValue();
+    }
+
+    public Date getEndDateTime() {
+        return (Date) endDateTime.getValue();
     }
 
     public String getTrainingRank() {
