@@ -6,6 +6,12 @@ import java.util.Date;
 import java.util.Timer;
 import java.util.TimerTask;
 
+/**
+ * This class is the logic that triggers a notification 24-hr prior to a scheduled class
+ * As mentioned in the Task, it uses a Timer, however implements a simple version of the EventScheduler.java
+ * This class handles ONE scheduled class
+ * @author Zachary Davis
+ */
 public class ScheduleNotification {
     private final Timer timer;
 
@@ -16,12 +22,19 @@ public class ScheduleNotification {
         timer = new Timer();
     }
 
+    /**
+     * This method is the logic behind scheduling a 24-hr notification
+     * It uses Memoranda's built-in EventNotificationDialog to format the notification, but uses this new logic to
+     * trigger a notification 24-hours before the scheduled class
+     * @param classObject The data model used to represent a class
+     */
     public void scheduleNotification(ClassObject classObject) {
         Date classDate = classObject.getDate(); // Get the class's date
-        long difference = classDate.getTime() - System.currentTimeMillis(); // Get time difference
+        long dayMillis = 24 * 60 * 60 * 1000;   // Calculates 24 hours in milliseconds
+        long timeTillClass = classDate.getTime() - System.currentTimeMillis() - dayMillis; // Get time timeTillClass
 
-        // If the difference is less than 0, the class has already started/passed
-        if (difference < 0) {
+        // If the timeTillClass is less than 0, the class has already started/passed
+        if (timeTillClass < 0) {
             System.out.println("Class already started.");
             return;
         }
@@ -38,6 +51,13 @@ public class ScheduleNotification {
                 new EventNotificationDialog(title, time, description);  // Use Memoranda's existing notification system
                                                                         // to signal a notification
             }
-        }, difference);
+        }, timeTillClass); // This is the delay until this notification pops up
+    }
+
+    /**
+     * Shutdown the timer
+     */
+    public void cancelNotification() {
+        timer.cancel();
     }
 }
