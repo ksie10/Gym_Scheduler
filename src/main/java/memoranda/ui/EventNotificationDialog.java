@@ -49,8 +49,12 @@ public class EventNotificationDialog extends JFrame {
     timeLabel.setText(time);
     timeLabel.setIcon(new ImageIcon(memoranda.ui.TaskDialog.class.getResource(
             "/ui/icons/event48.png")));
-    textLabel.setText(text);
-    this.setSize(300,200);
+    //textLabel.setText(text);
+  textLabel.setText(
+          "<html><div style='text-align: center; width: 300px;'>"
+                  + text.replace("\n", "<br>")
+                  + "</div></html>");
+    this.setSize(450,300);
     this.setLocationRelativeTo(null);
     this.setVisible(true);    
     this.toFront();

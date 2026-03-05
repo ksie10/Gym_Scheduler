@@ -52,8 +52,8 @@ checkstyle {
 
 tasks.withType(Checkstyle) {
     reports {
-        html.enabled = true
-        xml.enabled = false
+        html.required.set(true)
+        xml.required.set(false)
     }
 }
 
