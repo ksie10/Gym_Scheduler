@@ -228,37 +228,26 @@ Please provide the links to your key contributions on GitHub. Include **commits,
     - [Test 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/34/changes/05218bb681cadc9e95422cb855dad91e21a0c202) - _Implemented black and white box testing for US157_
 
 ### Team Member [Zachary Davis]
-No information provided.
 
 #### Consistency and Effort:
 - **Did you work consistently and contribute enough to the project?**
-    > _Your Answer_
+    > _I feel like this was my biggest contribution yet. Unfortunately. I did not feel like I worked consistently enough._
 
 - **What business value did you deliver personally?**
-    > _Your Answer_
+    > _I added a 24-hour desktop notification. This is good for all users to help them remember and be notified about their appointment._
 
 #### GitHub Links to Work:
 Please provide the links to your key contributions on GitHub. Include **commits, pull requests**, and other important work items.
 
 - **GitHub Commits (Up to 5)**
-    - [Commit 1](link) - _Short description of what the commit is about_
-    - [Commit 2](link) - _Short description of what the commit is about_
+    - [Commit 1](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/7d1b85e7f3529bd2ad93b0e56316691cd693aab4) - _Final resizing of notification alert_
+    - [Commit 2](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/0ccbf24c0cce66774fd0e6739f05fd2ecf02c945) - _Integration of notification into overall app scheduling logic_
 
 - **GitHub Pull Requests (Up to 3)**
-    - [PR 1](link) - _Short description of the PR_
-    - [PR 2](link) - _Short description of the PR_
+    - [PR 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/42) - _PR to merge final additions of Desktop Notification into most recent working version_
 
 - **GitHub Unit Tests (Up to 3, start in Sprint 2)**
-    - [Test 1](link) - _Short description of the test_
-    - [Test 2](link) - _Short description of the test_
-
-- **Code Reviews (Up to 3, start in Sprint 2)**
-    - [Review 1](link) - _Short description of the code review_
-    - [Review 2](link) - _Short description of the code review_
-
-- **Static Analysis Contributions (Start in Sprint 3)**
-    - [Static Analysis 1](link) - _Short description of the analysis contribution_
-    - [Static Analysis 2](link) - _Short description of the analysis contribution_
+    - [Test 1](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/3a86cefa51a69d6e9c3797b61d348a416fad2778) - _Single class for both WB and BB testing. Simple logic, so BB testing covered almost all necessary functionality and coverage._
 
 ---
 
