@@ -48,8 +48,11 @@ Track meeting notes and progress. Fill in the table below during each Daily Scru
 
 | **Date** | **Who Did Not Attend** | **Meeting Notes** | **Burndown Status** (Sprint 2 onwards) | **GitHub Actions Status** (Sprint 4 onwards) | **Additional Notes** |
 |----------|------------------------|-------------------|----------------------------------------|---------------------------------------------|----------------------|
-| _Date_   | _Name(s)_              | _Brief notes_     | _On track/Behind/Ahead_               | _Pass/Fail_                                 | _Other relevant info_ |
-| _Date_   | _Name(s)_              | _Brief notes_     | _On track/Behind/Ahead_               | _Pass/Fail_                                 | _Other relevant info_ |
+| _2/19_   | _-_              | _Scrum and Git Masters have been decided. User stories pulled from backlog into new Sprint 3 scrum board. New User Stories and tasks written for Sprint 3. Prepare to self-assign User Stories and tasks._     | _On track_               | __                                 | __ |
+| _2/20_   | _-_              | _Closed User Story 139 as it was merged to dev by Git mMster. Coding work to formally begin: US 135 moved to ready for testing, US 134 moved to in progres (Kit). US 118 to be worked on over the weekend (Zachary). Other user stories still being worked on/certain tasks kept on in progress._     | _Behind_               | __                                 | __ |
+| _2/24_   | _-_              | _Zachary, Eyad and Tyler held a morning huddle to catch up on User Story progress. Zachary confirmed that this subgroup will move forward with the coding work for their respective Stories. Quality Policy doc is now updated with the team’s Static Analysis policy. William completed a task under US 137 and will continue working on US 138. Kit moved tasks from US 133 to ready for test and has done the same with one task for US 148. She will begin working on creating unit tests and static analysis for US 133._     | _Behind_               | __                                 | __ |
+| _2/26_   | _-_              | _William confirmed using US 148 to help work on his US 137. Zachary - almost done with task 119 and is currently working on unit tests_     | _Behind_               | __                                 | __ |
+| _2/27_   | _-_              | _Tyler checked in and will continue work on current User Stories assigned. Eyad finished task 164 and moved it to ready for test. He is working on finishing his unit tests._     | _Behind_               | __                                 | __ |
 
 ---
 
@@ -61,13 +64,13 @@ Track meeting notes and progress. Fill in the table below during each Daily Scru
 
 #### Sprint Review Questions:
 - **What value did you create during this Sprint?**
-    > _Your Answer_
+    > _The value created for this Sprint was the functional implementation of the Rhine Material Arts gym scheduling system. This allows classes to be scheduled, trainer and student data to be filtered and selected, and notifications to be sent. All of these are accessible by the owner._
 
 - **Do you feel you worked enough and met expectations?**
-    > _Your Answer_
+    > _Yes, we completed a majority of our User Stories, having the final product demonstrate a functioning scheduling application._
 
 - **Did you meet the customers’ expectations? Why or why not?**
-    > _Your Answer_
+    > _Yes, as the customer expected a working scheduling UI for the final Sprint. This was demonstrated by culminating all of the main scheduling functions into a working process._
 
 ---
 
@@ -75,28 +78,28 @@ Track meeting notes and progress. Fill in the table below during each Daily Scru
 Provide clear answers based on your team’s actual data and performance.
 
 - **Did you meet your Sprint Goal?**
-    > _Your Answer_
+    > _Yes, the Sprint Goal was met, as we delivered a functioning scheduling system that demonstrated UI and backend progress till this point._
 
 - **Did you complete all User Stories in the Sprint Backlog?**
-    > _Yes/No and evidence_
+    > _No, not all User Stories were completed in the Sprint Backlog. The majority were completed, while the ones that were not did not diminish the program’s functionality._
 
 - **If not, what went wrong?**
-    > _Your Answer_
+    > _We overestimated the amount of time we would have in this Sprint compared to past ones. We did significantly improve in our estimations from the last Sprint however._
 
 - **Did you work at a consistent rate or velocity?**
-    > _Your Answer_ (Provide evidence: task completion rate, Git commit rate, etc.)
+    > _We worked fairly consistently, with different members working at different rates, earlier, intermediately, or later in the Sprint._
 
 - **Did you deliver business value and what was it?**
-    > _Your Answer_
+    > _Yes, business value was delivered. This included daily class notifications, student search and filtering, student public class enrollment, class menu display, trainer availability, trainer and belt rank validation, date/time availability for trainers, and a gym records UI._
 
 - **Did you follow the Scrum process (e.g., moving tasks, updating boards, etc.)?**
-    > _Your Answer_
+    > _Yes, the Scrum process was followed._
 
 - **Is there anything you could improve for the next Sprint? (For the last Sprint mention what you would do if you were to continue)**
-    > _Your Answer_
+    > _If we were to continue, we would improve measuring US difficulty and further group communication and progress._
 
 - **How do you feel about the Sprint? (Team optimism pulse)**
-    > _Your Answer_
+    > _The Sprint went well overall considering the end of the term and shorter deadline. We effectively met our Sprint Goal and handled what was required for completion._
 
 ---
 
@@ -104,13 +107,130 @@ Provide clear answers based on your team’s actual data and performance.
 Please include a screenshot of your Burndown chart here, and provide a detailed analysis. 
 - **Analysis of Burndown**: _Why does it look like this? What would you improve?_
 
-> _Your Answer_
+> _It looks like this because some progress was made earlier and the Sprint, with most of it being at the end. While other progress was made in the middle, it is not represented as tasks were not closed until the end. To improve, we would work on tasks more frequently, closing them at earlier dates._
 
 ---
 
 ## 4: Contributions (Document each team member’s contributions for the Sprint)
 
 > This section should be filled out by each team member. Below is the structure for how each team member will describe their contributions. You may copy and paste the template below for each person.
+
+### Team Member [Eyad Ghanem]
+
+#### Consistency and Effort:
+- **Did you work consistently and contribute enough to the project?**
+    > _Yes, I worked consistently throughout Sprint 3 and contributed to both completing my assigned user story and supporting team integration needs. I completed US#147 with all three tasks (#153, #154, #164) and served as Git Master. My work was distributed more evenly throughout the sprint though most implementation happened in the first week with testing and refinement in the second week._
+
+- **What business value did you deliver personally?**
+    > _I implemented key integration updates to fix scheduling issues between the trainer system and class scheduler. I standardized trainer ranks to match class types, added validation to ensure only qualified trainers can teach advanced classes, and improved scheduler compatibility for dual-qualified trainers._
+
+#### GitHub Links to Work:
+Please provide the links to your key contributions on GitHub. Include **commits, pull requests**, and other important work items.
+
+- **GitHub Commits (Up to 5)**
+    - [Commit 1](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/75307c58834de94b4ed2d1d78786be4f9ba7926f) - _Trainer rank is updated to match the class scheduler._
+    - [Commit 2](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/ac3e7a976f27268831e5bb606e4592e91b5a9964) - _Qualification logic is implemented for each trainer rank (beginner, advanced, beginner and advanced) as well as trainer belt._
+
+- **GitHub Pull Requests (Up to 3)**
+    - [PR 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/33/changes/ac3e7a976f27268831e5bb606e4592e91b5a9964) - _Redesigned the trainer creation process to use Beginner and Advanced training ranks instead of instructor titles, adding belt-based validation. The training rank selection was unified, and qualification checks are now enforced before a trainer can be created._
+    - [PR 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/31) - _This US was in sprint 2, then moved to sprint 3 “US#139”. It added logic to check trainer availability during the class assignment as well as blocking assignments outside availability._
+
+- **GitHub Unit Tests (Up to 3, start in Sprint 2)**
+    - [Test 1](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/bb2cdf2961f45aa6acdbfa487c57c26bd8f321f3) - _Testing isQualified method by verifying that the system correctly accepts or rejects trainers based on belt rank requirements._
+    - [Test 2](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/7a08aedcdc7a002ea6d30428538cb6ea6e2d9a0d) - _Verify the internal logic of the isQualified method by testing different belt rank comparisons and conditional branches._
+
+- **Code Reviews (Up to 3, start in Sprint 2)**
+    - [Review 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/35) - _reviewed US#133, which implements student search and filter functionality, and verified that the pull request works correctly and meets the expected requirements._
+    - [Review 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/39) - _reviewed US#137, verified that enrollment works correctly when a matching class level exists. Also checked the resolved merge conflicts in the updated PR branch._
+
+### Team Member [William McCracken]
+
+#### Consistency and Effort:
+- **Did you work consistently and contribute enough to the project?**
+    > _Yes, I worked consistently throughout the project, starting early on my first task for US137, and continuing with the rest of the tasks and testing near the middle and end. I contributed by completing US137 and 138, allowing students to successfully enroll in a public class, having the Events menu update with displays from scheduled public and private classes._
+
+- **What business value did you deliver personally?**
+    > _I personally delivered a functioning UI in the Events menu for scheduled public and private class, as well as allowing students to be correctly added to a scheduled class._
+
+#### GitHub Links to Work:
+Please provide the links to your key contributions on GitHub. Include **commits, pull requests**, and other important work items.
+
+- **GitHub Commits (Up to 5)**
+    - [Commit 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/39/changes/1735f3b5feeb4d385df7fc4dc290ceed5653250d) - _Allows students to join a public class using the public class scheduler_
+    - [Commit 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/39/changes/460e2b3a0a5c1b351431a02039d0699dbd6812ef) - _Updates Events display for public classes to show new student count_
+    - [Commit 3](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/39/changes/aabfaf43d70799582cfb203045bb4d6a0a822f41) - _Scheduled public classes are displayed in the Events menu_
+    - [Commit 4](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/39/changes/d3dfb8ea9c41b6b8d1e83feb41351f303a8df844) - _Scheduled private classes are displayed in the Events menu_
+
+- **GitHub Pull Requests (Up to 3)**
+    - [PR 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/39) - _US137 PR for students joining a public class_
+    - [PR 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/40) - _US138 PR for scheduled public and private classes Events display_
+
+- **GitHub Unit Tests (Up to 3, start in Sprint 2)**
+    - [Test 1](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/c7606e99c7a63f71150c890c494ec2d3a513dfbe) - _Scheduler tests for students_
+
+### Team Member [Kit Siegel]
+
+#### Consistency and Effort:
+- **Did you work consistently and contribute enough to the project?**
+    > _Yes, I paid attention to Slack, completed the user stories I self-assigned, completed code reviews for others and added business value to the program. I was this sprint’s Scrum Master and I tried to check-in with everyone on a daily basis as far as progress goes so I can move the tasks to their proper stage in the scrum board. I also created a CI workflow that implements our Continuous Integration Policy._
+
+- **What business value did you deliver personally?**
+    > _For US148, I helped make sure that every scheduled public class has a qualified trainer available, preventing cancellations and protecting the member experience. For US133, I gave trainers fast, flexible access to student records by letting them look for a particular student by name and/or belt rank, saving time and supporting smarter class planning and advancement tracking._
+
+#### GitHub Links to Work:
+Please provide the links to your key contributions on GitHub. Include **commits, pull requests**, and other important work items.
+
+- **GitHub Commits (Up to 5)**
+    - [Commit 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/36/changes/28bb95781a508085b051495f9eafb5991b709caa) - _US148 fix trainer assignment for Beginner and Advanced training rank_
+    - [Commit 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/35/changes/a86ec737ecc3861bc839aa3e6cf65a9809b3cc3b) - _US133 Add filterByName method for case-insensitive student search_
+
+- **GitHub Pull Requests (Up to 3)**
+    - [PR 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/36) - _US148 allows the owner to schedule a public class that corresponds to trainer availability_
+    - [PR 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/35) - _US133 allows the trainers/owner to search students by name, by belt rank and by both name and belt rank_
+
+- **GitHub Unit Tests (Up to 3, start in Sprint 2)**
+    - [Test 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/35/changes/d47fac5f47a9f87caa21bd9f9dc8d5529e4608c2) - _US133 whitebox test added for the search and filter feature_
+    - [Test 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/36/changes/f096621f12d6083d863ea59026e34a161a565acc) - _US148 edited blackbox test with trainer work hours_
+
+- **Code Reviews (Up to 3, start in Sprint 2)**
+    - [Review 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/34#pullrequestreview-3878041845) - _Reviews owner rank management_
+    - [Review 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/33#pullrequestreview-3879372119) - _Reviews trainer creation system_
+
+- **Static Analysis Contributions (Start in Sprint 3)**
+    - [Static Analysis 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/36/changes/777690569114253a9669c3822ce759c4111e9ef2) - _US148 setup CheckStyle and SpotBugs in build.gradle_
+    - [Static Analysis 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/35/changes/9344efaa69ee25fca9bcad1f6c976d1c722ebb95) - _US133 setup CheckStyle and SpotBugs in build.gradle_
+
+### Team Member [Name]
+
+#### Consistency and Effort:
+- **Did you work consistently and contribute enough to the project?**
+    > _Your Answer_
+
+- **What business value did you deliver personally?**
+    > _Your Answer_
+
+#### GitHub Links to Work:
+Please provide the links to your key contributions on GitHub. Include **commits, pull requests**, and other important work items.
+
+- **GitHub Commits (Up to 5)**
+    - [Commit 1](link) - _Short description of what the commit is about_
+    - [Commit 2](link) - _Short description of what the commit is about_
+
+- **GitHub Pull Requests (Up to 3)**
+    - [PR 1](link) - _Short description of the PR_
+    - [PR 2](link) - _Short description of the PR_
+
+- **GitHub Unit Tests (Up to 3, start in Sprint 2)**
+    - [Test 1](link) - _Short description of the test_
+    - [Test 2](link) - _Short description of the test_
+
+- **Code Reviews (Up to 3, start in Sprint 2)**
+    - [Review 1](link) - _Short description of the code review_
+    - [Review 2](link) - _Short description of the code review_
+
+- **Static Analysis Contributions (Start in Sprint 3)**
+    - [Static Analysis 1](link) - _Short description of the analysis contribution_
+    - [Static Analysis 2](link) - _Short description of the analysis contribution_
 
 ### Team Member [Name]
 
