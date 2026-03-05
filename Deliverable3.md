@@ -60,7 +60,7 @@ Track meeting notes and progress. Fill in the table below during each Daily Scru
 
 ### Sprint Review (Answer as a team)
 #### Screen Cast Link:  
-- _Insert the link to your Sprint review screencast here._
+- _(https://youtu.be/2Q2T5FaVLw4)_
 
 #### Sprint Review Questions:
 - **What value did you create during this Sprint?**
@@ -105,6 +105,7 @@ Provide clear answers based on your team’s actual data and performance.
 
 ### Burndown Chart (For Sprint 2 and 3):
 Please include a screenshot of your Burndown chart here, and provide a detailed analysis. 
+![Burndown Chart](BurndownChart.png)
 - **Analysis of Burndown**: _Why does it look like this? What would you improve?_
 
 > _It looks like this because some progress was made earlier and the Sprint, with most of it being at the end. While other progress was made in the middle, it is not represented as tasks were not closed until the end. To improve, we would work on tasks more frequently, closing them at earlier dates._
@@ -168,6 +169,9 @@ Please provide the links to your key contributions on GitHub. Include **commits,
 - **GitHub Unit Tests (Up to 3, start in Sprint 2)**
     - [Test 1](https://github.com/amehlhase316/SER316-S26A-Rhine/commit/c7606e99c7a63f71150c890c494ec2d3a513dfbe) - _Scheduler tests for students_
 
+- **Code Reviews (Up to 3, start in Sprint 2)**
+    - [Review 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/42) - _US 118 review for the desktop notification_
+
 ### Team Member [Kit Siegel]
 
 #### Consistency and Effort:
@@ -200,39 +204,31 @@ Please provide the links to your key contributions on GitHub. Include **commits,
     - [Static Analysis 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/36/changes/777690569114253a9669c3822ce759c4111e9ef2) - _US148 setup CheckStyle and SpotBugs in build.gradle_
     - [Static Analysis 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/35/changes/9344efaa69ee25fca9bcad1f6c976d1c722ebb95) - _US133 setup CheckStyle and SpotBugs in build.gradle_
 
-### Team Member [Name]
+### Team Member [Tyler Prim]
 
 #### Consistency and Effort:
 - **Did you work consistently and contribute enough to the project?**
-    > _Your Answer_
+    > _ I did not work consistently on the project, as I made one PR and did not do any code reviews. To the project as a whole I did a decent amount, but in the last sprint struggled to keep up with the work._
 
 - **What business value did you deliver personally?**
-    > _Your Answer_
+    > _For US157 I attempted to implement features that allow an owner to be able to keep track of belt records so that students and trainers are able to have accurate information kept on them._
 
 #### GitHub Links to Work:
 Please provide the links to your key contributions on GitHub. Include **commits, pull requests**, and other important work items.
 
 - **GitHub Commits (Up to 5)**
-    - [Commit 1](link) - _Short description of what the commit is about_
-    - [Commit 2](link) - _Short description of what the commit is about_
+    - [Commit 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/34/changes/4bc67475b79626c76d73a9ed4102b6452d20b1e3) - _Provide a way to keep track of the type of user logging in._
+    - [Commit 2](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/34/changes/ebe02271ae83eabbd0cd71969d966698486e2174) - _Create the UI framework for belt management._
+    - [Commit 3](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/34/changes/13f29a632d8b02e0a582ff00b2040f714de50fc7) - _Add dropdown tables and selection functionality_
 
 - **GitHub Pull Requests (Up to 3)**
-    - [PR 1](link) - _Short description of the PR_
-    - [PR 2](link) - _Short description of the PR_
+    - [PR 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/34) - _US157 initial pull request._
 
 - **GitHub Unit Tests (Up to 3, start in Sprint 2)**
-    - [Test 1](link) - _Short description of the test_
-    - [Test 2](link) - _Short description of the test_
+    - [Test 1](https://github.com/amehlhase316/SER316-S26A-Rhine/pull/34/changes/05218bb681cadc9e95422cb855dad91e21a0c202) - _Implemented black and white box testing for US157_
 
-- **Code Reviews (Up to 3, start in Sprint 2)**
-    - [Review 1](link) - _Short description of the code review_
-    - [Review 2](link) - _Short description of the code review_
-
-- **Static Analysis Contributions (Start in Sprint 3)**
-    - [Static Analysis 1](link) - _Short description of the analysis contribution_
-    - [Static Analysis 2](link) - _Short description of the analysis contribution_
-
-### Team Member [Name]
+### Team Member [Zachary Davis]
+No information provided.
 
 #### Consistency and Effort:
 - **Did you work consistently and contribute enough to the project?**
