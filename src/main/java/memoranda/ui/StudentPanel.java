@@ -6,7 +6,10 @@ import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
+import java.util.Map;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -19,12 +22,10 @@ import javax.swing.JToolBar;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 
-import memoranda.EligibilityService;
-import memoranda.Student;
-import memoranda.StudentManager;
-import memoranda.TrainerNote;
-import memoranda.TrainerNoteManager;
+import memoranda.*;
 import memoranda.date.CalendarDate;
+import memoranda.trainer.Trainer;
+import memoranda.util.CurrentStorage;
 import memoranda.util.Local;
 
 // US57 additions
@@ -52,10 +53,21 @@ public class StudentPanel extends JPanel {
     JMenuItem ppRecordAttendance = new JMenuItem();
     JMenuItem ppTrainerNotes = new JMenuItem();
 
+    javax.swing.JTextField searchField = new javax.swing.JTextField(15); //US#133
+    javax.swing.JComboBox beltFilterCombo = new javax.swing.JComboBox(new String[] {
+            "All", "White", "Yellow", "Orange", "Purple", "Blue", "Blue Stripe",
+            "Green", "Green Stripe", "Brown 1", "Brown 2", "Brown 3",
+            "Black 1", "Black 2", "Black 3"
+    }); //US#133
     // US57: enroll popup item
     JMenuItem ppEnrollPublicClass = new JMenuItem();
 
-    public StudentPanel() {
+    // US137 Task 149: add scheduler from Scheduler.java
+    private Scheduler scheduler;
+
+    // US137 Task 149 (updates): adds Scheduler.java class logic
+    public StudentPanel(Scheduler scheduler) {
+        this.scheduler = scheduler;
         try {
             jbInit();
         } catch (Exception ex) {
@@ -237,6 +249,26 @@ public class StudentPanel extends JPanel {
         // US57: add enroll button to toolbar (after refresh)
         studentsToolBar.add(enrollPublicClassB, null);
 
+        studentsToolBar.addSeparator(new Dimension(8, 24));
+        studentsToolBar.add(new javax.swing.JLabel("Search: "));
+        studentsToolBar.add(searchField);
+        searchField.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent e) {
+                ((StudentTableModel) studentsTable.getModel()).filterByNameAndBelt(
+                        searchField.getText(), (String) beltFilterCombo.getSelectedItem());
+            }
+        });
+
+        studentsToolBar.addSeparator(new Dimension(8, 24));
+        studentsToolBar.add(new javax.swing.JLabel("Belt: "));
+        studentsToolBar.add(beltFilterCombo);
+        beltFilterCombo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                ((StudentTableModel) studentsTable.getModel()).filterByNameAndBelt(
+                        searchField.getText(), (String) beltFilterCombo.getSelectedItem());
+            }
+        });
+
         this.add(studentsToolBar, BorderLayout.NORTH);
 
         studentPPMenu.add(ppNewStudent);
@@ -386,20 +418,7 @@ public class StudentPanel extends JPanel {
         JOptionPane.showMessageDialog(this, message);
     }
 
-    // Attempt to fix build
-    void trainerNotesB_actionPerformed(ActionEvent e) {
-        int row = studentsTable.getSelectedRow();
-        if (row == -1) {
-            return;
-        }
-
-        Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
-
-        showTrainerNotesDialog(student);
-    }
-
-
-        // US57: Enrollment action (Option A: independent of owner scheduling UI)
+    // US57: Enrollment action (Option A: independent of owner scheduling UI)
     // Edited to resolve build fail
     void enrollPublicClass_actionPerformed(ActionEvent e) {
         int row = studentsTable.getSelectedRow();
@@ -426,21 +445,59 @@ public class StudentPanel extends JPanel {
 
         ClassLevel level = ClassLevel.valueOf(choice.toString());
 
-        // Minimal: treat enrollment as "now". Later you can select from scheduled public classes.
-        Date dateTime = new Date();
+        // US137 Task 150: date/time for a specific class
+        Date dateTime = scheduler.getScheduledPublicClasses().entrySet().stream()
+                .filter(entry -> entry.getValue() == level).map(Map.Entry::getKey)
+                .findFirst().orElse(null);
 
-        Scheduler scheduler = new Scheduler();
-        boolean enrolled = scheduler.enrollStudentInPublicClass(student, dateTime, level);
-
-        if (!enrolled) {
+        // US137 Task 149: Error message when no public class is available for the student
+        if (dateTime == null) {
             JOptionPane.showMessageDialog(
                     this,
-                    "Enrollment denied. Advanced public classes require at least a BLUE belt.",
+                    "No scheduled public class available for this class level.",
                     "Enrollment Denied",
                     JOptionPane.ERROR_MESSAGE
             );
             return;
         }
+
+        boolean enrolled = scheduler.enrollStudentInPublicClass(student, dateTime, level);
+
+        if (!enrolled) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Enrollment denied. A public class of this type is not available.",
+                    "Enrollment Denied",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        // US137 Task 150: Initialize trainer and class values to display in Events
+        Trainer assignedTrainer = scheduler.getScheduledTrainer(dateTime);
+        String trainerName = assignedTrainer.getName();
+        String trainerBeltRank = assignedTrainer.getBeltRank();
+        String requiredRank = scheduler.getRequiredRank(dateTime);
+        Date end = scheduler.getEndTime(dateTime);
+        int studentCount = scheduler.getEnrolledStudents(dateTime).size();
+
+        // US137 Task 150: Converts start time to
+        // individual hour and minute values
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(dateTime);
+        int hour = calendar.get(Calendar.HOUR_OF_DAY);
+        int minute = calendar.get(Calendar.MINUTE);
+
+        // US137 Task 150: Displays public class UI updates for students in Events
+        CalendarDate calendarDate = scheduler.getCalendarDate(dateTime);
+        EventsManager.updateEvent(calendarDate, hour, minute, "Public Class: " + " | Class Level- "
+                + level + " | Start Time- " + dateTime + " | End Time- " + end + " | Trainer- "
+                + trainerName + " | Trainer Belt Rank- " + trainerBeltRank + " | Trainer Rank- " + requiredRank
+                + " | Students- " + studentCount);
+
+        // US137 Task 150: Stores and initializes the scheduled class to display in Events
+        CurrentStorage.get().storeEventsManager();
+        EventsScheduler.init();
 
         JOptionPane.showMessageDialog(
                 this,
@@ -448,6 +505,16 @@ public class StudentPanel extends JPanel {
                 "Enrolled",
                 JOptionPane.INFORMATION_MESSAGE
         );
+    }
+
+    void trainerNotesB_actionPerformed(ActionEvent e) {
+        int row = studentsTable.getSelectedRow();
+        if (row == -1) {
+            return;
+        }
+
+        Student student = (Student) studentsTable.getModel().getValueAt(row, StudentTable.STUDENT);
+        showTrainerNotesDialog(student);
     }
 
     void ppTrainerNotes_actionPerformed(ActionEvent e) {
@@ -495,7 +562,6 @@ public class StudentPanel extends JPanel {
                         "Note added for " + student.getName());
             }
         }
-
     }
 
     class PopupListener extends MouseAdapter {
@@ -518,4 +584,3 @@ public class StudentPanel extends JPanel {
         studentsTable.refresh();
     }
 }
-

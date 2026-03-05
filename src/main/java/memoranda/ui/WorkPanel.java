@@ -1,4 +1,5 @@
 package memoranda.ui;
+import memoranda.scheduling.Scheduler;
 import memoranda.ui.App;
 import memoranda.ui.TrainerPanel;
 
@@ -36,6 +37,7 @@ public class WorkPanel extends JPanel {
 	public JButton notesB = new JButton();
 	public JButton trainerB = new JButton("Trainers"); //Eyad addition
     public JButton trainerAppointmentsB = new JButton("Appointments");
+    public JButton ownerRanksB = new JButton("Ranks");
 
 	// Tab Colors
     private static final Color COLOR_CHARCOAL = new Color(0x44, 0x44, 0x44);
@@ -51,10 +53,11 @@ public class WorkPanel extends JPanel {
 
 	public DailyItemsPanel dailyItemsPanel = new DailyItemsPanel(this);
 	public ResourcesPanel filesPanel = new ResourcesPanel();
-    public StudentPanel studentsPanel = new StudentPanel();
+	// US137 Task 149: altered to prevent initialization
+    public StudentPanel studentsPanel;
 	TrainerPanel trainerPanel;
 	public TrainerAppointmentsPanel trainerAppointmentsPanel;
-
+	public OwnerRankManagementPanel ownerRankPanel = new OwnerRankManagementPanel();
 
 	public JButton agendaB = new JButton();
 	public JButton tasksB = new JButton();
@@ -64,7 +67,12 @@ public class WorkPanel extends JPanel {
 	JButton currentB = null;
 	Border border1;
 
-	public WorkPanel() {
+	// US137 Task 149: add scheduler from Scheduler.java
+	private Scheduler scheduler;
+
+	// US137 Task 149 (updates): adds Scheduler.java class logic
+	public WorkPanel(Scheduler scheduler) {
+		this.scheduler = scheduler;
 		try {
 			jbInit();
 		} catch (Exception ex) {
@@ -90,6 +98,11 @@ public class WorkPanel extends JPanel {
 		toolBar.setBorderPainted(false);
 		toolBar.setFloatable(false);
 		panel.setLayout(cardLayout1);
+
+		// US137 Task 149: Accepts scheduler for a public class
+		// and adds the student
+		studentsPanel = new StudentPanel(this.scheduler);
+		panel.add(studentsPanel, "STUDENTS");
 
         agendaB.setBackground(TAB_UNSELECTED_BG);
         agendaB.setForeground(TAB_UNSELECTED_FG);
@@ -269,23 +282,29 @@ public class WorkPanel extends JPanel {
 		this.add(panel, BorderLayout.CENTER);
 		panel.add(dailyItemsPanel, "DAILYITEMS");
 		panel.add(filesPanel, "FILES");
-		panel.add(studentsPanel, "STUDENTS");
+		//panel.add(studentsPanel, "STUDENTS");
 		//TrainerPanel trainerPanel = App.getFrame().trainerPanel;
 		//panel.add(trainerPanel, "TRAINERS");
 		trainerPanel = new TrainerPanel(); // create it
 		panel.add(trainerPanel, "TRAINERS"); // add to CardLayout with the key
 		trainerAppointmentsPanel = new TrainerAppointmentsPanel(); // use field
 		panel.add(trainerAppointmentsPanel, "TRAINER_APPOINTMENTS");
+		panel.add(ownerRankPanel, "OWNER_RANKS");
+		
 		
 		toolBar.add(agendaB, null);
 		toolBar.add(eventsB, null);
 		toolBar.add(tasksB, null);
 		toolBar.add(notesB, null);
 		toolBar.add(filesB, null);
-        toolBar.add(studentsB, null);
+        	toolBar.add(studentsB, null);
 		toolBar.add(trainerB, null);
-
 		toolBar.add(trainerAppointmentsB);
+		if (AuthService.isOwner()) {
+    		toolBar.add(ownerRanksB, null);
+		}
+
+		
 		trainerAppointmentsB.setFont(new java.awt.Font("Dialog", 1, 10));
 		trainerAppointmentsB.setBackground(TAB_UNSELECTED_BG);
 		trainerAppointmentsB.setForeground(TAB_UNSELECTED_FG);
@@ -310,6 +329,14 @@ public class WorkPanel extends JPanel {
 				Context.put("CURRENT_PANEL", "TRAINERS");
 			}
 		});
+		
+		ownerRanksB.addActionListener(e -> {
+		ownerRankPanel.refreshAll();
+    		selectPanel("OWNER_RANKS");
+    		setCurrentButton(ownerRanksB);
+    		Context.put("CURRENT_PANEL", "OWNER_RANKS");
+		});
+
 
 
 		currentB = agendaB;
@@ -323,7 +350,6 @@ public class WorkPanel extends JPanel {
 		dailyItemsPanel.setBorder(null);
 		filesPanel.setBorder(null);
         studentsPanel.setBorder(null);
-
 	}
 
 	public void selectPanel(String pan) {
@@ -345,6 +371,9 @@ public class WorkPanel extends JPanel {
 			else if (pan.equals("TRAINER_APPOINTMENTS")) {
 				cardLayout1.show(panel, "TRAINER_APPOINTMENTS");
 			}
+			else if (pan.equals("OWNER_RANKS")) {
+    				cardLayout1.show(panel, "OWNER_RANKS");
+}
 
 
 
