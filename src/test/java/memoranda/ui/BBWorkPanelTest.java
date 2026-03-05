@@ -1,5 +1,6 @@
 package memoranda.ui;
 
+import memoranda.scheduling.Scheduler;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,7 +22,7 @@ public class BBWorkPanelTest {
     @BeforeEach
     public void setUp() throws Exception {
         SwingUtilities.invokeAndWait(() -> {
-            workPanel = new WorkPanel();
+            workPanel = new WorkPanel(new Scheduler());
         });
     }
     

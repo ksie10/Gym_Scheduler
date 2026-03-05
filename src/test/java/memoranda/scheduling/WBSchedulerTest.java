@@ -5,6 +5,8 @@ import memoranda.trainer.TrainerManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.DayOfWeek;
+import java.time.LocalTime;
 import java.util.Date;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -22,8 +24,14 @@ public class WBSchedulerTest {
 
         TrainerManager.getTrainers().clear();
 
-        TrainerManager.addTrainer(new Trainer("Mary", "black1", "Beginner"));
-        TrainerManager.addTrainer(new Trainer("John", "blue", "Advanced"));
+        Trainer alice = new Trainer("Alice", "blue", "Beginner");
+        Trainer john = new Trainer("John", "blue", "Advanced");
+        for (DayOfWeek day : DayOfWeek.values()) {
+            alice.setWorkHours(day, LocalTime.of(8, 0), LocalTime.of(18, 0));
+            john.setWorkHours(day, LocalTime.of(8, 0), LocalTime.of(18, 0));
+        }
+        TrainerManager.addTrainer(alice);
+        TrainerManager.addTrainer(john);
     }
 
     /**
@@ -67,8 +75,9 @@ public class WBSchedulerTest {
         Room roomBefore = scheduler.getRooms().get(0);
         boolean wasAvailableBefore = roomBefore.isAvailable(dateTime);
 
+        Date endTime = new Date(dateTime.getTime() + 3600000);
         assertThrows(RuntimeException.class,
-                () -> scheduler.publicClassScheduling(dateTime, "Beginner"));
+                () -> scheduler.publicClassScheduling(dateTime, endTime, "Beginner", ClassLevel.BEGINNER));
 
         assertTrue(roomBefore.isAvailable(dateTime),
                 "Room should be available after trainer assignment failure");
@@ -87,7 +96,8 @@ public class WBSchedulerTest {
     @Test
     void testPublicClassSchedulingPastDate() {
         Date past = new Date(System.currentTimeMillis() - 60000);
-        assertDoesNotThrow(() -> scheduler.publicClassScheduling(past, "Beginner"),
+        Date pastEnd = new Date(past.getTime() + 3600000);
+        assertDoesNotThrow(() -> scheduler.publicClassScheduling(past, pastEnd, "Beginner", ClassLevel.BEGINNER),
                 "Public class scheduler should not prevent scheduling a class for a past date/time");
     }
 }

@@ -1,4 +1,5 @@
 package memoranda.ui;
+import memoranda.scheduling.Scheduler;
 import memoranda.ui.App;
 import memoranda.ui.TrainerPanel;
 
@@ -52,7 +53,8 @@ public class WorkPanel extends JPanel {
 
 	public DailyItemsPanel dailyItemsPanel = new DailyItemsPanel(this);
 	public ResourcesPanel filesPanel = new ResourcesPanel();
-    public StudentPanel studentsPanel = new StudentPanel();
+	// US137 Task 149: altered to prevent initialization
+    public StudentPanel studentsPanel;
 	TrainerPanel trainerPanel;
 	public TrainerAppointmentsPanel trainerAppointmentsPanel;
 	public OwnerRankManagementPanel ownerRankPanel = new OwnerRankManagementPanel();
@@ -65,7 +67,12 @@ public class WorkPanel extends JPanel {
 	JButton currentB = null;
 	Border border1;
 
-	public WorkPanel() {
+	// US137 Task 149: add scheduler from Scheduler.java
+	private Scheduler scheduler;
+
+	// US137 Task 149 (updates): adds Scheduler.java class logic
+	public WorkPanel(Scheduler scheduler) {
+		this.scheduler = scheduler;
 		try {
 			jbInit();
 		} catch (Exception ex) {
@@ -91,6 +98,11 @@ public class WorkPanel extends JPanel {
 		toolBar.setBorderPainted(false);
 		toolBar.setFloatable(false);
 		panel.setLayout(cardLayout1);
+
+		// US137 Task 149: Accepts scheduler for a public class
+		// and adds the student
+		studentsPanel = new StudentPanel(this.scheduler);
+		panel.add(studentsPanel, "STUDENTS");
 
         agendaB.setBackground(TAB_UNSELECTED_BG);
         agendaB.setForeground(TAB_UNSELECTED_FG);
@@ -270,7 +282,7 @@ public class WorkPanel extends JPanel {
 		this.add(panel, BorderLayout.CENTER);
 		panel.add(dailyItemsPanel, "DAILYITEMS");
 		panel.add(filesPanel, "FILES");
-		panel.add(studentsPanel, "STUDENTS");
+		//panel.add(studentsPanel, "STUDENTS");
 		//TrainerPanel trainerPanel = App.getFrame().trainerPanel;
 		//panel.add(trainerPanel, "TRAINERS");
 		trainerPanel = new TrainerPanel(); // create it
@@ -338,7 +350,6 @@ public class WorkPanel extends JPanel {
 		dailyItemsPanel.setBorder(null);
 		filesPanel.setBorder(null);
         studentsPanel.setBorder(null);
-
 	}
 
 	public void selectPanel(String pan) {
