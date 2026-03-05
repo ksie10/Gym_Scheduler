@@ -125,7 +125,8 @@ Describe your Static Analysis policy. Include:
 - What is your threshold for warnings/violations?
 - How will you address findings?
 
-> _Your Static Analysis Policy_
+> _The team will use CheckStyle and SpotBugs to conduct static analysis. For CheckStyle, there should be proper indentation, no trailing white spaces and braces on the same line. There should be a line length limit of 120 characters max and there should always be spaces after keywords like if, for and while. All classes and methods should have a corresponding Javadoc comment. Constants should be written in all capital letters. For SpotBugs, Strings should always be compared with .equals() and not double equal signs. The team will check for null before using an object. Streams and resources will always be closed, and mutable static fields should be avoided. All CheckStyle violations will be fixed and there should be no high priority bugs. If there are low or medium priority warnings, the team will try to keep it under 10 count. CheckStyle errors should be fixed directly, ie. add missing Javadocs, fix indentations, rename constants to follow all capital letters rule and remove imports that are not used. 
+For SpotBugs, the team must fix high priority bugs and investigate medium priority bugs to see if fixing really is necessary for the program to work. Team will use best judgment in the case of low priority bugs. Tests should be run with the tool recommended, and reports will be exported. Similar violations should be fixed in bulk. The team should rerun tests to confirm that the fixes did not cause new issues._
 
 ---
 
@@ -136,4 +137,4 @@ Describe your Continuous Integration policy. Include:
 - What is your policy if CI fails?
 - How do you ensure the main branch is always in a working state?
 
-> _Your Continuous Integration Policy_
+> _Our team is currently implementing Continuous Integration for the dev branch. The goal is to automatically check new changes before they are integrated into development. This helps us catch issues early and maintain code quality within the dev branch. The CI pipeline will be triggered whenever code is pushed to the dev branch or when a pull request targets the dev branch. This ensures that all updates are validated before being accepted into development. Once implemented, the pipeline will build the project and run automated tests to verify that the new changes do not break existing functionality. If the CI pipeline fails, the changes will not be merged into the dev branch. The developer must fix the issues and ensure all tests pass before the update can be accepted. We plan to protect the dev branch so that only successful CI builds can be merged. This will help keep the branch stable and ensure it remains in a working condition for the team._
