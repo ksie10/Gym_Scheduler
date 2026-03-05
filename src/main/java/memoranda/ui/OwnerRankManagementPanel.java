@@ -131,7 +131,7 @@ public class OwnerRankManagementPanel extends JPanel {
         int updated = 0;
         List<Trainer> trainers = trainerModel.getTrainers();
         for (Trainer t : trainers) {
-            String newRank = trainerModel.getEditedTrainingRank(t.getName());
+            String newRank = trainerModel.getEditedTrainingRank(t.getId());
             if (newRank != null && !newRank.equals(t.getTrainingRank())) {
                 t.setTrainingRank(newRank); // in-memory update :contentReference[oaicite:4]{index=4}
                 updated++;
@@ -206,7 +206,7 @@ public class OwnerRankManagementPanel extends JPanel {
         @Override
         public Object getValueAt(int row, int col) {
             Student s = students.get(row);
-            if (col == 0) return safe(s.getName());
+            if (col == 0) return safe(s.getID());
             return safe(editedRankById.get(s.getID()));
         }
 
@@ -271,7 +271,7 @@ public class OwnerRankManagementPanel extends JPanel {
 
             editedTrainingRankByName.clear();
             for (Trainer t : trainers) {
-                editedTrainingRankByName.put(t.getName(), safe(t.getTrainingRank()));
+                editedTrainingRankByName.put(t.getId(), safe(t.getTrainingRank()));
             }
 
             fireTableDataChanged();
@@ -296,8 +296,8 @@ public class OwnerRankManagementPanel extends JPanel {
         @Override
         public Object getValueAt(int row, int col) {
             Trainer t = trainers.get(row);
-            if (col == 0) return safe(t.getName());
-            return safe(editedTrainingRankByName.get(t.getName()));
+            if (col == 0) return safe(t.getId());
+            return safe(editedTrainingRankByName.get(t.getId()));
         }
 
         @Override
@@ -310,7 +310,7 @@ public class OwnerRankManagementPanel extends JPanel {
             if (col != 1) return;
             Trainer t = trainers.get(row);
             String v = safe(String.valueOf(aValue));
-            editedTrainingRankByName.put(t.getName(), v);
+            editedTrainingRankByName.put(t.getId(), v);
             fireTableCellUpdated(row, col);
         }
 

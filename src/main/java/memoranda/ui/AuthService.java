@@ -35,7 +35,7 @@ public final class AuthService {
         return expected != null && expected.equals(password);
     }
     
-    private static String currentUser = null;
+private static String currentUser = null;
 
 public static void setCurrentUser(String username) {
     currentUser = username;
@@ -46,7 +46,7 @@ public static String getCurrentUser() {
 }
 
 public static boolean isOwner() {
-    return "admin".equalsIgnoreCase(currentUser);
+    return currentUser != null && currentUser.equalsIgnoreCase("admin");
 }
 }
 

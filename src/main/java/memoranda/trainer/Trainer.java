@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Represents a trainer in the gym system.
@@ -17,6 +18,8 @@ public class Trainer {
     private String name;
     private String beltRank;
     private String trainingRank;
+    private final String id;
+public String getId() { return id; }
     
     private Map<DayOfWeek, WorkHours> weeklySchedule;
     
@@ -25,6 +28,7 @@ public class Trainer {
 
     public Trainer(String name, String beltRank, String trainingRank) {
         this.name = name;
+        this.id = UUID.randomUUID().toString();
         this.beltRank = beltRank;
         this.trainingRank = trainingRank;
         this.weeklySchedule = new HashMap<>();
@@ -115,12 +119,12 @@ public class Trainer {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Trainer trainer = (Trainer) obj;
-        return name.equals(trainer.name);
+        return name.equals(trainer.id);
     }
     
     @Override
     public int hashCode() {
-        return name.hashCode();
+        return id.hashCode();
     }
     
     public static class WorkHours {

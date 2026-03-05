@@ -105,6 +105,8 @@ public class App {
 		String username = login.getUsername();
 		System.setProperty("memoranda.user", username);
 		System.out.println("[DEBUG] Logged in as: " + username);
+		
+		AuthService.setCurrentUser(username);
 
 		EventsScheduler.init();
         memoranda.StudentManager.init(); //new
